@@ -32,6 +32,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0020](0020-app-obbligatorie.md) | App obbligatorie con una spunta nell'elenco unico, logo delle app, installazione silenziosa da APK caricati dalla scuola (niente Google Play gestito) | Accettata |
 | [0021](0021-richieste-di-app.md) | Richieste di app dal tablet: parere favorevole motivato della famiglia, decisione motivata di un docente della classe, visibile a coordinatore e dirigente; app consentite per il singolo studente (strumenti del PDP) | Accettata |
 | [0022](0022-app-mobili.md) | App mobili per personale (menu per docente, coordinatore, dirigente), famiglie e studenti: Android nativo prima, API JSON con gli stessi permessi del portale, nessun servizio proprietario | Accettata |
+| [0023](0023-app-studente.md) | App per lo studente solo sul tablet della scuola: senza account né Internet, parla solo con il DPC; le mie app, esito delle richieste con la motivazione del docente, scelta del maggiorenne, regole e privacy | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
