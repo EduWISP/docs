@@ -96,7 +96,7 @@ Derivano dal [Quadro normativo](../sicurezza-privacy/quadro-normativo.md) e sono
 | RC-002 | Ogni dato trattato ha finalità, base giuridica e tempo di conservazione documentati. | approvato |
 | RC-003 | Impostazioni predefinite sempre le più protettive (privacy by default). | approvato |
 | RC-004 | Nessuna profilazione degli studenti né decisione automatizzata con effetti su di loro. | approvato |
-| RC-005 | Nessuna funzione di sorveglianza occulta (messaggi, keylogging, cattura schermo, geolocalizzazione continua). | approvato |
+| RC-005 | Nessuna funzione di sorveglianza occulta (messaggi, keylogging, cattura schermo, geolocalizzazione nascosta). La posizione del Family Control è ammessa solo visibile al figlio, senza storico e dai 18 anni solo con il suo consenso ([ADR-0024](../decisioni/0024-controllo-familiare-completo.md)). | approvato |
 | RC-006 | Informative e visualizzazione delle regole attive comprensibili per i minori. | approvato |
 | RC-007 | Dati conservati nell'Unione europea; flussi verso terze parti mappati e documentati. | approvato |
 | RC-008 | Esportazione e cancellazione dei dati per istituto e per interessato. | approvato |
