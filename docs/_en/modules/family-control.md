@@ -17,7 +17,7 @@ The school governs the school tablet (security, education); parents can add rule
 | Device | How | Status |
 |---|---|---|
 | School tablet | Family rules applied by the EduWISP DPC | Planned |
-| Family Android phones and tablets | `eduwisp-family-android` app, **no factory reset** | Planned |
+| Family Android phones and tablets | [`eduwisp-family-android`](https://github.com/EduWISP/eduwisp-family-android) app, **no factory reset** (ADR-0024) | Prototype 0.1.0 |
 | Windows PC | `eduwisp-desktop-agent` | Planned (signing via SignPath Foundation, to apply) |
 | macOS | `eduwisp-desktop-agent` | **Planned for a later phase** |
 | Linux PC | `eduwisp-desktop-agent` | Planned |
@@ -25,9 +25,9 @@ The school governs the school tablet (security, education); parents can add rule
 
 ## Features
 
-**Planned:** daily time limits, time slots, web content filtering by category, allowed/blocked apps, aggregated usage summaries visible to the child too, extra-time requests, instant pause.
+**Planned:** daily time limits, time slots, web content filtering by category, allowed/blocked apps, aggregated usage summaries visible to the child too, extra-time requests, instant pause; on the child's phone, current location **visible to the child**, with no history and from 18 only with their consent (ADR-0024).
 
-**Excluded:** reading messages, chats or email; keylogging; screenshots or screen recording; call recording; continuous location tracking.
+**Excluded:** reading messages, chats or email; keylogging; screenshots or screen recording; call recording; location history; location tracking hidden from the child.
 
 ## Principles
 

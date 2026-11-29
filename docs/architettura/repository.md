@@ -44,7 +44,7 @@ Ogni modulo ha un proprio repository, così che qualcuno possa prenderlo in cari
 | `eduwisp-app-famiglia` | App Android per genitori e tutori: figli, tablet della scuola, app consentite, parere sulle richieste di app ([ADR-0022](../decisioni/0022-app-mobili.md)) | — |
 | `eduwisp-app-studente` | App per lo studente sul tablet della scuola: le sue app, le richieste, la scelta del maggiorenne, regole e privacy; parla solo con il DPC ([ADR-0023](../decisioni/0023-app-studente.md)) | — |
 | `eduwisp-desktop-agent` | Agente per PC Windows, macOS e Linux, per il Family Control (da creare, [ADR-0014](../decisioni/0014-family-control-facoltativo-multipiattaforma.md)) | — |
-| `eduwisp-family-android` | App Family Control per dispositivi Android personali, senza *device owner* (da creare) | — |
+| `eduwisp-family-android` | App sul telefono personale del figlio: posizione attuale visibile al figlio, tempo d'uso, limiti, pausa, protezione dalla disinstallazione con il PIN del genitore; senza *device owner* ([ADR-0024](../decisioni/0024-controllo-familiare-completo.md)) | [Family Control](../moduli/family-control.md) |
 | `eduwisp-<piattaforma>-agent` | Agenti per altre piattaforme, in futuro ([ADR-0011](../decisioni/0011-multipiattaforma.md)) | `openwrt-openwisp-monitoring` |
 
 ### Installazione

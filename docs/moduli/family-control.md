@@ -22,7 +22,7 @@ Le regole familiari non possono annullare la sicurezza né impedire la didattica
 | Dispositivo | Come | Stato |
 |---|---|---|
 | Tablet della scuola | Regole familiari aggiuntive applicate dal DPC EduWISP | Previsto |
-| Telefoni e tablet Android della famiglia | App `eduwisp-family-android`, **senza ripristino di fabbrica** | Previsto |
+| Telefoni e tablet Android della famiglia | App [`eduwisp-family-android`](https://github.com/EduWISP/eduwisp-family-android), **senza ripristino di fabbrica** ([ADR-0024](../decisioni/0024-controllo-familiare-completo.md)) | Prototipo 0.1.0 |
 | PC Windows | `eduwisp-desktop-agent` | Previsto (firma: SignPath Foundation da richiedere) |
 | PC macOS | `eduwisp-desktop-agent` | **In programma** (fase successiva) |
 | PC Linux | `eduwisp-desktop-agent` | Previsto |
@@ -30,9 +30,9 @@ Le regole familiari non possono annullare la sicurezza né impedire la didattica
 
 ## Funzioni
 
-**Previste:** limiti di tempo giornalieri, fasce orarie, filtro dei contenuti web per categorie, app consentite e bloccate, riepiloghi d'uso aggregati visibili anche al figlio, richiesta di tempo extra, pausa immediata.
+**Previste:** limiti di tempo giornalieri, fasce orarie, filtro dei contenuti web per categorie, app consentite e bloccate, riepiloghi d'uso aggregati visibili anche al figlio, richiesta di tempo extra, pausa immediata; sul telefono del figlio, posizione attuale **visibile al figlio**, senza storico e dai 18 anni solo con il suo consenso ([ADR-0024](../decisioni/0024-controllo-familiare-completo.md)).
 
-**Escluse:** lettura di messaggi, chat ed email; keylogging; screenshot o registrazione dello schermo; registrazione delle chiamate; geolocalizzazione continua.
+**Escluse:** lettura di messaggi, chat ed email; keylogging; screenshot o registrazione dello schermo; registrazione delle chiamate; storico degli spostamenti; localizzazione nascosta al figlio.
 
 ## Principi
 
