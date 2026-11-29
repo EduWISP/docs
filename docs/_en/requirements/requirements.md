@@ -79,7 +79,7 @@ Derived from the [legal framework](../security-privacy/legal-framework.md); bind
 | RC-002 | Every data item has a documented purpose, legal basis and retention period. | approved |
 | RC-003 | Defaults are always the most protective (privacy by default). | approved |
 | RC-004 | No student profiling and no automated decisions affecting students. | approved |
-| RC-005 | No covert surveillance features (messages, keylogging, screen capture, continuous location). | approved |
+| RC-005 | No covert surveillance features (messages, keylogging, screen capture, hidden location). Family Control location is allowed only visible to the child, without history and, from age 18, only with their consent (ADR-0024). | approved |
 | RC-006 | Notices and active-rule views understandable by minors. | approved |
 | RC-007 | Data stored in the EU; third-party flows mapped and documented. | approved |
 | RC-008 | Data export and deletion per school and per data subject. | approved |

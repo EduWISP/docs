@@ -27,7 +27,7 @@ Le famiglie usano servizi commerciali di parental control (per esempio Qustodio)
    - **riepiloghi d'uso aggregati** (tempo per app e per giorno), visibili **anche al figlio**;
    - richiesta di **tempo extra** da parte del figlio, approvata dal genitore;
    - pausa immediata del dispositivo.
-5. **Funzioni escluse:** lettura di messaggi, chat ed email; keylogging; screenshot o registrazione dello schermo; registrazione delle chiamate; **geolocalizzazione continua** (RC-005). La localizzazione su richiesta, con avviso visibile al figlio, è da valutare con un ADR dedicato.
+5. **Funzioni escluse:** lettura di messaggi, chat ed email; keylogging; screenshot o registrazione dello schermo; registrazione delle chiamate; **geolocalizzazione continua** (RC-005). La posizione è stata poi ammessa dall'[ADR-0024](0024-controllo-familiare-completo.md): solo quella attuale, mai nascosta, senza storico.
 6. **Trasparenza verso il figlio:** l'agente è sempre visibile e mai nascosto; il figlio può vedere quali regole sono attive e quali dati vengono raccolti, in linguaggio adatto all'età. Le impostazioni predefinite si adattano all'età (**autonomia progressiva**).
 7. **Agenti dedicati** (ADR-0010, ADR-0011), che usano lo stesso protocollo aperto:
    - `eduwisp-desktop-agent`: un solo codice per Windows, macOS e Linux;
