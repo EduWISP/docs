@@ -32,7 +32,7 @@ Every module has its own repository, so that someone can take ownership of it in
 | `eduwisp-protocol` | Open, versioned server-agent protocol spec, schemas, conformance tests | `netjsonconfig` / NetJSON |
 | `eduwisp-android-dpc` | Open-source EduWISP DPC (*device owner*), first agent | `openwisp-config` |
 | `eduwisp-desktop-agent` | Windows/macOS/Linux agent for Family Control (to be created, ADR-0014) | — |
-| `eduwisp-family-android` | Family Control app for personal Android devices, no device owner (to be created) | — |
+| `eduwisp-family-android` | App on the child's personal phone: current location visible to the child, usage time, limits, pause, uninstall protection with the parent PIN; no device owner (ADR-0024) | — |
 | `eduwisp-<platform>-agent` | Agents for other platforms, in the future (ADR-0011) | `openwrt-openwisp-monitoring` |
 | `ansible-eduwisp` | Install and upgrade on Debian 13 | `ansible-openwisp2` |
 | `ansible-eduwisp-backup` | Dedicated backup server: append-only BorgBackup on Debian stable (ADR-0017) | — |
