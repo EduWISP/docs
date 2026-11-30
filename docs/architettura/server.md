@@ -10,7 +10,7 @@ Decisioni in [ADR-0016](../decisioni/0016-architettura-del-server.md). Installaz
 
 ## Stato dell'implementazione
 
-Aggiornato al 27 novembre 2026, su `server.eduwisp.org` ([ambiente demo](https://demo.eduwisp.org), solo dati fittizi; accesso con utente `demo` e password `demo`, in sola lettura).
+Aggiornato al 30 novembre 2026, su `server.eduwisp.org` ([ambiente demo](https://demo.eduwisp.org), solo dati fittizi; accesso con utente `demo` e password `demo`, in sola lettura).
 
 | Componente | Stato |
 |---|---|
@@ -24,6 +24,7 @@ Aggiornato al 27 novembre 2026, su `server.eduwisp.org` ([ambiente demo](https:/
 | Firewall, fail2ban, Suricata, AIDE, auditd, hardening | ✅ attivo (Lynis 78/100) |
 | Endpoint `/health/` (database, migrazioni, coda; usato da Monit e dagli aggiornamenti) | ✅ attivo dal rilascio 0.2.0 |
 | Interfaccia per ruoli (dirigente, docente, famiglia) e «vedi come» in sola lettura, registrato | ✅ attivo dal rilascio 0.3.0 ([ADR-0018](../decisioni/0018-interfaccia-per-ruoli.md)) |
+| Controllo familiare completo ([ADR-0024](../decisioni/0024-controllo-familiare-completo.md)): API, controlli ogni 10 minuti, proxy con cache delle tessere OpenStreetMap, APK dell'app del figlio in `/app/eduwisp-controllo-familiare.apk`; dati fittizi per l'utente `demo` | ✅ attivo dal rilascio 0.11.0, **solo per la demo** sulla stessa installazione; in produzione un'istanza separata |
 | Autenticazione a più fattori | ⏳ da fare (eduwisp-users) |
 | Aggiornamento per rilasci della piattaforma | ✅ attivo, con ripristino automatico provato |
 | Separazione dei dati di cyberbullismo e Family Control | ⏳ da progettare |
