@@ -30,7 +30,7 @@ Le regole familiari non possono annullare la sicurezza né impedire la didattica
 
 ## Funzioni
 
-**Previste:** limiti di tempo giornalieri, fasce orarie, filtro dei contenuti web per categorie, app consentite e bloccate, riepiloghi d'uso aggregati visibili anche al figlio, richiesta di tempo extra, pausa immediata; sul telefono del figlio, posizione attuale **visibile al figlio**, senza storico e dai 18 anni solo con il suo consenso ([ADR-0024](../decisioni/0024-controllo-familiare-completo.md)).
+**Previste:** limiti di tempo giornalieri, fasce orarie, filtro dei contenuti web per categorie, app consentite e bloccate, riepiloghi d'uso aggregati visibili anche al figlio, richiesta di tempo extra, pausa immediata; sul telefono del figlio, posizione attuale **visibile al figlio**, senza storico e dai 18 anni solo con il suo consenso ([ADR-0024](../decisioni/0024-controllo-familiare-completo.md)). **I due genitori** seguono il figlio insieme: uno invita l'altro con un codice valido 24 ore; ognuno può smettere di seguire, nessuno può escludere l'altro, e il figlio vede sempre chi lo segue.
 
 **Escluse:** lettura di messaggi, chat ed email; keylogging; screenshot o registrazione dello schermo; registrazione delle chiamate; storico degli spostamenti; localizzazione nascosta al figlio.
 
