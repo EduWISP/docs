@@ -7,7 +7,7 @@ permalink: /en/security-privacy/app-family/
 
 # Privacy policy of the «EduWISP Family» app
 
-*Last updated: 28 November 2026.* 🇮🇹 [Italiano](/docs/sicurezza-privacy/app-famiglia/)
+*Last updated: 30 November 2026.* 🇮🇹 [Italiano](/docs/sicurezza-privacy/app-famiglia/)
 
 **EduWISP Family** (`org.eduwisp.famiglia`) is free software (AGPL-3.0-or-later) from the EduWISP project, for parents and guardians of students. Source code: <https://github.com/EduWISP/eduwisp-app-famiglia>.
 
@@ -17,7 +17,9 @@ permalink: /en/security-privacy/app-family/
 
 **Data used by the app.** The school server address (stored on the phone); username and password (sent only to the school server over HTTPS at sign-in; **the password is not stored**); an access token (stored on the phone, **encrypted** with the Android Keystore; the server keeps only its hash; valid 30 days, revocable); the phone model name (sent to the school server to identify the device in the list of sign-ins); your opinion on app requests with its reason (sent to the school server, recorded and visible to teachers, the class coordinator and the head teacher); the chosen role and the number of requests waiting for your opinion (on the phone). **No data about your children is stored on the phone**; notifications show only **how many** requests are waiting, without names.
 
-**What the app does not do.** No location, camera, microphone, contacts or file access; no ads, analytics, tracking or third-party services (no Firebase or Google Play Services); no sharing with anyone except the school server; no cloud backup or device transfer; it does not control your children's phones (family control on family devices will be a separate optional module).
+**Family control (optional).** If you choose to, the app also follows your **minor child's personal phone**, where the «EduWISP Family Control» app is installed (ADR-0024). It is meant only for **parents and guardians of minor children**, not for monitoring other people. These data **do not belong to the school**: they live on a family-control server separate from the school's, and the school never sees location, maps or personal phone usage; they are processed by the parents for the care of their child (the demo `demo.eduwisp.org` runs it on the same installation with **fictitious data only**). Sent to that server: the child's name and optional date of birth (used only for age 18), rules, pauses, answers to extra-time requests, permission to remove the app. **Shown but not stored** on your phone: latest location, app usage, alerts, the child's requests. Location is **never hidden** from the child (permanent notification saying who sees it), only the **latest** location exists (no history), and from 18 the young person decides. Map tiles (OpenStreetMap) come through the family-control server, so no outside service learns which area you are viewing; «Open in a maps app» hands the location to the app you choose on your phone. Both parents see the same; the second joins with an invite code and the others get an alert. **Deletion**: «Remove from the list» deletes a phone's data; «Stop following» removes you, and if you were the last family member the child and all their data are deleted.
+
+**What the app does not do.** No access to **your** phone's location, camera, microphone, contacts or files; no ads, analytics, tracking or third-party services (no Firebase or Google Play Services); no sharing with anyone except the school server; no cloud backup or device transfer; nothing hidden: family control is optional, separate from the school and always visible to the child.
 
 **Security and retention.** All traffic uses HTTPS. Signing out **revokes** the token on the server; uninstalling the app deletes its data from the phone. Server-side retention follows the school's rules.
 
