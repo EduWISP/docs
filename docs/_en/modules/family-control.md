@@ -27,6 +27,8 @@ The school governs the school tablet (security, education); parents can add rule
 
 **Planned:** daily time limits, time slots, web content filtering by category, allowed/blocked apps, aggregated usage summaries visible to the child too, extra-time requests, instant pause; on the child's phone, current location **visible to the child**, with no history and from 18 only with their consent (ADR-0024). **Both parents** follow the child together: one invites the other with a 24-hour code; each can stop following, neither can remove the other, and the child always sees who follows.
 
+**The school never sees location, maps or personal phone usage**: they are a safety tool for parents. They do not appear in the portal, the admin or "view as", and are not kept in server logs. In production family control runs on a separate instance.
+
 **Excluded:** reading messages, chats or email; keylogging; screenshots or screen recording; call recording; location history; location tracking hidden from the child.
 
 ## Principles
