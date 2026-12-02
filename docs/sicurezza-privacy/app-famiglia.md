@@ -52,6 +52,13 @@ Se lo scegli, l'app segue anche il **telefono personale di tuo figlio minorenne*
 - I due genitori vedono le stesse cose; il secondo si aggiunge con un codice di invito, e gli altri familiari ricevono un avviso.
 - **Cancellazione**: «Togli dall'elenco» cancella i dati di un telefono; «Smetti di seguire» toglie te; se eri l'ultimo familiare, si cancellano il figlio e tutti i suoi dati.
 
+## Sicurezza dell'account e del telefono ([ADR-0025](../decisioni/0025-sicurezza-dati-minori.md))
+
+- **Verifica in due passaggi**: oltre alla password, un codice dell'app di autenticazione che scegli tu (per esempio Aegis o FreeOTP). È **obbligatoria per il controllo familiare**. Il segreto sta nella tua app di autenticazione e, cifrato, sul server; i 10 codici di recupero servono se perdi il telefono.
+- Il controllo familiare si apre solo con **impronta, volto o PIN del telefono**, e solo se il telefono ha un blocco schermo.
+- Le schermate con posizione, codici e segreti **non finiscono in screenshot** né nell'anteprima delle app recenti.
+- L'app usa solo le autorità di certificazione di sistema; per i server del progetto le chiavi delle radici sono fissate.
+
 ## Cosa l'app non fa
 
 - Non usa la posizione, la fotocamera, il microfono, i contatti o i file del **tuo** telefono.
