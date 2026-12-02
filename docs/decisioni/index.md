@@ -35,6 +35,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0023](0023-app-studente.md) | App per lo studente solo sul tablet della scuola: senza account né Internet, parla solo con il DPC; le mie app, esito delle richieste con la motivazione del docente, scelta del maggiorenne, regole e privacy | Accettata |
 | [0024](0024-controllo-familiare-completo.md) | Controllo familiare completo sul telefono del figlio, senza azzeramento: app, tempi, fasce orarie, blocco, posizione attuale mai nascosta e senza storico; rimozione solo con il genitore (o dai 18 anni); server separato dalla scuola, che non vede mai posizione e mappe | Accettata (prototipo) |
 | [0025](0025-sicurezza-dati-minori.md) | Sicurezza massima per i dati dei minori: verifica in due passaggi (TOTP) obbligatoria per il controllo familiare, campi cifrati, registro di chi vede la posizione, sblocco dell'app con impronta o PIN, niente screenshot, radici fissate, PIN robusto, controlli automatici del codice | Accettata (prototipo) |
+| [0026](0026-tutti-i-dispositivi-del-figlio.md) | Tutti i dispositivi del figlio in un'unica app per il genitore: tablet della scuola con regole per la casa applicate dal DPC, dispositivi personali con il controllo familiare, dati separati | Proposta |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
