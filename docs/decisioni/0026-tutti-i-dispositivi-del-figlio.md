@@ -6,7 +6,7 @@ nav_order: 26
 
 # ADR-0026: Tutti i dispositivi del figlio in un'unica app per il genitore
 
-- **Stato:** Proposta
+- **Stato:** Accettata
 - **Data:** 2026-12-02
 
 ## Contesto
@@ -18,7 +18,7 @@ Un figlio può avere il tablet della scuola e dispositivi personali. Nell'app Ed
 1. **Una sola app per il genitore**, EduWISP Famiglia, con **una pagina per figlio** che mostra insieme il tablet della scuola e i dispositivi personali.
 2. **Dispositivi personali:** Controllo familiare completo ([ADR-0024](0024-controllo-familiare-completo.md)), con tempo unico tra loro, limite facoltativo per dispositivo, tempo extra per singola app e posizione scelta per ciascuno, spenta in partenza sui tablet.
 3. **Tablet della scuola:** il genitore vede stato, app e richieste, e può aggiungere **solo regole per la casa**: limite di tempo, fascia notturna e tempo extra.
-   - Valgono **solo fuori dall'orario scolastico**, definito dall'istituto.
+   - Valgono **solo fuori dall'orario scolastico**, definito dall'istituto (in partenza lunedì–sabato, 8:00–14:00).
    - Le applica il **DPC**: il Controllo familiare non si installa sul tablet della scuola.
    - Non bloccano le app obbligatorie e quelle per lo studio indicate dalla scuola, né l'app dello studente, e **non sbloccano** ciò che la scuola ha sospeso.
    - **Mai la posizione** ([ADR-0024](0024-controllo-familiare-completo.md), punto 8).
@@ -37,4 +37,4 @@ Un figlio può avere il tablet della scuola e dispositivi personali. Nell'app Ed
 
 - Protocollo, server della scuola, DPC, app Studente e app Famiglia vanno estesi.
 - Chi amministra il database della scuola potrebbe tecnicamente leggere i valori delle regole per la casa: da valutare nella DPIA, con cifratura se necessaria.
-- Da decidere: orario scolastico predefinito e regole quando i due genitori non sono d'accordo.
+- Da decidere: regole quando i due genitori non sono d'accordo.
