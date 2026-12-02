@@ -36,8 +36,8 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0024](0024-controllo-familiare-completo.md) | Controllo familiare completo sul telefono del figlio, senza azzeramento: app, tempi, fasce orarie, blocco, posizione attuale mai nascosta e senza storico; rimozione solo con il genitore (o dai 18 anni); server separato dalla scuola, che non vede mai posizione e mappe | Accettata (prototipo) |
 | [0025](0025-sicurezza-dati-minori.md) | Sicurezza massima per i dati dei minori: verifica in due passaggi (TOTP) obbligatoria per il controllo familiare, campi cifrati, registro di chi vede la posizione, sblocco dell'app con impronta o PIN, niente screenshot, radici fissate, PIN robusto, controlli automatici del codice | Accettata (prototipo) |
 | [0026](0026-tutti-i-dispositivi-del-figlio.md) | Tutti i dispositivi del figlio in un'unica app per il genitore: tablet della scuola con regole per la casa applicate dal DPC, dispositivi personali con il controllo familiare, dati separati | Accettata |
-| [0027](0027-controllo-familiare-app-luoghi-tempo-reale.md) | Controllo familiare: app installate e nuove app da approvare, luoghi salvati, posizione in tempo reale su richiesta, PIN e QR dal genitore, Android 7, emergenze mai bloccate | Proposta |
-| [0028](0028-tablet-scuola-registrazione-account.md) | Tablet della scuola: assegnazione con matricola e data di nascita, account bloccati, fotocamera e galleria in partenza, sblocco a tempo, vicepreside | Proposta |
+| [0027](0027-controllo-familiare-app-luoghi-tempo-reale.md) | Controllo familiare: app installate e nuove app da approvare, luoghi salvati, posizione in tempo reale su richiesta, PIN e QR dal genitore, Android 7, emergenze mai bloccate | Accettata |
+| [0028](0028-tablet-scuola-registrazione-account.md) | Tablet della scuola: assegnazione con matricola e data di nascita, account bloccati, fotocamera e galleria in partenza, sblocco a tempo, vicepreside | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 

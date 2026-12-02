@@ -6,7 +6,7 @@ nav_order: 27
 
 # ADR-0027: App, luoghi e posizione in tempo reale nel controllo familiare
 
-- **Stato:** Proposta (codice in rami locali, provato con dati fittizi; da approvare prima del rilascio)
+- **Stato:** Accettata (codice in pull request aperte, provato con dati fittizi)
 - **Data:** 2026-12-03
 
 ## Contesto
@@ -15,7 +15,7 @@ Dopo le prove su dispositivi veri Michele Salerno ha chiesto un controllo famili
 
 ## Decisione
 
-1. **App installate:** il server tiene solo l'elenco attuale (nome e pacchetto), sovrascritto. Il genitore sceglie app per app: libera, bloccata o a tempo, oppure «tutte tranne quelle scelte».
+1. **App installate:** il server tiene solo l'elenco attuale (nome e pacchetto), **cifrato** e sovrascritto. Il genitore sceglie app per app: libera, bloccata o a tempo, oppure «tutte tranne quelle scelte».
 2. **App nuove da approvare**, acceso in partenza. Le app presenti al collegamento restano libere; le successive restano chiuse finché il genitore non decide. L'installazione in sé non si può impedire senza *device owner*.
 3. **Posizione in tempo reale** su richiesta, per 5 minuti, scritta nella notifica del figlio. Nessuno storico; la richiesta finisce nel registro degli accessi.
 4. **Luoghi salvati** («casa», «nonni»), cifrati, al massimo 20. Nessun registro delle visite; il figlio vede i nomi.
