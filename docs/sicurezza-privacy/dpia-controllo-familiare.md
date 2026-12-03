@@ -40,6 +40,16 @@ nav_order: 8
 | Errore di sviluppo o dipendenza vulnerabile | Media | Test, CodeQL, pip-audit, ruff `S`, Dependabot | Medio: serve una revisione esterna |
 | Abuso tra genitori in conflitto | Media | Nessuno può escludere l'altro; registro degli accessi visibile a entrambi | Medio |
 
+### Novità da valutare ([ADR-0027](../decisioni/0027-controllo-familiare-app-luoghi-tempo-reale.md))
+
+| Rischio | Gravità | Misure previste | Residuo |
+|---|---|---|---|
+| L'elenco delle app rivela salute, fede o orientamento del figlio | Alta | Solo l'elenco attuale, cifrato, nessuno storico, visibile ai soli familiari, dichiarato al figlio | Medio: regole e tempo d'uso per app contengono ancora i nomi dei pacchetti in chiaro |
+| La posizione in tempo reale diventa sorveglianza continua | Alta | 5 minuti su richiesta, notifica al figlio, registro degli accessi | Medio: la richiesta si può ripetere senza limite |
+| I luoghi salvati rivelano casa e parenti | Alta | Cifrati, al massimo 20, nessun registro delle visite | Basso |
+| Il servizio di accessibilità conta anche il tempo d'uso | Media | Solo il nome dell'app in primo piano, dati del giorno sul telefono | Basso |
+| Un blocco impedisce di chiedere aiuto | Alta | App di sistema per telefonare mai bloccate, pulsante di emergenza | Da provare su più marche |
+
 ## 4. Da completare prima dell'uso reale
 
 1. Parere legale su titolare, responsabile e base giuridica; contratto con il gestore del server.
