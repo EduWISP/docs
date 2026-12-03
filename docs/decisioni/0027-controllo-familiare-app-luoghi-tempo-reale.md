@@ -34,4 +34,4 @@ Dopo le prove su dispositivi veri Michele Salerno ha chiesto un controllo famili
 
 - Vanno aggiornate la [DPIA](../sicurezza-privacy/dpia-controllo-familiare.md) e l'informativa per il figlio prima di qualsiasi uso reale.
 - Il telefono chiede le novità ogni 20–60 secondi, perché non si usano push proprietarie: da misurare batteria e carico del server.
-- Restano da decidere il blocco delle chiamate e gli avvisi di arrivo e partenza dai luoghi.
+- Per il blocco delle chiamate vedi l'[ADR-0029](0029-controllo-familiare-chiamate.md). Restano da decidere gli avvisi di arrivo e partenza dai luoghi.
