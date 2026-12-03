@@ -6,7 +6,7 @@ nav_order: 29
 
 # ADR-0029: Chiamate consentite nel controllo familiare
 
-- **Stato:** Proposta (blocco delle chiamate già chiesto da Michele Salerno; testo da approvare, codice in pull request aperte)
+- **Stato:** Accettata (approvata da Michele Salerno il 2026-12-03; codice in pull request aperte, provato solo nell'emulatore)
 - **Data:** 2026-12-03
 
 ## Contesto
@@ -23,10 +23,11 @@ Michele Salerno ha chiesto che il genitore possa bloccare le chiamate del figlio
 6. **Rubrica cifrata** sul server, al massimo 50 voci: sono dati di altre persone. Il figlio la vede.
 7. **Il messaggio sulle emergenze** compare al figlio solo quando il blocco delle chiamate è acceso.
 8. Dai 18 anni il blocco non vale.
+9. **Chiamate in arrivo sempre libere:** dopo una chiamata al 112 i soccorsi possono richiamare, anche con numero nascosto, e un'app non lo riconosce con certezza.
 
 ## Limiti
 
-- **Chiamate in arrivo:** non si bloccano. Dopo una chiamata al 112 i soccorsi possono richiamare, anche con numero nascosto, e un'app non lo riconosce con certezza. Da decidere a parte.
+- **Chiamate in arrivo:** il genitore non può fermare chi chiama il figlio (punto 9).
 - **Chiamate dentro altre app** (WhatsApp e simili): si gestiscono bloccando l'app.
 - Il figlio può togliere il ruolo dalle impostazioni: il genitore riceve un avviso.
 
