@@ -38,6 +38,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0026](0026-tutti-i-dispositivi-del-figlio.md) | Tutti i dispositivi del figlio in un'unica app per il genitore: tablet della scuola con regole per la casa applicate dal DPC, dispositivi personali con il controllo familiare, dati separati | Accettata |
 | [0027](0027-controllo-familiare-app-luoghi-tempo-reale.md) | Controllo familiare: app installate e nuove app da approvare, luoghi salvati, posizione in tempo reale su richiesta, PIN e QR dal genitore, Android 7, emergenze mai bloccate | Accettata |
 | [0028](0028-tablet-scuola-registrazione-account.md) | Tablet della scuola: assegnazione con matricola e data di nascita, account bloccati, fotocamera e galleria in partenza, sblocco a tempo, vicepreside | Accettata |
+| [0034](0034-aggiornamenti-automatici.md) | Aggiornamenti automatici firmati delle app fuori da Play, autorizzati dal genitore | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
