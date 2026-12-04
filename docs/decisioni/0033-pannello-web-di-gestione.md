@@ -6,7 +6,7 @@ nav_order: 33
 
 # ADR-0033: Pannello web di gestione del server
 
-- **Stato:** Proposta (idea di Michele Salerno del 2026-12-04; testo da approvare, nessun codice scritto)
+- **Stato:** Accettata (Michele Salerno, 2026-12-04). Si comincia dal pannello in sola lettura.
 - **Data:** 2026-12-04
 
 ## Contesto
