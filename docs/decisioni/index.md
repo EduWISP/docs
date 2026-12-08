@@ -39,6 +39,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0027](0027-controllo-familiare-app-luoghi-tempo-reale.md) | Controllo familiare: app installate e nuove app da approvare, luoghi salvati, posizione in tempo reale su richiesta, PIN e QR dal genitore, Android 7, emergenze mai bloccate | Accettata |
 | [0028](0028-tablet-scuola-registrazione-account.md) | Tablet della scuola: assegnazione con matricola e data di nascita, account bloccati, fotocamera e galleria in partenza, sblocco a tempo, vicepreside | Accettata |
 | [0030](0030-reverse-proxy.md) | Reverse proxy davanti ai server: un solo IP pubblico, TLS passante, nessun registro degli accessi | Proposta |
+| [0029](0029-controllo-familiare-chiamate.md) | Controllo familiare: chiamate in uscita solo verso emergenze e rubrica scelta dal genitore, in arrivo libere, nessun registro | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
