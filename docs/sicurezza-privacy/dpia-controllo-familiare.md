@@ -48,6 +48,8 @@ nav_order: 8
 | La posizione in tempo reale diventa sorveglianza continua | Alta | 5 minuti su richiesta, notifica al figlio, registro degli accessi | Medio: la richiesta si può ripetere senza limite |
 | I luoghi salvati rivelano casa e parenti | Alta | Cifrati, al massimo 20, nessun registro delle visite | Basso |
 | Il servizio di accessibilità conta anche il tempo d'uso | Media | Solo il nome dell'app in primo piano, dati del giorno sul telefono | Basso |
+| La rubrica contiene nomi e numeri di altre persone ([ADR-0029](../decisioni/0029-controllo-familiare-chiamate.md)) | Media | Cifrata, al massimo 50 voci, nessun registro delle chiamate, nessun accesso ai contatti del figlio | Basso |
+| Il blocco delle chiamate ferma una richiesta di aiuto | Alta | Emergenze in un elenco fisso nell'app, rubrica obbligatoria, in caso di errore la chiamata parte, chiamate in arrivo libere | Da provare su un telefono vero con SIM |
 | Un blocco impedisce di chiedere aiuto | Alta | App di sistema per telefonare mai bloccate, pulsante di emergenza | Da provare su più marche |
 
 ## 4. Da completare prima dell'uso reale
