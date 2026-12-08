@@ -34,6 +34,7 @@ ADRs are written in Italian (ADR-0007). This is an English summary; follow the l
 | [0026](/docs/decisioni/0026-tutti-i-dispositivi-del-figlio/) | All the child's devices in one parent app: school tablet with home rules enforced by the DPC, personal devices with family control, separate data | Accepted |
 | [0027](/docs/decisioni/0027-controllo-familiare-app-luoghi-tempo-reale/) | Family control: installed apps and approval of new ones, saved places, live location on request, parent-set PIN and QR pairing, Android 7, emergency calls never blocked | Accepted |
 | [0028](/docs/decisioni/0028-tablet-scuola-registrazione-account/) | School tablets: self-assignment with student number and date of birth, accounts locked, camera and gallery by default, timed class unlock, deputy head | Accepted |
+| [0034](/docs/decisioni/0034-aggiornamenti-automatici/) | Signed automatic updates for non-Play apps, authorised by the parent | Accepted |
 | [0033](/docs/decisioni/0033-pannello-web-di-gestione/) | Web management panel for the server: management network only, fixed actions with no terminal, second factor, privilege separation | Accepted |
 | [0031](/docs/decisioni/0031-scuola-e-famiglia-distinti/) | School and family control as separate projects; school hosting only if it cannot read the data | Proposed |
 | [0032](/docs/decisioni/0032-cifratura-da-capo-a-capo/) | End-to-end encryption in family control: keys only on devices | Proposed |
