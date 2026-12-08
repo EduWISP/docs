@@ -86,6 +86,17 @@ No AI feature is in the initial scope.
 7. **Data in the EU**, third-party flows mapped.
 8. **Support for school obligations**: records, notices, DPIA, processor agreement templates.
 
+## Cybersecurity and updates
+
+| Rule / reference | What it means for EduWISP |
+|---|---|
+| **Reg. (EU) 2024/2847 (Cyber Resilience Act)** — essential requirements (Annex I) | Products with digital elements must be **secure by default** and receive **authenticated security updates** for the support period. In EduWISP: no universal default password (the [management panel](/docs/decisioni/0033-pannello-web-di-gestione/) admin uses the password chosen at install and must enable the second factor on first login); updates are installed only if the **signature** is valid, authorised by the parent ([ADR-0034](/docs/decisioni/0034-aggiornamenti-automatici/)); ISOs and releases are signed with the EduWISP key. *To verify with the DPO/lawyer: scope and timing (the CRA applies from 2027).* |
+| CRA — vulnerability handling | Coordinated vulnerability disclosure, software bill of materials (SBOM), timely fixes. In EduWISP: minimal dependencies, code scanning (CodeQL) and dependency updates (Dependabot). *To do: public disclosure policy (SECURITY.md / security.txt) and SBOM.* |
+| **Dir. (EU) 2022/2555 (NIS2)**, transposed by **Legislative Decree 138/2024** | Risk-management and incident-notification duties for essential/important entities. *To verify: whether the school or the host falls in scope, and with what duties.* |
+| **Minimum ICT security measures for public administrations** (AgID Circular 2/2017, based on the CIS Controls) | Baseline controls: inventory, malware protection, access and privilege management, backups, logging. Relevant to an EduWISP server hosted by a state school: the [ansible-eduwisp](https://github.com/EduWISP/ansible-eduwisp) role and the ISOs apply system hardening, firewall, encrypted backups, auditing and privilege separation. |
+| **ETSI EN 303 645** (consumer connected-device security) | Principles such as "no universal default passwords" and secure updateability, also adopted by the CRA: EduWISP follows them on the panel, the apps and managed devices. |
+| **GDPR art. 32** (measures appropriate to the risk) | Concrete measures implement the security-of-processing duty: encrypted data at rest on the family-control server, TLS, mandatory **second factor**, panel privilege separation, action log, signed updates. See [ADR-0025](/docs/decisioni/0025-sicurezza-dati-minori/), [ADR-0032](/docs/decisioni/0032-cifratura-da-capo-a-capo/), [ADR-0033](/docs/decisioni/0033-pannello-web-di-gestione/), [ADR-0034](/docs/decisioni/0034-aggiornamenti-automatici/). |
+
 ## Italian Data Protection Authority guidance for schools
 
 From the Garante's [FAQ "Scuola e privacy"](https://www.gpdp.it/home/faq/scuola-e-privacy) and the 2023 handbook ["La scuola a prova di privacy"](https://www.gpdp.it/scuola): health, disability and learning-disorder (DSA) data are known only to entitled people and never disclosed; students with DSA may use the tools in their personal learning plan (recorders, computers) even where recording is otherwise banned; general communications must not identify pupils (disability, health, bullying, sanctions); schools are controllers and must provide a privacy notice. For EduWISP: per-student app exceptions without any stated reason, notifications only to the people concerned, no surveillance through device cameras, microphones or screens, and a privacy-notice template.

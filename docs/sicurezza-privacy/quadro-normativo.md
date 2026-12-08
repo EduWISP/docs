@@ -78,6 +78,17 @@ L'età di ogni studente si calcola dalla **data di nascita**, mai dalla classe: 
 | **L. 4/2004 (Legge Stanca)** e Linee guida AgID sull'accessibilità | Le interfacce usate dalle scuole devono essere accessibili (riferimento tecnico EN 301 549 / WCAG). Collegato a RNF-008. |
 | **Qualificazione dei servizi cloud per la PA (ACN)** | Un'offerta *cloud hosted* destinata alle scuole statali deve rispettare i requisiti di qualificazione ACN. *Da verificare: livello richiesto per i dati trattati.* |
 
+## Sicurezza informatica e aggiornamenti
+
+| Norma / riferimento | Cosa comporta per EduWISP |
+|---|---|
+| **Reg. (UE) 2024/2847 (Cyber Resilience Act)** — requisiti essenziali (allegato I) | I prodotti con elementi digitali devono essere **sicuri per impostazione predefinita** e ricevere **aggiornamenti di sicurezza autenticati** per la durata del supporto. In EduWISP: nessuna password predefinita universale (l'amministratore del [pannello di gestione](../decisioni/0033-pannello-web-di-gestione.md) usa la password scelta nell'installatore e deve attivare il secondo fattore al primo accesso); aggiornamenti scaricati solo se la **firma** è valida, autorizzati dal genitore ([ADR-0034](../decisioni/0034-aggiornamenti-automatici.md)); ISO e release firmate con la chiave di EduWISP. *Da verificare con il DPO/legale: ambito e tempi (il CRA si applica dal 2027).* |
+| CRA — gestione delle vulnerabilità | Processo di gestione e **divulgazione coordinata** delle vulnerabilità, distinta dei materiali del software (SBOM), correzioni tempestive. In EduWISP: dipendenze ridotte al minimo, analisi del codice (CodeQL) e aggiornamenti delle dipendenze (Dependabot). *Da fare: policy pubblica di divulgazione (SECURITY.md / security.txt) e SBOM.* |
+| **Dir. (UE) 2022/2555 (NIS2)**, recepita dal **D.Lgs. 138/2024** | Obblighi di gestione del rischio e di notifica degli incidenti per i soggetti essenziali o importanti. *Da verificare: se la scuola o chi ospita il server rientra tra i soggetti obbligati, e con quali adempimenti.* |
+| **Misure minime di sicurezza ICT per le PA** (Circolare AgID 2/2017, basata sui CIS Controls) | Controlli di base: inventario, protezione da software malevolo, gestione di accessi e privilegi, backup, registri. Rilevante per un server EduWISP ospitato da una scuola statale: il ruolo [ansible-eduwisp](https://github.com/EduWISP/ansible-eduwisp) e le ISO applicano hardening del sistema, firewall, backup cifrati, audit e separazione dei privilegi. |
+| **ETSI EN 303 645** (sicurezza dei dispositivi di consumo connessi) | Principi come «niente password predefinite universali» e aggiornabilità sicura, ripresi anche dal CRA: EduWISP li applica a pannello, app e dispositivi gestiti. |
+| **GDPR art. 32** (misure adeguate al rischio) | Le misure concrete attuano l'obbligo di sicurezza del trattamento: dati a riposo cifrati sul server del controllo familiare, TLS, **secondo fattore** obbligatorio, separazione dei privilegi del pannello, registro delle azioni, aggiornamenti firmati. Vedi [ADR-0025](../decisioni/0025-sicurezza-dati-minori.md), [ADR-0032](../decisioni/0032-cifratura-da-capo-a-capo.md), [ADR-0033](../decisioni/0033-pannello-web-di-gestione.md), [ADR-0034](../decisioni/0034-aggiornamenti-automatici.md). |
+
 ## Indicazioni del Garante per le scuole
 
 Fonti: le [FAQ «Scuola e privacy»](https://www.gpdp.it/home/faq/scuola-e-privacy) e il vademecum [«La scuola a prova di privacy»](https://www.gpdp.it/scuola) (edizione 2023, presentato anche da [AID](https://www.aiditalia.org/news/la-scuola-a-prova-di-privacy-le-indicazioni-del-garante-della-privacy)). Le indicazioni che riguardano EduWISP:
@@ -101,3 +112,4 @@ Fonti: le [FAQ «Scuola e privacy»](https://www.gpdp.it/home/faq/scuola-e-priva
 6. **Trasparenza verso il minore**: lo studente deve poter vedere, in linguaggio adatto all'età, quali regole sono attive e quali dati vengono trattati.
 7. **Dati nell'Unione europea**, con flussi verso terze parti mappati e documentati.
 8. **Supporto agli adempimenti della scuola**: modelli per registro dei trattamenti, informative, DPIA e nomina del responsabile.
+9. **Software aggiornato e autentico**: aggiornamenti di sicurezza tempestivi e installati solo se firmati; nessuna password predefinita universale (CRA, ETSI EN 303 645).
