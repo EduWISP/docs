@@ -19,6 +19,9 @@ ADRs are written in Italian (ADR-0007). This is an English summary; follow the l
 | [0008](/docs/decisioni/0008-conformita-normativa/) | Legal compliance (minors, GDPR, Italian law) is a blocking constraint | Accepted |
 | [0009](/docs/decisioni/0009-solo-software-libero/) | Only open-source, free-of-charge components; build alternatives to proprietary services | Accepted |
 | [0010](/docs/decisioni/0010-un-repository-per-modulo/) | One repository per module, so each can be owned independently | Accepted |
+| [0011](/docs/decisioni/0011-multipiattaforma/) | Platform-independent core: Android is the first agent, other platforms can be added via new agents and protocol profiles | Accepted |
+| [0012](/docs/decisioni/0012-responsabile-del-progetto/) | Project lead: Michele Salerno (final say on decisions, appoints module owners, owns the EduWISP name and logo) | Accepted |
+| [0013](/docs/decisioni/0013-stack-tecnologico/) | Tech stack: Python 3.13 + Django 5.2 LTS, DRF, PostgreSQL 17, Celery + Valkey, HTMX + Bootstrap Italia; Kotlin agent with no Google Play Services, UnifiedPush | Accepted |
 | [0014](/docs/decisioni/0014-family-control-facoltativo-multipiattaforma/) | Optional, parent-chosen Family Control: open-source parental control for the school tablet and family devices (Android, Windows, Linux first; Apple planned for a later phase); data separated from the school; no covert surveillance | Accepted (principles) |
 | [0015](/docs/decisioni/0015-ambienti-del-progetto/) | Environments: server.eduwisp.org; demo with fictitious data only; pilot with real data only after DPIA, legal entity, Art. 28 agreements, ACN check and EU hosting | Accepted |
 | [0016](/docs/decisioni/0016-architettura-del-server/) | Server architecture: single VM ready to scale, Celery + Valkey, separated Family and cyberbullying data, BorgBackup, platform-release upgrades, Monit monitoring, sizing | Accepted |
@@ -34,12 +37,9 @@ ADRs are written in Italian (ADR-0007). This is an English summary; follow the l
 | [0026](/docs/decisioni/0026-tutti-i-dispositivi-del-figlio/) | All the child's devices in one parent app: school tablet with home rules enforced by the DPC, personal devices with family control, separate data | Accepted |
 | [0027](/docs/decisioni/0027-controllo-familiare-app-luoghi-tempo-reale/) | Family control: installed apps and approval of new ones, saved places, live location on request, parent-set PIN and QR pairing, Android 7, emergency calls never blocked | Accepted |
 | [0028](/docs/decisioni/0028-tablet-scuola-registrazione-account/) | School tablets: self-assignment with student number and date of birth, accounts locked, camera and gallery by default, timed class unlock, deputy head | Accepted |
-| [0034](/docs/decisioni/0034-aggiornamenti-automatici/) | Signed automatic updates for non-Play apps, authorised by the parent | Accepted |
-| [0033](/docs/decisioni/0033-pannello-web-di-gestione/) | Web management panel for the server: management network only, fixed actions with no terminal, second factor, privilege separation | Accepted |
+| [0029](/docs/decisioni/0029-controllo-familiare-chiamate/) | Family control: outgoing calls only to emergency numbers and a parent-chosen list, incoming calls always free, no call log | Accepted |
+| [0030](/docs/decisioni/0030-reverse-proxy/) | Reverse proxy in front of the servers: one public IP, TLS passthrough, no access log | Proposed |
 | [0031](/docs/decisioni/0031-scuola-e-famiglia-distinti/) | School and family control as separate projects; school hosting only if it cannot read the data | Proposed |
 | [0032](/docs/decisioni/0032-cifratura-da-capo-a-capo/) | End-to-end encryption in family control: keys only on devices | Proposed |
-| [0030](/docs/decisioni/0030-reverse-proxy/) | Reverse proxy in front of the servers: one public IP, TLS passthrough, no access log | Proposed |
-| [0029](/docs/decisioni/0029-controllo-familiare-chiamate/) | Family control: outgoing calls only to emergency numbers and a parent-chosen list, incoming calls always free, no call log | Accepted |
-| [0013](/docs/decisioni/0013-stack-tecnologico/) | Tech stack: Python 3.13 + Django 5.2 LTS, DRF, PostgreSQL 17, Celery + Valkey, HTMX + Bootstrap Italia; Kotlin agent with no Google Play Services, UnifiedPush | Accepted |
-| [0012](/docs/decisioni/0012-responsabile-del-progetto/) | Project lead: Michele Salerno (final say on decisions, appoints module owners, owns the EduWISP name and logo) | Accepted |
-| [0011](/docs/decisioni/0011-multipiattaforma/) | Platform-independent core: Android is the first agent, other platforms can be added via new agents and protocol profiles | Accepted |
+| [0033](/docs/decisioni/0033-pannello-web-di-gestione/) | Web management panel for the server: management network only, fixed actions with no terminal, second factor, privilege separation | Accepted |
+| [0034](/docs/decisioni/0034-aggiornamenti-automatici/) | Signed automatic updates for non-Play apps, authorised by the parent | Accepted |
