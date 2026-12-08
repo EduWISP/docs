@@ -6,9 +6,8 @@ on:
     paths:
       - "docs/**"
       - ".github/workflows/pages.yml"
+  # Su ogni PR: il controllo «build» è obbligatorio per unire in main.
   pull_request:
-    paths:
-      - "docs/**"
   workflow_dispatch:
 
 permissions:
