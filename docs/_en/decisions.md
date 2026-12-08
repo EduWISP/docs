@@ -34,6 +34,7 @@ ADRs are written in Italian (ADR-0007). This is an English summary; follow the l
 | [0026](/docs/decisioni/0026-tutti-i-dispositivi-del-figlio/) | All the child's devices in one parent app: school tablet with home rules enforced by the DPC, personal devices with family control, separate data | Accepted |
 | [0027](/docs/decisioni/0027-controllo-familiare-app-luoghi-tempo-reale/) | Family control: installed apps and approval of new ones, saved places, live location on request, parent-set PIN and QR pairing, Android 7, emergency calls never blocked | Accepted |
 | [0028](/docs/decisioni/0028-tablet-scuola-registrazione-account/) | School tablets: self-assignment with student number and date of birth, accounts locked, camera and gallery by default, timed class unlock, deputy head | Accepted |
+| [0030](/docs/decisioni/0030-reverse-proxy/) | Reverse proxy in front of the servers: one public IP, TLS passthrough, no access log | Proposed |
 | [0029](/docs/decisioni/0029-controllo-familiare-chiamate/) | Family control: outgoing calls only to emergency numbers and a parent-chosen list, incoming calls always free, no call log | Accepted |
 | [0013](/docs/decisioni/0013-stack-tecnologico/) | Tech stack: Python 3.13 + Django 5.2 LTS, DRF, PostgreSQL 17, Celery + Valkey, HTMX + Bootstrap Italia; Kotlin agent with no Google Play Services, UnifiedPush | Accepted |
 | [0012](/docs/decisioni/0012-responsabile-del-progetto/) | Project lead: Michele Salerno (final say on decisions, appoints module owners, owns the EduWISP name and logo) | Accepted |
