@@ -43,3 +43,4 @@ ADRs are written in Italian (ADR-0007). This is an English summary; follow the l
 | [0032](/docs/decisioni/0032-cifratura-da-capo-a-capo/) | End-to-end encryption in family control: keys only on devices | Proposed |
 | [0033](/docs/decisioni/0033-pannello-web-di-gestione/) | Web management panel for the server: management network only, fixed actions with no terminal, second factor, privilege separation | Accepted |
 | [0034](/docs/decisioni/0034-aggiornamenti-automatici/) | Signed automatic updates for non-Play apps, authorised by the parent | Accepted |
+| [0035](/docs/decisioni/0035-una-app-per-la-famiglia/) | One app for families, with independent school and family-control parts; everything from the apps, never from commands | Accepted |
