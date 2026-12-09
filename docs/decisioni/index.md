@@ -44,6 +44,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0032](0032-cifratura-da-capo-a-capo.md) | Cifratura da capo a capo nel controllo familiare: chiavi solo sui dispositivi | Proposta |
 | [0033](0033-pannello-web-di-gestione.md) | Pannello web di gestione del server: solo dalla rete di gestione, azioni previste senza terminale, secondo fattore, privilegi separati | Accettata |
 | [0034](0034-aggiornamenti-automatici.md) | Aggiornamenti automatici firmati delle app fuori da Play, autorizzati dal genitore | Accettata |
+| [0035](0035-una-app-per-la-famiglia.md) | Una sola app per la famiglia, con scuola e controllo familiare indipendenti; tutto dalle app, mai da comandi | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
