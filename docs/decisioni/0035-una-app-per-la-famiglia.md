@@ -38,7 +38,7 @@ L'app **EduWISP Famiglia** contiene già entrambe le parti, ma una prova complet
 ## Conseguenze
 
 - Server della scuola: un campo pubblico con l'indirizzo del server della famiglia, se c'è, e un'API dell'orario per classe, senza dati personali.
-- Server della famiglia: creazione dell'account dall'app, con verifica in due passaggi come oggi ([ADR-0025](0025-sicurezza-e-protezione-dei-dati.md)).
+- Server della famiglia: creazione dell'account dall'app, con verifica in due passaggi come oggi ([ADR-0025](0025-sicurezza-dati-minori.md)).
 - App Famiglia: primo avvio con la scelta delle parti, conferma con impronta o PIN sulle azioni del punto 6, pulizia dello stato, «Aggiungi un dispositivo» per tutti i sistemi.
 - App del figlio (Android, Windows, Linux, Mac): codice che contiene il server, errori spiegati, installazione e collegamento senza terminale.
 - La scoperta automatica tra server sulla stessa rete di gestione e l'ospitare a scuola il server della famiglia restano legati alla cifratura da capo a capo ([ADR-0032](0032-cifratura-da-capo-a-capo.md)) e si decideranno a parte.
