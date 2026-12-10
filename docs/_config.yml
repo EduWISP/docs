@@ -12,6 +12,10 @@ plugins:
   - jekyll-remote-theme
   - jekyll-relative-links
   - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Immagine per le anteprime social (Open Graph / Twitter), usata da jekyll-seo-tag.
+image: "/assets/images/eduwisp-og.png"
 
 relative_links:
   enabled: true
@@ -49,6 +53,10 @@ just_the_docs:
       nav_fold: false
 
 defaults:
+  - scope:
+      path: ""
+    values:
+      image: "/assets/images/eduwisp-og.png"
   - scope:
       path: ""
       type: en

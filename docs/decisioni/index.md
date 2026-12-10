@@ -2,6 +2,8 @@
 title: Decisioni (ADR)
 nav_order: 7
 has_children: true
+description: "Registro delle decisioni architetturali (ADR) di EduWISP: scelte di progetto motivate e tracciate."
+
 ---
 
 # Registro delle decisioni
