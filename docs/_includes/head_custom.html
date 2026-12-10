@@ -1,2 +1,15 @@
 {% if page.lang and page.lang != site.lang %}<script>document.documentElement.lang = "{{ page.lang }}";</script>{% endif %}
 <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/eduwisp-mark.svg' | relative_url }}">
+{%- comment -%}
+hreflang: collega le versioni nelle due lingue. Nel front matter della pagina:
+  alternate:
+    - lang: it
+      path: /
+    - lang: en
+      path: /en/
+Il primo con lang uguale a site.lang diventa anche x-default.
+{%- endcomment -%}
+{%- for alt in page.alternate -%}
+<link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.path | absolute_url }}">
+{%- if alt.lang == site.lang %}<link rel="alternate" hreflang="x-default" href="{{ alt.path | absolute_url }}">{% endif -%}
+{%- endfor -%}

@@ -2,6 +2,13 @@
 title: Home
 nav_order: 1
 permalink: /
+description: "EduWISP è una piattaforma open source per gestire i dispositivi Android delle scuole e, se la famiglia lo sceglie, quelli personali dei figli. Documentazione del progetto."
+alternate:
+  - lang: it
+    path: /
+  - lang: en
+    path: /en/
+
 ---
 
 # EduWISP
