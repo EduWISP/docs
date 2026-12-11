@@ -55,7 +55,7 @@ rimossi al termine.
 | 1 | Mancava l'intestazione Content-Security-Policy | Media | Corretto e riverificato |
 | 2 | SSH raggiungibile dalla rete interna | Bassa | Filtrato da internet; accesso solo a chiave |
 | 3 | HSTS senza `includeSubDomains` | Bassa | Corretto e applicato |
-| 4 | Nessun Web Application Firewall | Bassa | Predisposto (CrowdSec, opzionale) |
+| 4 | Nessun Web Application Firewall | Bassa | **Attivato**: CrowdSec distribuito, blocco al bordo |
 | 5 | Amministrazione raggiungibile da internet | Bassa / Info | Accettato dietro login + verifica in due passaggi; restrizione pronta |
 | 6 | Intestazioni duplicate e una mancante | Cosmetico | Corretto e applicato |
 
@@ -101,6 +101,6 @@ Eseguite sulla demo, tutte **superate**:
 ## Da completare
 
 - Applicazione ai server dei rilievi #3 e #6 con il deploy (fatta e verificata).
-- Attivazione e prova del WAF CrowdSec (#4), opzionale, per singolo server.
+- WAF CrowdSec (#4): **fatto**. Architettura distribuita (rilevamento sugli app server dai log HTTP con IP reali, blocco nftables sul proxy, o tutto in locale su un server indipendente); whitelist delle reti private e dei crawler legittimi. Attivo con blocco reale in produzione e incluso nella ISO EduWISP Family.
 - Scansione autenticata di applicazione e API con OWASP ZAP (approfondimento
   facoltativo).
