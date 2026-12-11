@@ -54,7 +54,7 @@ produced no findings at low severity or above (informational entries only).
 | 1 | Missing Content-Security-Policy header | Medium | Fixed and re-verified |
 | 2 | SSH reachable from the internal network | Low | Filtered from the internet; key-only access |
 | 3 | HSTS without `includeSubDomains` | Low | Fixed and deployed |
-| 4 | No Web Application Firewall | Low | Prepared (CrowdSec, optional) |
+| 4 | No Web Application Firewall | Low | **Deployed**: distributed CrowdSec, edge blocking |
 | 5 | Admin reachable from the internet | Low / Info | Accepted behind login + two-factor; restriction ready |
 | 6 | Duplicated headers and one missing | Cosmetic | Fixed and deployed |
 
@@ -97,5 +97,5 @@ Run on the demo, all **passed**:
 ## Remaining
 
 - Deploy of findings #3 and #6 to the servers (done and verified).
-- Enabling and testing the CrowdSec WAF (#4), optional, per server.
+- CrowdSec WAF (#4): **done**. Distributed architecture (detection on app servers from HTTP logs with real client IPs, nftables blocking on the proxy, or all local on a standalone server); private-network and good-actor whitelists. Enforcing in production and shipped in the EduWISP Family ISO.
 - Optional authenticated scan of application and API with OWASP ZAP.
