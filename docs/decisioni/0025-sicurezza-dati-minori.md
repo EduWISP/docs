@@ -58,11 +58,12 @@ Con il controllo familiare completo ([ADR-0024](0024-controllo-familiare-complet
 
 - I genitori devono installare un'app di autenticazione: la guida nell'app lo spiega in due passi, con il pulsante che apre direttamente l'app.
 - Chi perde telefono e codici di recupero deve chiedere l'azzeramento all'amministratore.
+- Fatto dopo la stesura:
+  - CSP sul portale (dicembre 2026, su tutti i server del progetto);
+  - [revisione esterna della sicurezza (test di penetrazione)](../sicurezza-privacy/test-di-penetrazione.md): eseguita il 2026-12-10, postura buona, nessun rilievo grave o critico.
 - Ancora da fare:
-  - CSP sul portale;
   - verifica della cifratura del disco della VM;
   - Lynis oltre 78/100;
-  - revisione esterna della sicurezza (penetration test);
   - verifica in due passaggi anche dal portale web (oggi si attiva dall'app).
 
 ## Alternative considerate
