@@ -27,6 +27,16 @@ Il responsabile del progetto è **Michele Salerno**, fondatore di EduWISP ([ADR-
 
 Le proposte dovrebbero essere discusse pubblicamente, motivate e registrate. Le decisioni architetturali rilevanti sono documentate con Architecture Decision Records (ADR) nel [registro delle decisioni](../decisioni/index.md).
 
+## Uso dell'intelligenza artificiale
+
+Gli strumenti di IA (per esempio assistenti alla scrittura di codice e di documentazione) sono **ammessi, ma solo se usati in modo responsabile**. Nello sviluppo di EduWISP l'IA è un **ausilio sotto stretto controllo umano**, mai un decisore. Le regole, nello spirito di progetti affini come OpenWISP:
+
+- **Sempre controllo umano, solo su indicazione di una persona.** L'IA non agisce di propria iniziativa; **nessuna decisione è presa dall'IA.** Ogni scelta — tecnica, di progetto, di sicurezza e di privacy — è presa e verificata da persone, e l'ultima parola è del responsabile del progetto.
+- **Chi contribuisce capisce, prova e sa spiegare ogni modifica che invia.** Se non sei in grado di spiegare, mantenere e verificare il codice che proponi, non aprire la pull request. La responsabilità è sempre della persona, a prescindere dagli strumenti usati.
+- **L'IA non è autrice né co-autrice.** L'unico autore di ogni contributo è la persona che lo firma (DCO); commit, pull request, issue e rilasci **non riportano mai l'IA** come autore o co-autore.
+
+L'abuso di questi strumenti può portare alla limitazione temporanea dei contributi e, se reiterato, al blocco permanente. Questa trasparenza è un impegno esplicito, a maggior ragione perché il software riguarda dispositivi usati da minori.
+
 ## Canali
 
 - **[Discussions](https://github.com/EduWISP/docs/discussions):** idee, domande, confronto aperto.
