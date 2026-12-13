@@ -33,7 +33,6 @@ Gli strumenti di IA (per esempio assistenti alla scrittura di codice e di docume
 
 - **Sempre controllo umano, solo su indicazione di una persona.** L'IA non agisce di propria iniziativa; **nessuna decisione è presa dall'IA.** Ogni scelta — tecnica, di progetto, di sicurezza e di privacy — è presa e verificata da persone, e l'ultima parola è del responsabile del progetto.
 - **Chi contribuisce capisce, prova e sa spiegare ogni modifica che invia.** Se non sei in grado di spiegare, mantenere e verificare il codice che proponi, non aprire la pull request. La responsabilità è sempre della persona, a prescindere dagli strumenti usati.
-- **L'IA non è autrice né co-autrice.** L'unico autore di ogni contributo è la persona che lo firma (DCO); commit, pull request, issue e rilasci **non riportano mai l'IA** come autore o co-autore.
 
 L'abuso di questi strumenti può portare alla limitazione temporanea dei contributi e, se reiterato, al blocco permanente. Questa trasparenza è un impegno esplicito, a maggior ragione perché il software riguarda dispositivi usati da minori.
 
