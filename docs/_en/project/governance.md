@@ -27,6 +27,15 @@ The project lead is **Michele Salerno**, founder of EduWISP (ADR-0012): final sa
 
 Proposals are discussed publicly, justified and recorded. Relevant decisions are documented as Architecture Decision Records in the [decision log](../decisions.md).
 
+## Use of artificial intelligence
+
+AI tools (for example code and documentation assistants) are **allowed, but only when used responsibly**. In EduWISP's development, AI is an **aid kept under strict human control**, never a decision-maker. The rules, in the spirit of kindred projects such as OpenWISP:
+
+- **Always human control, only on a person's instruction.** The AI never acts on its own initiative; **no decision is taken by the AI.** Every choice — technical, design, security and privacy — is made and verified by people, and the final say is the project lead's.
+- **Contributors understand, test and can explain every change they submit.** If you cannot explain, maintain and verify the code you propose, do not open the pull request. Responsibility always rests with the person, whatever tools were used.
+
+Abuse of these tools may lead to a temporary limit on contributions and, if repeated, to a permanent ban. This transparency is an explicit commitment, all the more so because the software concerns devices used by minors.
+
 ## Channels
 
 - **[Discussions](https://github.com/EduWISP/docs/discussions):** ideas, questions, open debate.
