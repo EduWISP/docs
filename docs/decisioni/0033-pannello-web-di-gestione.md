@@ -8,6 +8,7 @@ nav_order: 33
 
 - **Stato:** Accettata (Michele Salerno, 2026-12-04). Si comincia dal pannello in sola lettura.
 - **Data:** 2026-12-04
+- **Aggiornamento (2026-12-14):** il pannello diventa **scrivibile su una sola area senza dati personali** — i **certificati** del sito (e, in seguito, i **siti del proxy**). Tutto il resto resta in sola lettura. Motivazione: l'amministratore del server è già root (vedi ADR-0024), quindi una GUI guidata per i certificati non espone nulla di nuovo; evita errori e passaggi a mano via SSH, nello stile di Proxmox.
 
 ## Contesto
 
@@ -52,6 +53,8 @@ Un pannello web è anche una porta d'ingresso in più verso un server che custod
 9. **Funziona anche con i dati chiusi**, perché serve proprio ad aprirli. Per questo i suoi pochi dati stanno sul disco di sistema, leggibili solo dal servizio, e non sui dati cifrati: utenti del pannello, impronte delle password, segreti TOTP. Non contengono dati di minori.
 10. **Uguale per tutte le ISO** (family, scuola, backup), con le sezioni adatte a ciascun server.
 11. **Prima dell'uso con dati veri:** codice aperto, test automatici, revisione del codice e un penetration test del pannello fatto da terzi.
+12. **Scrittura limitata (2026-12-14).** Il pannello può modificare **solo**: il certificato del sito (carica un certificato proprio, oppure Let's Encrypt con verifica HTTP-01 o DNS-01, e rinnovo) e — in seguito — i siti pubblicati dal proxy. Mai dati personali, account, database o impostazioni del trattamento.
+13. **Il pannello resta senza privilegi.** Non esegue lui i comandi privilegiati: scrive una richiesta in `/etc/eduwisp-management/`, e un piccolo **worker eseguito da root** (attivato da una path-unit systemd) la applica — emette o installa il certificato e ricarica nginx — poi scrive l'esito che la scheda mostra. I domini li legge dalla configurazione viva di nginx, non dalla richiesta, così una richiesta non può chiedere certificati per domini arbitrari. Le credenziali DNS si mostrano come «impostate/non impostate», mai in chiaro.
 
 ## Alternative considerate
 
