@@ -48,7 +48,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0034](0034-aggiornamenti-automatici.md) | Aggiornamenti automatici firmati delle app fuori da Play, autorizzati dal genitore | Accettata |
 | [0035](0035-una-app-per-la-famiglia.md) | Una sola app per la famiglia, con scuola e controllo familiare indipendenti; tutto dalle app, mai da comandi | Accettata |
 | [0036](0036-piu-istanze-stessa-macchina.md) | Più istanze EduWISP sulla stessa macchina | Accettata |
-| [0037](0037-crowdsec-blocco-al-bordo-multi-lapi.md) | CrowdSec, blocco al bordo con più LAPI | Proposta |
+| [0037](0037-crowdsec-blocco-al-bordo-multi-lapi.md) | CrowdSec, blocco al bordo con più LAPI | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 

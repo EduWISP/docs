@@ -6,7 +6,7 @@ nav_order: 37
 
 # ADR-0037: CrowdSec, blocco al bordo con più LAPI
 
-- **Stato:** Proposta
+- **Stato:** Accettata
 - **Data:** 2026-12-16
 
 ## Contesto
