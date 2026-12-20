@@ -6,7 +6,7 @@ nav_order: 38
 
 # ADR-0038: Registrazione dei genitori dal sito
 
-- **Stato:** Proposta
+- **Stato:** Accettata
 - **Data:** 2026-12-20
 
 ## Contesto
