@@ -49,6 +49,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0035](0035-una-app-per-la-famiglia.md) | Una sola app per la famiglia, con scuola e controllo familiare indipendenti; tutto dalle app, mai da comandi | Accettata |
 | [0036](0036-piu-istanze-stessa-macchina.md) | Più istanze EduWISP sulla stessa macchina | Accettata |
 | [0037](0037-crowdsec-blocco-al-bordo-multi-lapi.md) | CrowdSec, blocco al bordo con più LAPI | Accettata |
+| [0038](0038-registrazione-dei-genitori.md) | Registrazione dei genitori dal sito: conferma dell'email e approvazione di un amministratore | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
