@@ -69,8 +69,12 @@ ai log, il blocco resta al bordo e nessun nodo centrale aggiuntivo viene introdo
   nome della LAPI). Con lista vuota il bouncer non parte (comportamento attuale). La chiave di
   ciascuna LAPI si ottiene sull'app server con `cscli bouncers add` e si consegna al proxy
   (pannello di gestione o Ansible), mai in chiaro nei repository.
-- `ansible-eduwisp`: l'application server espone la LAPI alla sola rete di amministrazione (LAN),
-  mai su Internet, e offre un modo per registrare il bouncer di bordo e comunicarne la chiave.
+- `ansible-eduwisp`: con `eduwisp_crowdsec_lapi_edge` la LAPI locale ascolta anche sulla LAN e il
+  firewall apre la porta 8080 **solo** agli indirizzi del reverse proxy (`eduwisp_proxy_addresses`),
+  mai su Internet; la chiave del bouncer di bordo si registra con `eduwisp_crowdsec_register_bouncers`.
+  L'agente locale continua a parlare con la LAPI su 127.0.0.1.
+- Firewall di proxy e app server: niente `flush ruleset` e ricarica invece di riavvio, perché
+  le tabelle dei bouncer (e di fail2ban) non devono sparire a ogni cambio di regole.
 - Pannello di gestione (scheda Proxy): elenca le LAPI collegate e lo stato di ciascun bouncer
   (collegato / fermo), coerente con [ADR-0033](0033-pannello-web-di-gestione.md); nessun dato
   personale, solo URL e stato.

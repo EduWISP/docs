@@ -44,3 +44,5 @@ ADRs are written in Italian (ADR-0007). This is an English summary; follow the l
 | [0033](/docs/decisioni/0033-pannello-web-di-gestione/) | Web management panel for the server: management network only, fixed actions with no terminal, second factor, privilege separation | Accepted |
 | [0034](/docs/decisioni/0034-aggiornamenti-automatici/) | Signed automatic updates for non-Play apps, authorised by the parent | Accepted |
 | [0035](/docs/decisioni/0035-una-app-per-la-famiglia/) | One app for families, with independent school and family-control parts; everything from the apps, never from commands | Accepted |
+| [0036](/docs/decisioni/0036-piu-istanze-stessa-macchina/) | Multiple EduWISP instances on the same machine | Accepted |
+| [0037](/docs/decisioni/0037-crowdsec-blocco-al-bordo-multi-lapi/) | CrowdSec: edge blocking with multiple LAPIs | Proposed |
