@@ -50,6 +50,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0036](0036-piu-istanze-stessa-macchina.md) | Più istanze EduWISP sulla stessa macchina | Accettata |
 | [0037](0037-crowdsec-blocco-al-bordo-multi-lapi.md) | CrowdSec, blocco al bordo con più LAPI | Accettata |
 | [0038](0038-registrazione-dei-genitori.md) | Registrazione dei genitori dal sito: conferma dell'email e approvazione di un amministratore | Accettata |
+| [0039](0039-app-figlio-device-owner.md) | App del figlio come device owner: VPN e DNS privato bloccati, posizione senza finestre per i minorenni | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
