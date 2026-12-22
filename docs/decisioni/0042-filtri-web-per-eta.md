@@ -6,7 +6,7 @@ nav_order: 42
 
 # ADR-0042: Filtri web per età sui dispositivi dei figli
 
-- **Stato:** Proposta
+- **Stato:** Accettata
 - **Data:** 2026-12-22
 
 ## Contesto
