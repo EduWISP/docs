@@ -6,7 +6,7 @@ nav_order: 31
 
 # ADR-0031: Scuola e controllo familiare, due progetti distinti
 
-- **Stato:** Proposta (direzione indicata da Michele Salerno il 2026-12-03; testo da approvare)
+- **Stato:** Accettata (punti 1–3, 5 e 6 in vigore: server, database, ISO e istanze separati, family.eduwisp.org solo famiglia). Il punto 4 resta un divieto: niente server della famiglia ospitato a scuola finché non c'è l'[ADR-0032](0032-cifratura-da-capo-a-capo.md) con una verifica esterna.
 - **Data:** 2026-12-03
 
 ## Contesto

@@ -117,3 +117,10 @@ Il filtro non è mai nascosto. Quando un sito è bloccato:
   2. app del figlio Android;
   3. app del genitore;
   4. PC (Windows, Linux, Mac).
+
+## Note di attuazione (23 dicembre 2026)
+
+- **Fatto:** server ([eduwisp-family#24](https://github.com/EduWISP/eduwisp-family/pull/24), piattaforma 1.0.2 su demo e family), app del figlio Android ([eduwisp-family-android#29](https://github.com/EduWISP/eduwisp-family-android/pull/29)), app del genitore ([eduwisp-app-famiglia#37](https://github.com/EduWISP/eduwisp-app-famiglia/pull/37)). Computer Windows, Linux e Mac: [eduwisp-family-desktop#11](https://github.com/EduWISP/eduwisp-family-desktop/pull/11), provato dal vivo solo su Linux.
+- **Proposta di modifica, da approvare:** con il device owner la VPN è sempre attiva **senza** *lockdown*. La VPN porta solo il DNS: con il lockdown, se si fermasse, il telefono resterebbe senza rete. Il figlio non la spegne comunque, perché le impostazioni VPN sono bloccate (ADR-0039), e se il filtro si spegne il genitore riceve l'avviso.
+- **Liste UT1:** licenza CC BY-SA 4.0 secondo il mirror pubblico su GitHub; la pagina dell'Università di Tolosa non era raggiungibile per confermarlo. Alcune categorie sono piccole (armi: 35 nomi; chat, social, droghe e violenza: poche centinaia): bloccano i siti principali, non tutti.
+- **Da aggiungere:** un elenco di siti di aiuto (Telefono Azzurro, 114, 1522…) mai bloccati, come i numeri di emergenza per le chiamate (vedi la [DPIA](../sicurezza-privacy/dpia-controllo-familiare.md)).

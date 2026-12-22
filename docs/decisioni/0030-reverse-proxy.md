@@ -6,7 +6,7 @@ nav_order: 30
 
 # ADR-0030: Reverse proxy davanti ai server
 
-- **Stato:** Proposta (reverse proxy chiesto da Michele Salerno; testo da approvare, provato solo in container)
+- **Stato:** Accettata (in produzione dal 3 dicembre 2026 sul CT/VM proxy, rifatto dalla ISO v1.2.1; esteso da [ADR-0037](0037-crowdsec-al-bordo.md) per CrowdSec)
 - **Data:** 2026-12-03
 
 ## Contesto
