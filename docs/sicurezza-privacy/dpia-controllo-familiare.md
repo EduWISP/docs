@@ -14,8 +14,8 @@ nav_order: 8
 |---|---|
 | Finalità | Aiutare i genitori a proteggere il figlio minorenne: posizione attuale, tempo d'uso, orari e limiti delle app ([ADR-0024](../decisioni/0024-controllo-familiare-completo.md)) |
 | Interessati | Figli minorenni (dai 18 anni solo con il loro consenso); genitori e tutori |
-| Dati | Ultima posizione (solo l'ultima, cifrata); minuti di uso per app (30 giorni); regole; avvisi; richieste del figlio; nome e data di nascita facoltativa del figlio; account dei familiari; registro di chi ha visto la posizione (90 giorni) |
-| Esclusi (RC-005) | Messaggi, chat, foto, chiamate, siti, testo digitato, storico delle posizioni, sorveglianza nascosta |
+| Dati | Ultima posizione (solo l'ultima, cifrata); minuti di uso per app (30 giorni); regole; avvisi; richieste del figlio; nome e data di nascita facoltativa del figlio; account dei familiari; registro di chi ha visto la posizione (90 giorni); filtro web: siti **bloccati** (nome e categoria, cifrati, 30 giorni) e richieste di aprirli ([ADR-0042](../decisioni/0042-filtri-web-per-eta.md)) |
+| Esclusi (RC-005) | Messaggi, chat, foto, chiamate, cronologia dei siti visitati (si registrano solo i tentativi bloccati), contenuto delle pagine, testo digitato, storico delle posizioni, sorveglianza nascosta |
 | Chi decide | I genitori; il gestore del server del controllo familiare tratta i dati per loro conto (da definire nel contratto: responsabile del trattamento, art. 28 GDPR) |
 | Dove | Server separato da quello della scuola, nell'Unione europea; la scuola non vede mai questi dati |
 
@@ -52,6 +52,17 @@ nav_order: 8
 | Il blocco delle chiamate ferma una richiesta di aiuto | Alta | Emergenze in un elenco fisso nell'app, rubrica obbligatoria, in caso di errore la chiamata parte, chiamate in arrivo libere | Da provare su un telefono vero con SIM |
 | Un blocco impedisce di chiedere aiuto | Alta | App di sistema per telefonare mai bloccate, pulsante di emergenza | Da provare su più marche |
 
+### Novità da valutare: filtro web per età ([ADR-0042](../decisioni/0042-filtri-web-per-eta.md))
+
+| Rischio | Gravità | Misure | Residuo |
+|---|---|---|---|
+| I siti bloccati rivelano interessi, salute, fede o orientamento del figlio | Alta | Si registrano solo i tentativi **bloccati** (mai la navigazione), cifrati, per 30 giorni, visibili ai soli familiari; categorie limitate (adulti, azzardo, incontri, chat, social, armi, droghe, violenza); il figlio sa quali categorie sono bloccate | Medio: il nome di un sito bloccato può dire molto |
+| Il filtro blocca informazioni utili (salute, educazione sessuale, aiuto) | Alta | Categorie per età dalla data di nascita, «Chiedi di aprirlo» dal figlio, siti sempre consentiti dal genitore, nessun blocco per parole chiave | Medio: serve un elenco di siti di aiuto (Telefono Azzurro, 114, 1522…) **mai bloccati**, da aggiungere |
+| Falsi positivi delle liste (filtro di Bloom, circa 1 su 1000) | Bassa | Il genitore consente il sito con un tocco; il figlio può chiederlo | Basso |
+| La VPN locale (Android) o il risolutore DNS (computer) leggono i nomi dei siti | Media | Decisione sul dispositivo, nessun nome consentito inviato o salvato; sul telefono la VPN porta solo il DNS | Basso |
+| Il figlio maggiorenne resta filtrato | Media | Dai 18 anni il filtro si spegne; resta solo se lo sceglie il ragazzo | Basso |
+| Il filtro si aggira (altro DNS, DNS cifrato) | Media | Con il device owner VPN e DNS privato bloccati; DNS cifrato dei browser spento; avviso al genitore se il filtro si spegne | Medio senza device owner |
+
 ## 4. Da completare prima dell'uso reale
 
 1. Parere legale su titolare, responsabile e base giuridica; contratto con il gestore del server.
@@ -62,4 +73,4 @@ nav_order: 8
 
 ---
 
-🇬🇧 *Draft DPIA for family control, to be completed and validated by a data-protection expert before any real use (today only the demo with fictitious data). It covers purpose, data (latest encrypted location only, 30-day usage, access log), proportionality (optional, never hidden, consent from 18), risks and measures (mandatory TOTP, device lock, encryption at rest, pinned roots, school never sees the data, anti-stalkerware safeguards), and what is still needed (legal opinion, child-friendly notice, external penetration test, breach procedure).*
+🇬🇧 *Draft DPIA for family control, to be completed and validated by a data-protection expert before any real use (today only the demo with fictitious data). It covers purpose, data (latest encrypted location only, 30-day usage, access log), proportionality (optional, never hidden, consent from 18), risks and measures (mandatory TOTP, device lock, encryption at rest, pinned roots, school never sees the data, anti-stalkerware safeguards), and what is still needed (legal opinion, child-friendly notice, external penetration test, breach procedure). The age-based web filter (ADR-0042) records only blocked sites (encrypted, 30 days), never browsing; a list of help sites that are never blocked is still to be added.*

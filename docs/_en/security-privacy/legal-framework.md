@@ -51,6 +51,8 @@ Each student's age is computed from their **date of birth**, never from their cl
 
 **Proposals not yet law** (to follow): amendments and bills on minors' access to social media (ban under 13, account linked to a parent's until 15 or 16). They do not change EduWISP, where social media apps are already blocked on student tablets (ADR-0019), but must be checked if passed.
 
+**Web filters and online child protection** (ADR-0042). Art. 7-bis of Decree-Law 28/2020 (Law 70/2020) and AGCOM guidelines (resolution 9/23/CONS) require operators to offer free parental control on minors' SIMs; AGCOM resolution 96/25/CONS requires age verification on adult sites. EduWISP's filter is an extra, parent-chosen tool on the child's device, not a replacement. It processes only blocked attempts, is visible to the child and turns off at 18. *To be checked with a lawyer.*
+
 ## Artificial intelligence
 
 | Law | Impact on EduWISP |
