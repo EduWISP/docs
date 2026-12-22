@@ -32,6 +32,6 @@ The school never sees location or family-control data
 1. [Requirements and ISO](requirements-and-iso.md).
 2. Install each server: [guided](guided-install.md) or [unattended](unattended-install.md), with
    the answers stick, which is easier with more than one server.
-3. Connect the servers: backup, mail, proxy, certificates.
+3. [Connect the servers](connecting-the-servers.md): backup, mail, proxy, certificates.
 
 Install the **backup** first, then **School and Family**, and the **proxy** last.

@@ -33,7 +33,7 @@ La scuola non vede mai la posizione né i dati del controllo familiare: sono dei
    - [guidata](installazione-guidata.md), con le domande alla console;
    - [automatica](installazione-automatica.md), con la chiavetta delle risposte. È il modo più
      comodo quando i server sono più di uno.
-3. Collegamento dei server tra loro: backup, posta, proxy e certificati.
+3. [Collegamento dei server](collegare-i-server.md) tra loro: backup, posta, proxy e certificati.
 
 Conviene installare prima il **backup**, poi i server **Scuola e Famiglia**, e per ultimo il
 **proxy**: finché il proxy non è pronto, i siti non si vedono da Internet.
