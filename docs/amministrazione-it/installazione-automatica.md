@@ -1,7 +1,7 @@
 ---
 title: Installazione automatica
-parent: Architettura
-nav_order: 6
+parent: Amministrazione IT
+nav_order: 4
 ---
 
 # Installazione automatica dalla chiavetta delle risposte
