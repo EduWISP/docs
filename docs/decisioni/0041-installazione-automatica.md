@@ -28,7 +28,7 @@ i campi già compilati, se il file c'era ma non andava bene).
 
 ### Dove si trova il file
 
-Su un volume con etichetta **`CIDATA`** (come il NoCloud di cloud-init) o **`EDUWISP-DATA`**,
+Su un volume con etichetta **`CIDATA`** (come il NoCloud di cloud-init) o **`EDUWISPDATA`**,
 collegato in qualsiasi modo:
 
 - una chiavetta USB, sulle macchine fisiche;
@@ -60,7 +60,7 @@ amministratore, siti del proxy, client del backup, certificato), più:
   genera. La password dell'amministratore EduWISP la genera sempre l'installatore.
 
 Lo prepara lo strumento `eduwisp-risposte`, che chiede le password da terminale senza mostrarle,
-salva solo le impronte e produce la piccola ISO `EDUWISP-DATA`: la stessa immagine si scrive sulla chiavetta USB o si
+salva solo le impronte e produce la piccola ISO `EDUWISPDATA`: la stessa immagine si scrive sulla chiavetta USB o si
 carica sull'hypervisor.
 
 ### Codice dei dati e credenziali
