@@ -1,7 +1,7 @@
 ---
 title: Unattended install
-parent: Architecture
-nav_order: 6
+parent: IT administration
+nav_order: 4
 ---
 
 # Unattended install from the answers stick
