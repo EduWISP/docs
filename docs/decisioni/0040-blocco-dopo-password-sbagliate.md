@@ -6,7 +6,7 @@ nav_order: 40
 
 # ADR-0040: Blocco dell'account dopo troppe password sbagliate
 
-- **Stato:** Proposta
+- **Stato:** Accettata
 - **Data:** 2026-12-22
 
 ## Contesto

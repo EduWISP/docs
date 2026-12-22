@@ -51,7 +51,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0037](0037-crowdsec-blocco-al-bordo-multi-lapi.md) | CrowdSec, blocco al bordo con più LAPI | Accettata |
 | [0038](0038-registrazione-dei-genitori.md) | Registrazione dei genitori dal sito: conferma dell'email e approvazione di un amministratore | Accettata |
 | [0039](0039-app-figlio-device-owner.md) | App del figlio come device owner: VPN e DNS privato bloccati, posizione senza finestre per i minorenni | Accettata |
-| [0040](0040-blocco-dopo-password-sbagliate.md) | Blocco dell'account dopo 5 password sbagliate: sblocco con una nuova password dal link per email | Proposta |
+| [0040](0040-blocco-dopo-password-sbagliate.md) | Blocco dell'account dopo 5 password sbagliate: sblocco con una nuova password dal link per email | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
