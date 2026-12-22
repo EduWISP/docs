@@ -39,6 +39,14 @@ collegato in qualsiasi modo:
 Il file è `eduwisp.json` (oppure `user-data`, se contiene JSON). È JSON, che è anche YAML
 valido: va bene per cloud-init e non richiede librerie in più.
 
+### Una sola chiavetta per tutte le macchine
+
+Lo stesso file può descrivere più macchine: in `macchine` ognuna ha le sue risposte e il **MAC di
+una sua scheda di rete**, mentre `comune` raccoglie i valori uguali per tutte. L'installatore prende
+le risposte della macchina con un suo MAC. Il MAC c'è sia sulle macchine fisiche sia nelle VM, e non
+cambia quando si rifà la VM. Se nessuna macchina corrisponde, o più di una, si apre l'installatore
+guidato con l'errore. Un file per una sola macchina, senza `macchine`, resta valido.
+
 ### Cosa contiene
 
 Le stesse risposte delle pagine dell'installatore (componenti, disco, rete, nomi, accesso,
