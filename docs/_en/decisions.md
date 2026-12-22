@@ -49,3 +49,4 @@ ADRs are written in Italian (ADR-0007). This is an English summary; follow the l
 | [0038](/docs/decisioni/0038-registrazione-dei-genitori/) | Parent self-registration: email confirmation and administrator approval | Accepted |
 | [0039](/docs/decisioni/0039-app-figlio-device-owner/) | Child app as device owner: VPN and private DNS locked, location without prompts for minors | Accepted |
 | [0040](/docs/decisioni/0040-blocco-dopo-password-sbagliate/) | Account lock after 5 wrong passwords: unlocked by choosing a new password from an emailed link | Accepted |
+| [0041](/docs/decisioni/0041-installazione-automatica/) | Unattended install from the ISO: answers on a CIDATA volume, SSH keys, no cleartext passwords | Accepted |
