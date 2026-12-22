@@ -28,7 +28,7 @@ i campi già compilati, se il file c'era ma non andava bene).
 
 ### Dove si trova il file
 
-Su un volume con etichetta **`CIDATA`** (come il NoCloud di cloud-init) o **`EDUWISP-AUTO`**,
+Su un volume con etichetta **`CIDATA`** (come il NoCloud di cloud-init) o **`EDUWISPAUTO`** (11 caratteri, il massimo per una chiavetta FAT),
 collegato in qualsiasi modo:
 
 - una chiavetta USB, sulle macchine fisiche;
