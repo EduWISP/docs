@@ -124,3 +124,51 @@ Il filtro non è mai nascosto. Quando un sito è bloccato:
 - **Proposta di modifica, da approvare:** con il device owner la VPN è sempre attiva **senza** *lockdown*. La VPN porta solo il DNS: con il lockdown, se si fermasse, il telefono resterebbe senza rete. Il figlio non la spegne comunque, perché le impostazioni VPN sono bloccate (ADR-0039), e se il filtro si spegne il genitore riceve l'avviso.
 - **Liste UT1:** licenza CC BY-SA 4.0 secondo il mirror pubblico su GitHub; la pagina dell'Università di Tolosa non era raggiungibile per confermarlo. Alcune categorie sono piccole (armi: 35 nomi; chat, social, droghe e violenza: poche centinaia): bloccano i siti principali, non tutti.
 - **Da aggiungere:** un elenco di siti di aiuto (Telefono Azzurro, 114, 1522…) mai bloccati, come i numeri di emergenza per le chiamate (vedi la [DPIA](../sicurezza-privacy/dpia-controllo-familiare.md)).
+
+## Modifica proposta: pubblicità e tracciamento (23 dicembre 2026)
+
+- **Stato della modifica:** Proposta, da approvare. Il resto dell'ADR resta accettato.
+
+### Contesto
+
+Molte app gratuite e molti siti mostrano ai figli **pubblicità invasive**: banner, video a tutto
+schermo nei giochi, annunci non adatti all'età. Dietro gli annunci ci sono **tracciatori** che
+profilano il minore, cosa che il GDPR (considerando 38, art. 8) chiede di limitare. Il filtro DNS
+sul dispositivo vede già i nomi dei server che le app contattano, quindi può bloccare anche quelli
+della pubblicità.
+
+### Decisione
+
+- Una nuova categoria **«Pubblicità e tracciamento»**, gestita come le altre dal server della
+  famiglia e dalla VPN locale del figlio (Android) o dal servizio di sistema (PC).
+- **Accesa di base per tutte le età minorenni.** Il genitore la può spegnere. Da 18 anni segue la
+  regola generale: il filtro si spegne, a meno che il ragazzo non lo chieda.
+- **Silenziosa**, a differenza delle altre categorie:
+  - nessuna notifica al figlio;
+  - nessun tentativo mandato al server, nessun avviso né riepilogo al genitore.
+  Le richieste bloccate sarebbero centinaia al giorno: avvisi inutili e dati raccolti senza motivo.
+- Il genitore può **consentire un singolo sito** se un'app smette di funzionare, con le eccezioni
+  che esistono già. Nell'app del figlio la categoria compare nell'elenco delle regole, così il
+  figlio sa che c'è.
+- **Liste aperte**, scaricate dal server della famiglia come le altre. Candidate: StevenBlack
+  (MIT) e Hagezi (GPL-3.0). Licenza, dimensione e frequenza di aggiornamento sono **da verificare**
+  prima dell'uso ([ADR-0009](0009-solo-software-libero.md)). Si preferisce una lista prudente, che
+  blocca meno ma rompe meno app.
+- I **siti di aiuto** e i nomi che servono alle chiamate e ai servizi di sistema non si bloccano
+  mai, come per le altre categorie.
+
+### Limiti dichiarati
+
+- Non si bloccano le pubblicità servite dagli **stessi server dei contenuti**, per esempio quelle
+  di YouTube o di Instagram: bloccarle vorrebbe dire bloccare il servizio.
+- Alcune app gratuite possono **non funzionare** o non dare le ricompense legate ai video
+  pubblicitari.
+- La lista può bloccare per sbaglio un sito normale: il genitore lo consente con un'eccezione.
+
+### Conseguenze
+
+- Una categoria in più nel server, con un'opzione «silenziosa» che le app rispettano.
+- Le app di distribuzione: l'app del figlio è distribuita **fuori da Google Play**, che vieta le
+  app che bloccano la pubblicità di altre app. L'app Genitore, su Play, non blocca niente.
+- Il quadro normativo e la DPIA del controllo familiare vanno aggiornati: meno dati raccolti dai
+  terzi, nessun dato in più raccolto da EduWISP.
