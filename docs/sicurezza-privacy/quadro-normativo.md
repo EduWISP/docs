@@ -53,6 +53,8 @@ L'età di ogni studente si calcola dalla **data di nascita**, mai dalla classe: 
 
 **Proposte non ancora legge** (da seguire): emendamenti e disegni di legge sull'accesso dei minori ai social (divieto sotto i 13 anni, account collegato a quello dei genitori fino a 15 o 16 anni). Non cambiano EduWISP, dove i social sono già vietati sui tablet degli studenti ([ADR-0019](../decisioni/0019-app-consentite.md)), ma vanno verificati se approvati.
 
+**Filtri web e protezione dei minori online** ([ADR-0042](../decisioni/0042-filtri-web-per-eta.md)). L'art. 7-bis del D.L. 28/2020 (convertito dalla L. 70/2020) e le linee guida AGCOM (delibera 9/23/CONS) chiedono agli operatori di offrire gratis il *parental control* sulle SIM dei minori; la delibera AGCOM 96/25/CONS chiede la verifica dell'età ai siti per adulti. Il filtro di EduWISP è uno strumento in più, scelto dai genitori e sul dispositivo del figlio: non sostituisce quei servizi. Tratta solo i tentativi bloccati (minimizzazione, art. 5 GDPR), resta visibile al figlio e si spegne a 18 anni. *Da verificare con un legale: testo vigente delle delibere e interazione con il filtro degli operatori.*
+
 ## Intelligenza artificiale
 
 | Norma | Cosa comporta per EduWISP |
