@@ -168,7 +168,15 @@ della pubblicità.
 ### Conseguenze
 
 - Una categoria in più nel server, con un'opzione «silenziosa» che le app rispettano.
-- Distribuzione: l'app del figlio è distribuita **fuori da Google Play**, che vieta le
-  app che bloccano la pubblicità di altre app. L'app Genitore, su Play, non blocca niente.
+- **Negozi di app.** Oggi l'app del figlio è distribuita fuori dai negozi, ma un giorno potrebbe
+  andare su **Google Play** e sull'**App Store**. Google Play vieta le app che bloccano o
+  disturbano la pubblicità di altre app; le regole Apple vanno **verificate**. Per questo:
+  - il blocco della pubblicità è una **funzione separata** dell'app del figlio, che si può
+    togliere in fase di compilazione (per esempio una variante «negozio» senza la categoria);
+  - il dispositivo dice al server se la supporta, e l'**app Genitore mostra la categoria solo ai
+    figli i cui dispositivi la supportano**. Sugli altri il genitore legge perché non c'è;
+  - la versione distribuita fuori dai negozi (APK firmato dal server della famiglia, PC) la
+    mantiene.
+  L'app Genitore non blocca niente, quindi non ha questo problema.
 - Il quadro normativo e la DPIA del controllo familiare vanno aggiornati: meno dati raccolti dai
   terzi, nessun dato in più raccolto da EduWISP.
