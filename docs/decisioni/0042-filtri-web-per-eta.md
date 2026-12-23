@@ -125,9 +125,9 @@ Il filtro non è mai nascosto. Quando un sito è bloccato:
 - **Liste UT1:** licenza CC BY-SA 4.0 secondo il mirror pubblico su GitHub; la pagina dell'Università di Tolosa non era raggiungibile per confermarlo. Alcune categorie sono piccole (armi: 35 nomi; chat, social, droghe e violenza: poche centinaia): bloccano i siti principali, non tutti.
 - **Da aggiungere:** un elenco di siti di aiuto (Telefono Azzurro, 114, 1522…) mai bloccati, come i numeri di emergenza per le chiamate (vedi la [DPIA](../sicurezza-privacy/dpia-controllo-familiare.md)).
 
-## Modifica proposta: pubblicità e tracciamento (23 dicembre 2026)
+## Modifica: pubblicità e tracciamento (23 dicembre 2026)
 
-- **Stato della modifica:** Proposta, da approvare. Il resto dell'ADR resta accettato.
+- **Stato della modifica:** Accettata (23 dicembre 2026).
 
 ### Contesto
 
