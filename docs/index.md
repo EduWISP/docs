@@ -19,13 +19,13 @@ Piattaforma open source per la gestione dei dispositivi Android di proprietà de
 
 [Leggi la visione](progetto/visione.md){: .btn .btn-primary .mr-2 }
 [Partecipa alla discussione](https://github.com/EduWISP/docs/discussions){: .btn .mr-2 }
-[Prova la demo](https://demo.eduwisp.org){: .btn .mr-2 }
+[Prova la demo](https://demo-school.eduwisp.org){: .btn .mr-2 }
 [English](/docs/en/){: .btn }
 
 ---
 
 {: .warning }
-> **Stato: progettazione e primo prototipo.** Il software non è ancora pronto per le scuole. Su [demo.eduwisp.org](https://demo.eduwisp.org) gira un ambiente di prova con **soli dati fittizi** ([ADR-0015](decisioni/0015-ambienti-del-progetto.md)). Accedi con utente **`demo`** e password **`demo`**: l'account è in sola lettura e permette di vedere l'interfaccia anche come dirigente, docente o famiglia.
+> **Stato: progettazione e primo prototipo.** Il software non è ancora pronto per le scuole. Su [demo-school.eduwisp.org](https://demo-school.eduwisp.org) gira un ambiente di prova con **soli dati fittizi** ([ADR-0015](decisioni/0015-ambienti-del-progetto.md)). Accedi con utente **`demo`** e password **`demo`**: l'account è in sola lettura e permette di vedere l'interfaccia anche come dirigente, docente o famiglia.
 
 ## Cos'è EduWISP
 

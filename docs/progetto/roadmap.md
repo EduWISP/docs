@@ -23,7 +23,7 @@ La roadmap è progettuale e non indica date o promesse di rilascio.
 
 ## Ambienti
 
-- **Ora:** `demo.eduwisp.org` su `server.eduwisp.org`, solo con dati fittizi.
+- **Ora:** `demo-school.eduwisp.org` e `demo-family.eduwisp.org`, dietro il reverse proxy, solo con dati fittizi.
 - **Dopo i requisiti legali:** `pilota.eduwisp.org` con scuole aderenti ([ADR-0015](../decisioni/0015-ambienti-del-progetto.md)).
 
 ## Installazione del server: ordine dei lavori
