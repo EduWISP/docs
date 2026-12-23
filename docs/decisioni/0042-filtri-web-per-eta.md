@@ -168,7 +168,7 @@ della pubblicità.
 ### Conseguenze
 
 - Una categoria in più nel server, con un'opzione «silenziosa» che le app rispettano.
-- Le app di distribuzione: l'app del figlio è distribuita **fuori da Google Play**, che vieta le
+- Distribuzione: l'app del figlio è distribuita **fuori da Google Play**, che vieta le
   app che bloccano la pubblicità di altre app. L'app Genitore, su Play, non blocca niente.
 - Il quadro normativo e la DPIA del controllo familiare vanno aggiornati: meno dati raccolti dai
   terzi, nessun dato in più raccolto da EduWISP.
