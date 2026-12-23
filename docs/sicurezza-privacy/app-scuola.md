@@ -14,7 +14,7 @@ L'app **EduWISP Scuola** (`org.eduwisp.scuola`) è un software libero (licenza A
 
 L'app si collega **al server EduWISP del tuo istituto**, che indichi al primo accesso. I dati che vedi (classi, studenti, tablet, richieste di app) sono trattati dall'**istituto scolastico**, che ne è titolare: per l'informativa completa e per esercitare i tuoi diritti rivolgiti all'istituto. Il progetto EduWISP non riceve questi dati.
 
-L'ambiente di prova `demo.eduwisp.org` contiene **solo dati inventati**.
+L'ambiente di prova `demo-school.eduwisp.org` contiene **solo dati inventati**.
 
 ## Quali dati usa l'app
 

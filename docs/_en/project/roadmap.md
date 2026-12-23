@@ -23,7 +23,7 @@ The roadmap describes design phases; it does not state dates or release commitme
 
 ## Environments
 
-- **Now:** `demo.eduwisp.org` on `server.eduwisp.org`, fictitious data only.
+- **Now:** `demo-school.eduwisp.org` and `demo-family.eduwisp.org`, behind the reverse proxy, fictitious data only.
 - **After legal requirements:** `pilota.eduwisp.org` with participating schools (ADR-0015).
 
 ## Server installation: order of work

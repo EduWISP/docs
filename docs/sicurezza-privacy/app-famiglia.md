@@ -14,7 +14,7 @@ L'app **EduWISP Famiglia** (`org.eduwisp.famiglia`) è un software libero (licen
 
 L'app si collega **al server EduWISP della scuola**, che indichi al primo accesso. I dati che vedi sui tuoi figli (classe, tablet della scuola, app consentite, richieste di app) sono trattati dall'**istituto scolastico**, che ne è titolare: per l'informativa completa e per esercitare i tuoi diritti rivolgiti all'istituto. Il progetto EduWISP non riceve questi dati.
 
-L'ambiente di prova `demo.eduwisp.org` contiene **solo dati inventati**.
+L'ambiente di prova `demo-school.eduwisp.org` contiene **solo dati inventati**.
 
 ## Cosa vedi
 
@@ -38,7 +38,7 @@ L'app **non salva dati dei figli** sul telefono: li chiede al server ogni volta.
 
 Se lo scegli, l'app segue anche il **telefono personale di tuo figlio minorenne**, su cui va installata l'app «EduWISP Controllo familiare» ([ADR-0024](../decisioni/0024-controllo-familiare-completo.md)). È uno strumento per **genitori e tutori di figli minorenni**: non va usato per controllare altre persone.
 
-**Chi tratta i dati.** Questi dati **non sono della scuola**: stanno su un server del controllo familiare separato da quello dell'istituto, e la scuola non vede mai posizione, mappe o uso del telefono personale. Li trattano i genitori, che hanno scelto il controllo per la cura del figlio. Nell'ambiente di prova `demo.eduwisp.org` il controllo familiare sta sulla stessa installazione, con **soli dati inventati**.
+**Chi tratta i dati.** Questi dati **non sono della scuola**: stanno su un server del controllo familiare separato da quello dell'istituto, e la scuola non vede mai posizione, mappe o uso del telefono personale. Li trattano i genitori, che hanno scelto il controllo per la cura del figlio. Nell'ambiente di prova `demo-school.eduwisp.org` il controllo familiare sta sulla stessa installazione, con **soli dati inventati**.
 
 | Dato | Dove | Perché |
 |---|---|---|
