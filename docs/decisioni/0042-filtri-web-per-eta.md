@@ -150,10 +150,22 @@ della pubblicità.
 - Il genitore può **consentire un singolo sito** se un'app smette di funzionare, con le eccezioni
   che esistono già. Nell'app del figlio la categoria compare nell'elenco delle regole, così il
   figlio sa che c'è.
-- **Liste aperte**, scaricate dal server della famiglia come le altre. Candidate: StevenBlack
-  (MIT) e Hagezi (GPL-3.0). Licenza, dimensione e frequenza di aggiornamento sono **da verificare**
-  prima dell'uso ([ADR-0009](0009-solo-software-libero.md)). Si preferisce una lista prudente, che
-  blocca meno ma rompe meno app.
+- **Liste aperte**, scaricate dal server della famiglia come le altre. Si preferisce una lista
+  prudente, che blocca meno ma rompe meno app.
+  - **Scelta (26 dicembre 2026): HaGeZi Multi LIGHT** (`wildcard/light-onlydomains.txt`,
+    **GPL-3.0**, circa 100 mila nomi, aggiornata più volte al giorno). È pensata per chi non ha un
+    amministratore che sblocchi i siti; Google, YouTube, Wikipedia e WhatsApp non sono bloccati.
+    Come filtro di Bloom occupa circa 365 KiB.
+  - **Scartata: StevenBlack.** Il progetto è MIT, ma la lista unificata contiene fonti con
+    licenza «solo uso non commerciale» (MVPS, someonewhocares), non libere
+    ([ADR-0009](0009-solo-software-libero.md)).
+  - La categoria `publicite` di UT1 ha solo circa 4 mila nomi: troppo pochi.
+- Una categoria silenziosa non avvisa il figlio, che quindi non può chiedere di aprire un sito
+  bloccato per sbaglio: per questa lista i **falsi positivi** del filtro di Bloom sono circa **uno
+  su un milione** (uno su mille per le altre categorie).
+- Il dispositivo dichiara al server le **funzioni** che applica (`funzioni: ["pubblicita"]`). Le
+  app vecchie e le versioni per i negozi non ricevono la categoria: una lista silenziosa trattata
+  come normale farebbe centinaia di notifiche.
 - I **siti di aiuto** e i nomi che servono alle chiamate e ai servizi di sistema non si bloccano
   mai, come per le altre categorie.
 
