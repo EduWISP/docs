@@ -7,6 +7,7 @@ nav_order: 32
 # ADR-0032: Cifratura da capo a capo nel controllo familiare
 
 - **Stato:** Proposta (direzione approvata da Michele Salerno il 2026-12-03; progetto da approvare, nessun codice scritto)
+- **Progetto:** [bozza del 27 dicembre 2026](/docs/sicurezza-privacy/cifratura-da-capo-a-capo/), da sottoporre alla revisione esterna.
 - **Data:** 2026-12-03
 
 ## Contesto
