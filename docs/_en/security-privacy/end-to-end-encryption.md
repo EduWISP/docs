@@ -48,7 +48,7 @@ The server stores and distributes the log but cannot add entries. Every device c
 
 Besides the pairing code, the QR carries the fingerprint of the last log entry and a **128-bit secret** that never goes through the server. The child's phone generates its keys and sends its public key with an HMAC-SHA256 under that secret. The parent's phone checks the HMAC and signs the log entry adding the child; the child checks that the log it receives matches the fingerprint in the QR.
 
-**Typed code** (no camera): 10 characters are too few to act as a secret, so both screens show **six verification digits** derived from both keys and the parent confirms they match.
+**Typed code** (no camera): 10 characters are too few to act as a secret, so both screens show **six verification digits** and the parent confirms they match. The digits cannot come from the two keys alone: a server in the middle would try a million keys until they match. A **commitment** is used, as in Bluetooth numeric comparison: the child first sends a hash of its keys and a random nonce; only then the parent sends its keys and nonce; then the child reveals its own. The digits come from keys and nonces, so an attacker in the middle has a one-in-a-million chance.
 
 ## Child to parents
 
@@ -76,7 +76,7 @@ Rules become a document with an always-increasing **version number**, the log nu
 
 ## Work plan
 
-1. **Prototype** outside the modules, in Kotlin and Go with Tink, with shared **test vectors**.
+1. **Prototype** outside the modules, in Kotlin and Go with Tink, with shared **test vectors**. **Done:** [eduwisp-cifratura](https://github.com/EduWISP/eduwisp-cifratura), with the byte-level format.
 2. **External review** of the prototype and this page.
 3. **Location** first, behind a protocol version: a family switches only when **all** its devices support it.
 4. Then app usage, app list, places, contacts, requests and web filter attempts.
@@ -85,7 +85,7 @@ Rules become a document with an always-increasing **version number**, the log nu
 ## Questions for reviewers
 
 1. Is a hash-chained log signed by parent devices enough, or is public key transparency needed?
-2. Pairing with an HMAC under a QR secret, and six digits for the typed code: any server attacks during the 15-minute validity?
+2. Pairing with an HMAC under a QR secret, and the commitment with six digits for the typed code: any server attacks during the 15-minute validity?
 3. Sign-then-encrypt to several recipients: is the chosen associated data enough against moving blobs?
 4. Tink keyset wrapped by a Keystore key: adequate on phones without StrongBox?
 5. 128-bit recovery code as 12 words: adequate length and derivation?
