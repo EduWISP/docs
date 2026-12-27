@@ -66,7 +66,7 @@ Oggi il QR contiene il codice di collegamento. Con la cifratura aggiunge:
 
 Il telefono del figlio genera le sue chiavi e manda al server la chiave pubblica con un HMAC-SHA256 calcolato con quel segreto. Il telefono del genitore controlla l'HMAC, poi firma la voce che aggiunge il figlio al registro. Il figlio controlla che il registro ricevuto abbia l'impronta del QR. Così un server compromesso non può sostituire né la chiave del figlio né quella del genitore.
 
-**Codice scritto a mano** (senza fotocamera): 10 caratteri sono troppo pochi per fare da segreto. In questo caso entrambi gli schermi mostrano **sei cifre di verifica** calcolate dalle due chiavi, e il genitore conferma che coincidono. È lo stesso schema delle app di messaggistica.
+**Codice scritto a mano** (senza fotocamera): 10 caratteri sono troppo pochi per fare da segreto. In questo caso entrambi gli schermi mostrano **sei cifre di verifica** e il genitore conferma che coincidono. Le cifre non possono venire solo dalle due chiavi: un server in mezzo proverebbe un milione di chiavi finché le cifre tornano. Si usa quindi un **impegno**, come nel confronto numerico del Bluetooth: il figlio manda prima l'impronta delle sue chiavi e di un numero casuale; solo dopo il genitore manda chiavi e numero suo; poi il figlio rivela i suoi. Le cifre si calcolano da chiavi e numeri casuali, e chi sta in mezzo ha una probabilità su un milione di farle coincidere.
 
 ## Dal figlio ai genitori
 
@@ -112,7 +112,7 @@ I campi in chiaro che il server deve ancora vedere per funzionare (stato delle p
 
 ## Ordine dei lavori
 
-1. **Prototipo** fuori dai moduli: le due coppie di chiavi, il registro, il collegamento con il QR e un blocco cifrato, in Kotlin e in Go con Tink. Gli stessi **vettori di prova** devono passare in entrambe le lingue.
+1. **Prototipo** fuori dai moduli: le due coppie di chiavi, il registro, il collegamento con il QR e un blocco cifrato, in Kotlin e in Go con Tink. Gli stessi **vettori di prova** devono passare in entrambe le lingue. **Fatto:** [eduwisp-cifratura](https://github.com/EduWISP/eduwisp-cifratura), con il formato byte per byte.
 2. **Revisione esterna** del prototipo e di questa pagina.
 3. **Posizione** (punto 6 dell'ADR), dietro una versione del protocollo: una famiglia passa alla cifratura solo quando **tutti** i suoi dispositivi la supportano, come già si fa per le funzioni dichiarate. Niente famiglie a metà.
 4. Poi uso delle app, elenco delle app, luoghi, rubrica, richieste e tentativi del filtro web.
@@ -121,7 +121,7 @@ I campi in chiaro che il server deve ancora vedere per funzionare (stato delle p
 ## Domande per la revisione
 
 1. Il registro a catena con firme dei dispositivi genitore basta, o serve un registro pubblico verificabile (key transparency)?
-2. Il collegamento con HMAC e segreto nel QR, e le sei cifre per il codice scritto: ci sono attacchi da parte del server durante i 15 minuti di validità?
+2. Il collegamento con HMAC e segreto nel QR, e l'impegno con le sei cifre per il codice scritto: ci sono attacchi da parte del server durante i 15 minuti di validità?
 3. Firmare e poi cifrare per più destinatari: i dati associati scelti bastano contro lo spostamento dei blocchi?
 4. Mazzo di chiavi Tink con chiave nel Keystore: è adeguato sui telefoni senza StrongBox?
 5. Codice di recupero da 128 bit in 12 parole: lunghezza e derivazione adeguate?
