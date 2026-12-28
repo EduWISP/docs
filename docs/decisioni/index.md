@@ -54,6 +54,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0040](0040-blocco-dopo-password-sbagliate.md) | Blocco dell'account dopo 5 password sbagliate: sblocco con una nuova password dal link per email | Accettata |
 | [0041](0041-installazione-automatica.md) | Installazione automatica dalla ISO: risposte su un volume CIDATA, chiavi SSH, nessuna password in chiaro | Accettata |
 | [0042](0042-filtri-web-per-eta.md) | Filtri web per età sui dispositivi dei figli: filtro DNS sul dispositivo, liste aperte, avviso al genitore (con pubblicità e tracciamento) | Accettata |
+| [0044](/docs/decisioni/0044-interfaccia-stile-proxmox/) | Interfaccia di amministrazione in stile Proxmox e console dei server solo in rete locale | Proposta |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 

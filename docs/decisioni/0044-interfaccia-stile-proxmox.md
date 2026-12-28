@@ -1,0 +1,67 @@
+---
+title: "ADR-0044: Interfaccia di amministrazione in stile Proxmox e console dei server"
+parent: Decisioni (ADR)
+nav_order: 44
+---
+
+# ADR-0044: Interfaccia di amministrazione in stile Proxmox e console dei server
+
+- **Stato:** Proposta
+- **Data:** 2026-12-28
+
+## Contesto
+
+Oggi l'amministrazione è fatta di due parti: il **portale** (pagine semplici per dirigente, docenti e famiglie) e l'**amministrazione Django** (`/school/`, `/family/`), completa ma pensata per tecnici: elenchi di tabelle, un modello alla volta. Michele trova più intuitiva l'interfaccia di **Proxmox**: un albero a sinistra con tutto quello che si gestisce, schede in alto per l'oggetto scelto, dettagli a destra e un registro delle attività in basso. Vale la regola già decisa: interfacce **semplici, per chi non è esperto**.
+
+Michele ha proposto anche una **console** unica per gestire tutti i server EduWISP (scuola, famiglia, proxy, backup), raggiungibile **solo dalla rete locale**.
+
+## Decisione proposta
+
+### 1. Un'interfaccia sola, in stile Proxmox
+
+![Bozza dell'interfaccia: albero a sinistra, schede in alto, riepilogo a destra, attività in basso]({{ '/assets/images/gui/bozza-stile-proxmox.png' | relative_url }})
+
+- **Albero a sinistra**: Istituto → plessi → planimetrie, classi, dispositivi (divisi per stato: conformi, non conformi, senza contatto), app (consentite, richieste); poi persone e impostazioni. Ognuno vede solo i rami del suo ruolo (ADR-0018): il docente le sue classi, la famiglia i suoi figli.
+- **Schede in alto** per l'oggetto scelto: per un plesso Riepilogo, Classi, Dispositivi, App, Planimetrie e SOS, Registro.
+- **Azioni frequenti come pulsanti** in alto a destra («Sblocca app per una classe», «Nuova classe»), con finestre che chiedono solo il necessario e valori predefiniti sensati.
+- **Attività recenti in basso**, come i task di Proxmox: chi ha fatto cosa e con che esito. È una vista del registro che c'è già (eduwisp-audit), non un registro nuovo.
+- **Ricerca** in alto: studente, classe, dispositivo.
+- Colori solo per lo stato (verde, rosso, arancio), sempre con il testo accanto, per chi non distingue i colori.
+
+L'amministrazione Django resta, per il solo amministratore di sistema, come strumento di riserva.
+
+### 2. Come si costruisce
+
+- **Pagine fatte dal server** (Django, come il portale), con **htmx** per aprire rami e schede senza ricaricare tutto: niente framework JavaScript pesanti, niente dipendenze da CDN esterni, funziona anche su computer vecchi.
+- Stessi permessi e stessi controlli di oggi: le viste nuove usano le funzioni di separazione per istituto e per ruolo già provate (eduwisp-users), con i test di isolamento estesi a ogni pagina.
+- Accessibilità: navigazione da tastiera nell'albero e nelle schede, contrasto AA.
+
+### 3. Migrazione a passi
+
+1. Struttura (albero, schede, attività) e **Riepilogo del plesso**, accanto al portale di oggi.
+2. Classi e dispositivi, poi app e richieste: ogni pagina nuova sostituisce la vecchia solo quando fa tutto quello che faceva.
+3. Planimetrie e SOS (ADR-0043), direttamente nel nuovo stile.
+4. Famiglie: la stessa struttura con il ramo «I miei figli».
+5. Il portale vecchio si spegne quando non resta niente.
+
+### 4. Console dei server (solo rete locale)
+
+Un componente in più della ISO: **Console**, per vedere e gestire tutti i server EduWISP di una rete, sempre in stile Proxmox (albero: server → servizi, backup, certificati, aggiornamenti).
+
+- **Mai pubblica**: ascolta solo sulla rete di amministrazione (firewall e nginx lo impongono), accesso con verifica in due passaggi.
+- Parla con i server via SSH con chiavi dedicate e permessi limitati, e lancia solo i playbook già esistenti: niente comandi liberi da una pagina web.
+- Mostra lo stato (servizi, spazio, ultimo backup, scadenza dei certificati, punteggio Lynis, log di sicurezza ricevuti) e propone le azioni (aggiorna, rifai il backup ora, rinnova il certificato) con conferma.
+- Va bene anche su una VM piccola o accanto al backup, mai sul proxy (che è esposto).
+
+## Conseguenze
+
+- Più lavoro iniziale, ma una sola interfaccia da imparare per dirigenti, docenti, famiglie e tecnici.
+- I test di isolamento crescono con le pagine: nessuna pagina nuova senza il suo test.
+- **Versione per i negozi di app**: nessun effetto, è un'interfaccia web.
+- La console è un nuovo punto di accesso con privilegi alti: serve una propria analisi dei rischi prima di scriverla.
+
+## Da decidere
+
+1. Si parte dalla scuola o dalla famiglia?
+2. La console è un componente della stessa ISO o una ISO a parte?
+3. La console deve poter **reinstallare** un server o solo aggiornarlo?
