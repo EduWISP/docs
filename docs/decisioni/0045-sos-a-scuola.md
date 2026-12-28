@@ -43,3 +43,11 @@ L'ascolto dei beacon è nell'app di gestione del tablet, che non va nei negozi. 
 2. Il gesto: pressione lunga di 2 secondi.
 3. Consegna ad app chiusa: server ntfy sulla scuola (UnifiedPush), da preparare in un secondo momento.
 
+
+## Modifiche del 29 dicembre 2026
+
+- L'SOS è un **allarme di pericolo**: la notifica d'allarme sul telefono di docenti, dirigenza e
+  genitori mostra **subito la zona** sulla pianta. La zona arriva dal server con le credenziali
+  dell'app, mai nel messaggio push ([ADR-0046](0046-notifiche-push-ntfy.md)).
+- **In futuro**: inoltro dell'allarme alle autorità (per esempio il 112), da decidere con un ADR
+  a parte insieme a loro.
