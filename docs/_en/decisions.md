@@ -55,3 +55,4 @@ ADRs are written in Italian (ADR-0007). This is an English summary; follow the l
 | [0044](/docs/decisioni/0044-interfaccia-ad-albero/) | Tree-based administration interface and a server console reachable only from the local network | Accepted |
 | [0045](/docs/decisioni/0045-sos-a-scuola/) | School SOS showing the zone on the floor plan | Accepted |
 | [0046](/docs/decisioni/0046-notifiche-push-ntfy/) | Immediate notifications with ntfy on the server | Accepted |
+| [0047](/docs/decisioni/0047-firma-di-ogni-azione/) | Signature of every action and hash-chained log | Proposed |
