@@ -80,7 +80,7 @@ Genitore** o dal portale. Due tipi:
 
 ### 3. Dove sta il codice
 
-- Nuovo modulo server **`eduwisp-segnalazioni`** (scuola) con le regole sui destinatari e i test
+- Modulo server **`eduwisp-wellbeing`** (scuola, il repository già previsto per il cyberbullismo) con le regole sui destinatari e i test
   di isolamento, come per le altre funzioni della famiglia.
 - **eduwisp-family**: tipo di avviso «richiesta di aiuto», solo per i genitori.
 - App: **figlio** (Android e computer), **Studente**, **Genitore**, **Scuola** (per chi riceve).
