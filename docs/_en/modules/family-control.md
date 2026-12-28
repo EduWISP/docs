@@ -31,6 +31,25 @@ The school governs the school tablet (security, education); parents can add rule
 
 **Excluded:** reading messages, chats or email; keylogging; screenshots or screen recording; call recording; location history; location tracking hidden from the child.
 
+## Parent web panel
+
+Besides the Parent app there is a web panel at `/genitore/` on the family server (for example `https://family.eduwisp.org/genitore/`). It is laid out as a tree (ADR-0044):
+
+- **on the left** the children and, under each one, Devices, Rules, Location and Requests;
+- **in the middle** the tabs of the selected child: summary, immediate pause (15, 30, 60 or 120 minutes), time requests to grant or refuse;
+- **at the bottom** the recent activity of all children.
+
+Security rules:
+
+- **two-step verification** is required: without it the panel does not open;
+- each parent sees **only their own children**;
+- the **location** is read only in its own tab and every reading is logged, as in the app;
+- login attempts are rate-limited by the web server.
+
+For now the family control rules are changed from the Parent app; the panel shows them read-only.
+
+![Parent web panel, summary of a child with sample data]({{ '/assets/images/gui/pannello-genitore.png' | relative_url }})
+
 ## Principles
 
 Parent's explicit choice (can be turned off anytime, never imposed by the school); data separated from the school; transparency towards the child with age-appropriate defaults; no copying of commercial products' names, brands or interfaces.
