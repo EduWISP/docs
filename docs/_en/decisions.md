@@ -53,3 +53,4 @@ ADRs are written in Italian (ADR-0007). This is an English summary; follow the l
 | [0042](/docs/decisioni/0042-filtri-web-per-eta/) | Age-based web filters on the children's devices: on-device DNS filter, open lists, alert to the parent (with ads and tracking) | Accepted |
 | [0043](/docs/decisioni/0043-segnalazioni-bullismo-e-docenti/) | Reports of bullying and of teacher misconduct: "Get help" in the child app, reports to the school never seen by the person reported | Accepted |
 | [0044](/docs/decisioni/0044-interfaccia-ad-albero/) | Tree-based administration interface and a server console reachable only from the local network | Accepted |
+| [0045](/docs/decisioni/0045-sos-a-scuola/) | School SOS showing the zone on the floor plan | Proposed |

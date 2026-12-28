@@ -56,6 +56,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0042](0042-filtri-web-per-eta.md) | Filtri web per età sui dispositivi dei figli: filtro DNS sul dispositivo, liste aperte, avviso al genitore (con pubblicità e tracciamento) | Accettata |
 | [0043](0043-segnalazioni-bullismo-e-docenti.md) | Segnalazioni di bullismo e di comportamenti scorretti dei docenti: «Chiedi aiuto» nell'app del figlio, segnalazioni alla scuola senza che il segnalato veda | Accettata |
 | [0044](0044-interfaccia-ad-albero.md) | Interfaccia di amministrazione ad albero e console dei server solo in rete locale | Accettata |
+| [0045](0045-sos-a-scuola.md) | SOS a scuola con la zona sulla pianta | Proposta |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
