@@ -21,7 +21,7 @@ Le app controllano le novità al massimo ogni 15 minuti ([ADR-0022](0022-app-mob
 4. **Accessi su ntfy:** nessun accesso anonimo per scrivere; solo il server EduWISP scrive, con un utente e una password propri, generati all'installazione. Gli argomenti hanno nomi casuali e lunghi (`up…`) e si possono solo leggere.
 5. **Solo il nostro ntfy.** Il server accetta indirizzi di consegna solo del proprio `https://<sito>/push/up…`: nessun indirizzo esterno (niente richieste verso server altrui, niente ntfy.sh). Il server consegna parlando con ntfy in locale.
 6. **Quando si avvisa:** SOS a scuola (docenti, dirigenza, genitori dello studente), poi segnalazioni e richieste di aiuto. Chi non ha il distributore resta con il controllo periodico e, ad app aperta, ogni 15 secondi.
-7. **Indirizzo cancellato** quando l'utente esce dall'app, quando il dispositivo viene scollegato e quando ntfy risponde che l'argomento non esiste più.
+7. **Indirizzo cancellato** quando l'app lo toglie (uscita, distributore disinstallato) o quando la credenziale dell'app viene cancellata; con la credenziale revocata o scaduta non si manda più nulla.
 
 ## Versione nei negozi di app
 
