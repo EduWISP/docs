@@ -6,7 +6,7 @@ nav_order: 43
 
 # ADR-0043: Segnalazioni di bullismo e di comportamenti scorretti dei docenti
 
-- **Stato:** Proposta
+- **Stato:** Accettata (28 dicembre 2026)
 - **Data:** 2026-12-27
 
 ## Contesto
@@ -64,8 +64,9 @@ Genitore** o dal portale. Due tipi:
 - **Chi segnala è noto a chi riceve**, non al segnalato e non ad altri. L'anonimato completo non si
   promette: la scuola deve poter ascoltare chi segnala e un'accusa anonima su una persona non si
   può verificare.
-- Se lo studente è minorenne, i **genitori sono sempre informati** delle sue segnalazioni alla
-  scuola. Lo studente lo legge prima di inviare.
+- I **genitori sono sempre informati** delle segnalazioni dello studente alla scuola, anche se
+  è maggiorenne. Lo studente lo legge prima di inviare. Fa eccezione solo «Voglio parlare con
+  qualcuno», che mostra i numeri di aiuto e non avvisa nessuno.
 - Il **docente segnalato** è escluso dai destinatari **anche** se è coordinatore, referente o
   vicepreside; se è il dirigente, la segnalazione va ai vicepresidi e l'app indica di rivolgersi
   anche all'Ufficio scolastico regionale.
@@ -74,7 +75,7 @@ Genitore** o dal portale. Due tipi:
 - **Nessuna decisione automatica**: niente classifiche, punteggi o sanzioni generate dal sistema.
 - Il «vedi come» dell'amministratore **non** apre le segnalazioni; l'amministratore di sistema le
   vede solo se ha anche un ruolo nella scuola.
-- Conservazione: fino alla chiusura più un periodo deciso dalla scuola (proposta: 1 anno), poi
+- Conservazione: fino alla chiusura più **1 anno**, poi
   cancellazione. Testo cifrato a riposo con `eduwisp_users.cifratura`.
 
 ### 3. Dove sta il codice
@@ -97,12 +98,10 @@ Store. La chiamata al 112 usa il compositore del telefono, senza permessi.
 - Il rischio di **segnalazioni false** su un docente si gestisce con il nome di chi segnala noto
   al dirigente e la procedura della scuola, non con filtri automatici.
 
-## Domande aperte per Michele
+## Risposte di Michele (28 dicembre 2026)
 
-1. Una segnalazione di bullismo dello studente alla scuola va **sempre** anche ai genitori, o
-   solo se lo studente è minorenne (proposta: solo se minorenne)?
-2. Il figlio può scegliere di **non** avvisare i genitori per «Voglio parlare con qualcuno»
-   (proposta: sì, è solo l'elenco dei numeri e non lascia traccia)?
-3. Conservazione dopo la chiusura: 1 anno va bene?
-4. Le segnalazioni sui docenti si fanno anche dal **portale web** dei genitori, oltre che
-   dalle app (proposta: sì)?
+1. Le segnalazioni dello studente alla scuola arrivano **sempre** anche ai genitori, anche se è
+   maggiorenne.
+2. «Voglio parlare con qualcuno» **non** avvisa i genitori e non lascia traccia.
+3. Conservazione: **1 anno** dopo la chiusura, poi cancellazione.
+4. Le segnalazioni sui docenti si fanno anche dal **portale web** dei genitori.
