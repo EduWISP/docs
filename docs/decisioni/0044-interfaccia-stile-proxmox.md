@@ -6,7 +6,7 @@ nav_order: 44
 
 # ADR-0044: Interfaccia di amministrazione in stile Proxmox e console dei server
 
-- **Stato:** Proposta
+- **Stato:** Accettata (28 dicembre 2026)
 - **Data:** 2026-12-28
 
 ## Contesto

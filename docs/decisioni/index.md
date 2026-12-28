@@ -55,7 +55,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0041](0041-installazione-automatica.md) | Installazione automatica dalla ISO: risposte su un volume CIDATA, chiavi SSH, nessuna password in chiaro | Accettata |
 | [0042](0042-filtri-web-per-eta.md) | Filtri web per età sui dispositivi dei figli: filtro DNS sul dispositivo, liste aperte, avviso al genitore (con pubblicità e tracciamento) | Accettata |
 | [0043](0043-segnalazioni-bullismo-e-docenti.md) | Segnalazioni di bullismo e di comportamenti scorretti dei docenti: «Chiedi aiuto» nell'app del figlio, segnalazioni alla scuola senza che il segnalato veda | Accettata |
-| [0044](0044-interfaccia-stile-proxmox.md) | Interfaccia di amministrazione in stile Proxmox e console dei server solo in rete locale | Proposta |
+| [0044](0044-interfaccia-stile-proxmox.md) | Interfaccia di amministrazione in stile Proxmox e console dei server solo in rete locale | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
