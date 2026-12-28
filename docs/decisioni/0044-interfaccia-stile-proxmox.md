@@ -59,7 +59,12 @@ Un componente in più della ISO: **Console**, per vedere e gestire tutti i serve
   - nuova verifica in due passaggi al momento dell'azione e nome del server da scrivere a mano;
   - partenza dopo 10 minuti, annullabile, con avviso per email all'amministratore;
   - registro dell'azione copiato subito sul server di backup (log di sicurezza);
-  - su Proxmox usa un token API limitato alle VM di EduWISP; su una macchina fisica prepara l'avvio successivo dall'installatore con la chiavetta delle risposte (ADR-0041);
+  - su Proxmox usa un token API limitato alle VM di EduWISP;
+  - su una **macchina fisica**, se il server è acceso e raggiungibile:
+    1. la console manda via SSH, con una chiave che può lanciare solo questo comando, la ISO firmata e le risposte (solo impronte delle password, ADR-0041);
+    2. il server verifica la firma della ISO, mette kernel e initrd dell'installatore in `/boot` con le risposte, e imposta un avvio **una volta sola** (`grub-reboot`) in modalità automatica;
+    3. al riavvio parte l'installatore, che legge le risposte da `/boot` invece che dalla chiavetta e reinstalla da solo;
+  - se il server è spento o non si avvia più, la console non può fare niente: serve la chiavetta sul posto, oppure la «virtual media» della scheda di gestione remota (iDRAC, iLO, AMT), se il server ce l'ha;
   - il server di backup non si reinstalla dalla console, e i suoi archivi non si cancellano mai da lì.
 
 ## Conseguenze
