@@ -38,10 +38,12 @@ L'amministrazione Django resta, per il solo amministratore di sistema, come stru
 
 ### 3. Migrazione a passi
 
-1. Struttura (albero, schede, attività) e **Riepilogo del plesso**, accanto al portale di oggi.
-2. Classi e dispositivi, poi app e richieste: ogni pagina nuova sostituisce la vecchia solo quando fa tutto quello che faceva.
-3. Planimetrie e SOS (ADR-0043), direttamente nel nuovo stile.
-4. Famiglie: la stessa struttura con il ramo «I miei figli».
+Si parte dalla **famiglia**, più piccola, per provare lo stile su un caso reale.
+
+1. Struttura (albero, schede, attività) nella famiglia: ramo «I miei figli» → figlio → dispositivi, regole, posizione, richieste. Accanto alle pagine di oggi.
+2. Ogni pagina nuova della famiglia sostituisce la vecchia solo quando fa tutto quello che faceva.
+3. Scuola: la stessa struttura con **Riepilogo del plesso**, classi e dispositivi, poi app e richieste.
+4. Planimetrie e SOS (ADR-0043), direttamente nel nuovo stile.
 5. Il portale vecchio si spegne quando non resta niente.
 
 ### 4. Console dei server (solo rete locale)
@@ -52,16 +54,23 @@ Un componente in più della ISO: **Console**, per vedere e gestire tutti i serve
 - Parla con i server via SSH con chiavi dedicate e permessi limitati, e lancia solo i playbook già esistenti: niente comandi liberi da una pagina web.
 - Mostra lo stato (servizi, spazio, ultimo backup, scadenza dei certificati, punteggio Lynis, log di sicurezza ricevuti) e propone le azioni (aggiorna, rifai il backup ora, rinnova il certificato) con conferma.
 - Va bene anche su una VM piccola o accanto al backup, mai sul proxy (che è esposto).
+- È un componente della **stessa ISO**, da scegliere nell'installatore come backup e proxy.
+- **Può anche reinstallare un server**, con protezioni in più perché è l'azione più pericolosa:
+  - nuova verifica in due passaggi al momento dell'azione e nome del server da scrivere a mano;
+  - partenza dopo 10 minuti, annullabile, con avviso per email all'amministratore;
+  - registro dell'azione copiato subito sul server di backup (log di sicurezza);
+  - su Proxmox usa un token API limitato alle VM di EduWISP; su una macchina fisica prepara l'avvio successivo dall'installatore con la chiavetta delle risposte (ADR-0041);
+  - il server di backup non si reinstalla dalla console, e i suoi archivi non si cancellano mai da lì.
 
 ## Conseguenze
 
 - Più lavoro iniziale, ma una sola interfaccia da imparare per dirigenti, docenti, famiglie e tecnici.
 - I test di isolamento crescono con le pagine: nessuna pagina nuova senza il suo test.
 - **Versione per i negozi di app**: nessun effetto, è un'interfaccia web.
-- La console è un nuovo punto di accesso con privilegi alti: serve una propria analisi dei rischi prima di scriverla.
+- La console è un nuovo punto di accesso con privilegi alti, che può anche reinstallare: serve una propria analisi dei rischi prima di scriverla.
 
-## Da decidere
+## Scelte di Michele (28 dicembre 2026)
 
-1. Si parte dalla scuola o dalla famiglia?
-2. La console è un componente della stessa ISO o una ISO a parte?
-3. La console deve poter **reinstallare** un server o solo aggiornarlo?
+1. Si parte dalla **famiglia**.
+2. La console è un componente della **stessa ISO**.
+3. La console può **anche reinstallare** un server, con le protezioni descritte sopra.

@@ -60,11 +60,15 @@ Con il controllo familiare completo ([ADR-0024](0024-controllo-familiare-complet
 - Chi perde telefono e codici di recupero deve chiedere l'azzeramento all'amministratore.
 - Fatto dopo la stesura:
   - CSP sul portale (dicembre 2026, su tutti i server del progetto);
-  - [revisione esterna della sicurezza (test di penetrazione)](../sicurezza-privacy/test-di-penetrazione.md): eseguita il 2026-12-10, postura buona, nessun rilievo grave o critico.
-- Ancora da fare:
-  - verifica della cifratura del disco della VM;
-  - Lynis oltre 78/100;
-  - verifica in due passaggi anche dal portale web (oggi si attiva dall'app).
+  - [revisione esterna della sicurezza (test di penetrazione)](../sicurezza-privacy/test-di-penetrazione.md): eseguita il 2026-12-10, postura buona, nessun rilievo grave o critico;
+  - verifica della cifratura del disco (27 dicembre 2026, server installati dalla ISO): database,
+    configurazione, certificati, log e backup locali stanno nella partizione cifrata (LUKS2,
+    AES-XTS 512 bit, argon2id, apertura con Tang o TPM); la swap è cifrata con una chiave nuova a
+    ogni avvio. Sul sistema in chiaro restano il sistema operativo, i log di audit e la cache di Borg;
+  - Lynis a 80/100 su demo e family (27 dicembre 2026; prima 76 e 75);
+  - verifica in due passaggi dal browser (piattaforma 1.0.5): pagina «Sicurezza» con il QR e codice
+    chiesto anche dalle amministrazioni `/school/` e `/family/`, che senza portale prima
+    chiedevano solo la password.
 
 ## Alternative considerate
 
