@@ -1,30 +1,30 @@
 ---
-title: "ADR-0044: Interfaccia di amministrazione in stile Proxmox e console dei server"
+title: "ADR-0044: Interfaccia di amministrazione ad albero e console dei server"
 parent: Decisioni (ADR)
 nav_order: 44
 ---
 
-# ADR-0044: Interfaccia di amministrazione in stile Proxmox e console dei server
+# ADR-0044: Interfaccia di amministrazione ad albero e console dei server
 
 - **Stato:** Accettata (28 dicembre 2026)
 - **Data:** 2026-12-28
 
 ## Contesto
 
-Oggi l'amministrazione è fatta di due parti: il **portale** (pagine semplici per dirigente, docenti e famiglie) e l'**amministrazione Django** (`/school/`, `/family/`), completa ma pensata per tecnici: elenchi di tabelle, un modello alla volta. Michele trova più intuitiva l'interfaccia di **Proxmox**: un albero a sinistra con tutto quello che si gestisce, schede in alto per l'oggetto scelto, dettagli a destra e un registro delle attività in basso. Vale la regola già decisa: interfacce **semplici, per chi non è esperto**.
+Oggi l'amministrazione è fatta di due parti: il **portale** (pagine semplici per dirigente, docenti e famiglie) e l'**amministrazione Django** (`/school/`, `/family/`), completa ma pensata per tecnici: elenchi di tabelle, un modello alla volta. Michele vuole un'interfaccia più intuitiva: un albero a sinistra con tutto quello che si gestisce, schede in alto per l'oggetto scelto, dettagli a destra e un registro delle attività in basso. Vale la regola già decisa: interfacce **semplici, per chi non è esperto**.
 
 Michele ha proposto anche una **console** unica per gestire tutti i server EduWISP (scuola, famiglia, proxy, backup), raggiungibile **solo dalla rete locale**.
 
 ## Decisione proposta
 
-### 1. Un'interfaccia sola, in stile Proxmox
+### 1. Un'interfaccia sola, ad albero
 
-![Bozza dell'interfaccia: albero a sinistra, schede in alto, riepilogo a destra, attività in basso]({{ '/assets/images/gui/bozza-stile-proxmox.png' | relative_url }})
+![Bozza dell'interfaccia: albero a sinistra, schede in alto, riepilogo a destra, attività in basso]({{ '/assets/images/gui/bozza-interfaccia.png' | relative_url }})
 
 - **Albero a sinistra**: Istituto → plessi → planimetrie, classi, dispositivi (divisi per stato: conformi, non conformi, senza contatto), app (consentite, richieste); poi persone e impostazioni. Ognuno vede solo i rami del suo ruolo (ADR-0018): il docente le sue classi, la famiglia i suoi figli.
 - **Schede in alto** per l'oggetto scelto: per un plesso Riepilogo, Classi, Dispositivi, App, Planimetrie e SOS, Registro.
 - **Azioni frequenti come pulsanti** in alto a destra («Sblocca app per una classe», «Nuova classe»), con finestre che chiedono solo il necessario e valori predefiniti sensati.
-- **Attività recenti in basso**, come i task di Proxmox: chi ha fatto cosa e con che esito. È una vista del registro che c'è già (eduwisp-audit), non un registro nuovo.
+- **Attività recenti in basso**: chi ha fatto cosa e con che esito. È una vista del registro che c'è già (eduwisp-audit), non un registro nuovo.
 - **Ricerca** in alto: studente, classe, dispositivo.
 - Colori solo per lo stato (verde, rosso, arancio), sempre con il testo accanto, per chi non distingue i colori.
 
@@ -48,7 +48,7 @@ Si parte dalla **famiglia**, più piccola, per provare lo stile su un caso reale
 
 ### 4. Console dei server (solo rete locale)
 
-Un componente in più della ISO: **Console**, per vedere e gestire tutti i server EduWISP di una rete, sempre in stile Proxmox (albero: server → servizi, backup, certificati, aggiornamenti).
+Un componente in più della ISO: **Console**, per vedere e gestire tutti i server EduWISP di una rete, con la stessa struttura ad albero (albero: server → servizi, backup, certificati, aggiornamenti).
 
 - **Mai pubblica**: ascolta solo sulla rete di amministrazione (firewall e nginx lo impongono), accesso con verifica in due passaggi.
 - Parla con i server via SSH con chiavi dedicate e permessi limitati, e lancia solo i playbook già esistenti: niente comandi liberi da una pagina web.

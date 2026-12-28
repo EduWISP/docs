@@ -15,7 +15,7 @@ L'[ADR-0016](0016-architettura-del-server.md) prevede backup cifrati con BorgBac
 
 ## Decisione
 
-1. **Server di backup dedicato**, separato dal server EduWISP: una VM o un piccolo computer con **Debian stable**, installato con un ruolo Ansible nel nuovo repository **`ansible-eduwisp-backup`**. In seguito ci sarà anche una **ISO di installazione** in stile Proxmox Backup Server, costruita con lo stesso sistema della ISO del server principale.
+1. **Server di backup dedicato**, separato dal server EduWISP: una VM o un piccolo computer con **Debian stable**, installato con un ruolo Ansible nel nuovo repository **`ansible-eduwisp-backup`**. In seguito ci sarà anche una **ISO di installazione** dedicata, costruita con lo stesso sistema della ISO del server principale.
 2. **BorgBackup in sola aggiunta:** ogni server EduWISP ha una propria chiave SSH, limitata nel file `authorized_keys` a `borg serve --append-only --restrict-to-repository` sul proprio archivio. Un server compromesso non può leggere gli archivi degli altri né cancellare i propri.
 3. **Cifratura sul client:** gli archivi sono cifrati dal server EduWISP (`repokey-blake2`); il server di backup **non conosce le passphrase** e non può leggere i dati.
 4. **Spazio libero recuperato solo sul server di backup:** le cancellazioni chieste dai client (`borg prune`) diventano effettive solo con `borg compact` eseguito sul server di backup, una volta al mese, dopo un controllo di integrità (`borg check`). Fino ad allora un archivio cancellato per errore o da un attaccante si può recuperare.
