@@ -6,7 +6,7 @@ nav_order: 10
 
 # SOS a scuola: planimetrie e beacon
 
-> **Proposta.** Fa parte dell'ADR-0043 (segnalazioni e aiuto), ancora da approvare. Il codice di planimetrie, zone e beacon c'è già nel modulo `eduwisp-school`, con una pianta di esempio nella demo; il pulsante SOS non ancora.
+> **Proposta.** Il tasto SOS è descritto nell'[ADR-0045](../decisioni/0045-sos-a-scuola.md), ancora da approvare. Il codice di planimetrie, zone e beacon c'è già nel modulo `eduwisp-school`, con una pianta di esempio nella demo; il pulsante SOS non ancora.
 
 ## Perché
 
