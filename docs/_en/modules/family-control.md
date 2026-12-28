@@ -46,7 +46,7 @@ Security rules:
 - the **location** is read only in its own tab and every reading is logged, as in the app;
 - login attempts are rate-limited by the web server.
 
-For now the family control rules are changed from the Parent app; the panel shows them read-only.
+The **Rules** tab changes daily time, night pause, approval of new apps and calls only to allowed numbers, with the same checks as the app. Blocked apps, per-app limits and the site filter are, for now, changed from the Parent app.
 
 ![Parent web panel, summary of a child with sample data]({{ '/assets/images/gui/pannello-genitore.png' | relative_url }})
 

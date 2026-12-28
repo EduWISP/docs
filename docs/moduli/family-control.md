@@ -51,7 +51,7 @@ Regole di sicurezza:
 - la **posizione** si legge solo nella sua scheda e ogni lettura resta registrata, come nell'app;
 - i tentativi di accesso sono limitati dal server web.
 
-Le regole del controllo familiare, per ora, si cambiano dall'app Genitore: nel pannello si leggono.
+Nella scheda **Regole** si cambiano tempo al giorno, notte, approvazione delle app nuove e chiamate solo verso i numeri consentiti, con gli stessi controlli dell'app. App bloccate, limiti per app e filtro dei siti, per ora, si cambiano dall'app Genitore.
 
 ![Pannello web del genitore, riepilogo di un figlio con dati di prova]({{ '/assets/images/gui/pannello-genitore.png' | relative_url }})
 
