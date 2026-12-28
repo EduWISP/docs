@@ -57,6 +57,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0043](0043-segnalazioni-bullismo-e-docenti.md) | Segnalazioni di bullismo e di comportamenti scorretti dei docenti: «Chiedi aiuto» nell'app del figlio, segnalazioni alla scuola senza che il segnalato veda | Accettata |
 | [0044](0044-interfaccia-ad-albero.md) | Interfaccia di amministrazione ad albero e console dei server solo in rete locale | Accettata |
 | [0045](0045-sos-a-scuola.md) | SOS a scuola con la zona sulla pianta | Accettata |
+| [0046](0046-notifiche-push-ntfy.md) | Notifiche immediate con ntfy sul server | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
