@@ -43,3 +43,35 @@ L'ascolto dei beacon è nell'app di gestione del tablet, che non va nei negozi. 
 2. Il gesto: pressione lunga di 2 secondi.
 3. Consegna ad app chiusa: server ntfy sulla scuola (UnifiedPush), da preparare in un secondo momento.
 
+
+## Modifiche del 29 dicembre 2026
+
+- L'SOS è un **allarme di pericolo**: la notifica d'allarme sul telefono di docenti, dirigenza e
+  genitori mostra **subito la zona** sulla pianta. La zona arriva dal server con le credenziali
+  dell'app, mai nel messaggio push ([ADR-0046](0046-notifiche-push-ntfy.md)).
+- **Archiviazione, mai cancellazione.** Un SOS non si cancella: chi lo chiude lo **archivia**
+  scegliendo l'esito (pericolo reale, falso allarme, infondato, errore dello studente, altro) e
+  spiegando **perché** (per falso e infondato almeno 20 caratteri). Anche l'SOS annullato dallo
+  studente resta archiviato come errore.
+- **Firma di chi archivia.** Chi archivia conferma con la propria password; il server sigilla
+  autore, data, esito e motivazione (HMAC-SHA256), così ogni modifica successiva si riconosce.
+  È una firma elettronica semplice; la firma digitale qualificata (CNS o firma remota) si
+  potrà aggiungere in seguito.
+- **Sempre recuperabile dalle autorità** con l'estrazione dell'amministratore IT (sotto).
+- **In futuro**: inoltro dell'allarme alle autorità (per esempio il 112), da decidere con un ADR
+  a parte insieme a loro.
+
+## Estrazione per le autorità (29 dicembre 2026)
+
+- L'amministratore IT estrae segnalazioni e SOS dal server con il comando
+  `estrai_per_autorita`, **solo su richiesta scritta** di un'autorità o del dirigente: il
+  riferimento della richiesta è obbligatorio.
+- Il file (JSON, leggibile solo da root) contiene testi, note interne, esiti e firme; se ne
+  stampa l'impronta SHA-256 da riportare nel verbale di consegna.
+- Ogni estrazione resta nel **registro degli accessi** e **blocca la cancellazione** di quanto
+  estratto finché il blocco non viene tolto (`--sblocca`).
+- **Dirigente e vicepresidi ricevono un'email** con riferimento, numero di elementi e impronta,
+  mai il contenuto.
+- **Conservazione:** tenere gli SOS senza limite di tempo è una scelta da motivare nel registro
+  dei trattamenti e nella DPIA (principio di limitazione della conservazione del GDPR): va
+  sottoposta al DPO.

@@ -75,8 +75,10 @@ Genitore** o dal portale. Due tipi:
 - **Nessuna decisione automatica**: niente classifiche, punteggi o sanzioni generate dal sistema.
 - Il «vedi come» dell'amministratore **non** apre le segnalazioni; l'amministratore di sistema le
   vede solo se ha anche un ruolo nella scuola.
-- Conservazione: fino alla chiusura più **1 anno**, poi
-  cancellazione. Testo cifrato a riposo con `eduwisp_users.cifratura`.
+- Conservazione: **bullismo e cyberbullismo** fino alla fine prevista della **quinta superiore**
+  dello studente (calcolata dalla classe attuale o, senza classe, dall'età; mai meno di un anno
+  dopo la chiusura; si rinvia se lo studente è ancora iscritto). Le segnalazioni **sui docenti**:
+  chiusura più **1 anno**. Poi cancellazione. Testo cifrato a riposo con `eduwisp_users.cifratura`.
 
 ### 3. Dove sta il codice
 
@@ -105,3 +107,16 @@ Store. La chiamata al 112 usa il compositore del telefono, senza permessi.
 2. «Voglio parlare con qualcuno» **non** avvisa i genitori e non lascia traccia.
 3. Conservazione: **1 anno** dopo la chiusura, poi cancellazione.
 4. Le segnalazioni sui docenti si fanno anche dal **portale web** dei genitori.
+
+## Modifiche del 29 dicembre 2026 (scelte di Michele)
+
+1. **Conservazione del bullismo** fino alla fine del percorso scolastico (quinta superiore): un
+   episodio che si ripete negli anni deve restare riconoscibile. Le segnalazioni sui docenti
+   restano un anno dopo la chiusura.
+2. **Chi riguarda.** Lo studente sceglie se la segnalazione riguarda **sé stesso** o **uno o più
+   compagni**: si può segnalare per chi non ha il coraggio di farlo, sia per bullismo sia per un
+   docente che si comporta in modo scorretto con altri. Chi riceve la segnalazione vede la scelta.
+3. **Conferma prima dell'invio.** L'app Studente spiega, prima di inviare, che la segnalazione
+   **non è anonima**, chi la riceve (genitori, coordinatore, dirigente e vicepresidi, referente
+   per il bullismo) e che una **segnalazione falsa fatta di proposito** è una mancanza grave che
+   incide sul voto di comportamento.
