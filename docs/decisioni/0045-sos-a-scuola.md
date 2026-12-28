@@ -6,14 +6,14 @@ nav_order: 45
 
 # ADR-0045: SOS a scuola con la zona sulla pianta
 
-- **Stato:** Proposta, da approvare
+- **Stato:** Accettata (28 dicembre 2026)
 - **Data:** 2026-12-28
 
 ## Contesto
 
 Chi subisce bullismo spesso è solo in un posto poco sorvegliato (bagno, scala di servizio, spogliatoio) e non riesce a telefonare. Michele ha chiesto un tasto «SOS» che mandi la posizione precisa ai docenti e ai genitori. Planimetrie, zone e beacon esistono già nel modulo `eduwisp-school` ([SOS a scuola: planimetrie e beacon](../sicurezza-privacy/sos-planimetrie-beacon.md)); mancano il tasto, l'invio e la ricezione. Il GPS dentro un edificio sbaglia di decine di metri: serve la **zona** sulla pianta.
 
-## Decisione proposta
+## Decisione
 
 1. **Da dove parte.** Dal tablet personale dello studente, nell'app Studente: un pulsante SOS che si attiva **tenendolo premuto 2 secondi** (difficile da premere per sbaglio, discreto). Nessuna conferma in più: parte subito. Per 10 secondi lo studente può annullarlo («era un errore»), poi resta. Dai tablet condivisi l'SOS non parte (non si sa chi è).
 2. **Come si trova la posizione.** Solo al momento dell'SOS l'app di gestione del tablet ascolta i beacon per circa 4 secondi e manda al server le letture (identificativo e potenza). Il server calcola punto e zona sulla pianta (media pesata dei 3 beacon più vicini). Senza beacon l'SOS parte lo stesso, con «posizione non disponibile». Nessun tracciamento continuo; le letture non si conservano, solo il risultato.
@@ -37,8 +37,9 @@ L'ascolto dei beacon è nell'app di gestione del tablet, che non va nei negozi. 
 - App **Studente** (pulsante), **Scuola** e **Genitore** (ricezione), portale.
 - I beacon vanno comprati e installati dalla scuola; senza, l'SOS arriva ma senza zona.
 
-## Domande aperte
+## Scelte confermate
 
-1. Destinatari: tutti i docenti dell'istituto, o solo quelli del plesso dello studente in quel momento?
-2. Il gesto: pressione lunga di 2 secondi va bene, o preferisci un altro gesto (per esempio tre tocchi rapidi)?
-3. Consegna ad app chiusa: va bene un server ntfy sulla scuola (UnifiedPush), da preparare dopo?
+1. Destinatari: tutti i docenti dell'istituto (in un SOS conta chi è più vicino, e non si sa chi sia in quale plesso in quel momento).
+2. Il gesto: pressione lunga di 2 secondi.
+3. Consegna ad app chiusa: server ntfy sulla scuola (UnifiedPush), da preparare in un secondo momento.
+
