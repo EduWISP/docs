@@ -56,9 +56,14 @@ Profiles for lessons, labs, tests and out-of-school activities are to be assesse
 
 ## School tree interface
 
-From platform 1.0.19 head teachers and teachers have, next to the classic portal, the tree
-interface at `/scuola/` on the school server (ADR-0044): on the left the tree (school → sites →
+From platform 1.0.22 the tree interface at `/scuola/` is the main page of the school server:
+after signing in, head teachers, teachers and families land here (ADR-0044); the old portal pages
+redirect to the matching tree page: on the left the tree (school → sites →
 classes; head teachers see everything, teachers only their classes), at the top the tabs of the
 selected item (Summary and Devices for school and site, plus App requests and SOS (archived ones too, with outcome and signature check) for the school and Floor plans for a site; Students, Devices and Apps for a class,
 where teachers unlock an app for the lesson), at the bottom the recent activity from the audit
-log. Same permissions as the classic portal.
+log, and in the header a search for students, classes and devices (only among those the user
+can already see) plus the role switch. Each app request opens with the family's opinions and,
+for the class teacher, the decision with its reason. Families see only *My children*: per child
+Summary, App requests and Reports (with the form to report to the school), and nothing of the
+school. Anything outside one's scope answers as if it did not exist, and the attempt is logged.
