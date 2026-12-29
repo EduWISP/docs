@@ -5,7 +5,7 @@ parent: Decisioni
 
 # ADR-0048: mappa dei dispositivi della scuola sulla planimetria
 
-- **Stato:** Proposta (29 dicembre 2026)
+- **Stato:** Accettata (29 dicembre 2026, approvata da Michele)
 - **Data:** 29 dicembre 2026
 
 ## Contesto
@@ -14,7 +14,7 @@ L'SOS (ADR-0045) stima la posizione con i beacon. Michele propone una rete Bluet
 dispositivi della scuola per disegnarne la posizione sulla planimetria, anche mentre si
 muovono, e per rendere la posizione più affidabile.
 
-## Decisione proposta
+## Decisione
 
 1. **Solo dispositivi della scuola.** Partecipano i tablet della scuola (DPC, ADR-0023), i PC
    delle aule e le ancore fisse. Mai i telefoni personali, mai i dispositivi del controllo
@@ -46,7 +46,7 @@ un minore e servono:
 
 - base giuridica nel compito di sicurezza della scuola e **informativa alle famiglie**;
 - **DPIA** aggiornata e parere del DPO;
-- accesso alla mappa limitato (vedi domande) e registrato in eduwisp-audit;
+- accesso alla mappa solo al dirigente e ai vicepresidi, registrato in eduwisp-audit;
 - **nessuno storico**: si tiene solo l'ultima posizione, sovrascritta di continuo, salvo
   durante un SOS (che si archivia con l'SOS);
 - per i dispositivi usati dal personale vale anche l'art. 4 dello Statuto dei lavoratori:
@@ -63,7 +63,6 @@ Riguarda solo i dispositivi gestiti dalla scuola (DPC), distribuiti fuori dai ne
 - Le ancore fisse sono solo un supporto: possono essere spente.
 - Lo studente non deve poter vedere via Bluetooth i compagni vicini.
 
-## Domanda aperta
-
-1. Chi vede la mappa in tempo reale: solo l'amministratore IT e la dirigenza, oppure anche i
-   docenti?
+- **La mappa aggiornata la vede il dirigente** (con i vicepresidi). L'amministratore IT vede
+  solo lo stato tecnico dei dispositivi (acceso, connesso, ultima comunicazione), non la
+  posizione; i docenti non la vedono. Ogni apertura della mappa resta nel registro.
