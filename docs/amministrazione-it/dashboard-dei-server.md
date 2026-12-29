@@ -127,6 +127,25 @@ Sul server la richiesta arriva all'agente `eduwisp-gestione`, con una chiave per
 L'agente non applica niente da sé: passa la richiesta agli stessi servizi privilegiati del
 pannello, così pannello e dashboard hanno una sola logica.
 
+### Collegare un server al backup
+
+Per un server appena installato dalla ISO, nella sua scheda **Gestione** c'è «Collega al backup»
+(nome del server scritto a mano, codice di verifica, spazio massimo sul backup). La dashboard:
+
+1. chiede al server di preparare la sua chiave per il backup e il certificato dei log;
+2. lo autorizza sul server di backup: archivio solo suo e in sola aggiunta, quota, impronta dei
+   log, firewall;
+3. chiede al server di mandare lì archivio e log, verificando la chiave del server di backup che
+   la dashboard conosce, mai «la prima che arriva», e fa partire il primo backup.
+
+Se l'ultimo passo non riesce, l'accesso sul backup viene tolto di nuovo. Nella scheda Gestione
+del server di backup ci sono i server autorizzati, con chi li ha aggiunti (dashboard o Ansible).
+Per quelli aggiunti dalla dashboard c'è «Togli l'accesso»: l'archivio resta sul backup e si toglie
+solo la possibilità di scriverci e di mandare log. I server aggiunti dalla dashboard stanno in
+`/etc/eduwisp-backup/server-dashboard.json` sul backup, e il ruolo Ansible li tiene anche se non
+sono nell'inventario. La passphrase dell'archivio è quella del server, scritta nel file delle
+credenziali al momento dell'installazione: conservala fuori dal server.
+
 ![Dashboard: siti pubblicati dal proxy]({{ '/assets/images/gui/dashboard-gestione-proxy.png' | relative_url }})
 
 ## Ripristinare da un backup

@@ -74,6 +74,17 @@ dashboard log and in the security logs. On the server the request reaches the `e
 agent, with one key per function bound to that function only; it hands the request to the same
 privileged services as the panel, so panel and dashboard share one logic.
 
+**Linking a server to the backup**: on a freshly installed server, the Management tab has
+“Link to the backup” (server name typed by hand, two-step code, quota). The dashboard has the
+server prepare its backup key and log certificate, authorises it on the backup server (its own
+append-only archive, quota, log fingerprint, firewall), then points the server's archive and logs
+to the backup, checking the backup's host key known to the dashboard, and starts a first backup.
+If the last step fails, the access is removed again. The backup's Management tab lists the
+authorised servers and can remove access for those added from the dashboard (the archive stays).
+They are kept in `/etc/eduwisp-backup/server-dashboard.json`, and the Ansible role keeps them even
+when they are not in the inventory. Keep the archive passphrase (in the credentials file written
+at installation) outside the server.
+
 ![Dashboard: sites published by the proxy]({{ '/assets/images/gui/dashboard-gestione-proxy.png' | relative_url }})
 
 **Restore** from a chosen backup: see [Restore from a backup](restore-from-backup.md).
