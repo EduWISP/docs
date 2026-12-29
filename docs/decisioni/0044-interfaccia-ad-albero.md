@@ -79,3 +79,22 @@ Un componente in più della ISO: **Console**, per vedere e gestire tutti i serve
 1. Si parte dalla **famiglia**.
 2. La console è un componente della **stessa ISO**.
 3. La console può **anche reinstallare** un server, con le protezioni descritte sopra.
+
+## Modifica: tutto dalla console (29 dicembre 2026)
+
+- **Stato della modifica:** Accettata (richiesta di Michele, 29 dicembre 2026). Il resto dell'ADR resta com'è.
+- **Regola:** l'amministrazione IT fa **tutto** dalla stessa interfaccia, la console. Le pagine sparse
+  sulle singole macchine e i playbook lanciati dal PC diventano schede della console.
+- **Cosa entra, in quest'ordine:**
+  1. le funzioni del pannello di gestione di ogni macchina: accessi e codice di verifica, richiesta
+     del certificato, siti pubblicati dal proxy, server autorizzati sul backup;
+  2. il collegamento di un server appena installato: chiave del backup, log remoti, certificato,
+     iscrizione nella console. Oggi sono i passi a mano di «Collegare i server»;
+  3. l'aggiornamento della piattaforma (oggi un playbook), il riavvio e la lettura dei registri;
+  4. alla fine il pannello 9443 resta solo come accesso di emergenza, insieme a SSH.
+- **Protezioni:** le stesse delle azioni di oggi. Conferma con il nome scritto a mano per le
+  operazioni pericolose, codice di verifica nuovo, registro nella console e copia nei log di
+  sicurezza sul backup. Ogni scheda usa una chiave SSH sua, legata sul server al solo comando che le serve.
+- **Confine:** i dati delle persone (studenti, famiglie, posizione, uso dei telefoni) restano nelle
+  amministrazioni di scuola e famiglia. La console ci porta solo con un collegamento e non li legge.
+  È la stessa regola per cui la scuola non vede i dati della famiglia.

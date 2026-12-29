@@ -135,3 +135,15 @@ volta: chi ruba il disco della console non può usarla. Nell'inventario Ansible 
 Solo l'amministratore di sistema, con la verifica in due passaggi attiva. Ogni apertura della
 console, ogni lettura chiesta a mano e ogni azione finiscono nel registro a catena. La console ascolta solo
 sulla rete di amministrazione e non va mai installata sul proxy.
+
+## Tutto dalla console (29 dicembre 2026)
+
+L'amministrazione IT fa **tutto** dalla stessa interfaccia, la console (modifica dell'ADR-0044). In
+quest'ordine la console prende:
+1. il pannello di gestione di ogni macchina (accessi, richiesta del certificato, siti del proxy, server autorizzati sul backup);
+2. il collegamento di un server appena installato (chiave del backup, log remoti, certificato);
+3. l'aggiornamento della piattaforma, i riavvii e i registri.
+
+Porta 9443 e SSH restano solo per le emergenze. Le protezioni sono le stesse delle azioni di oggi. I
+dati delle persone (studenti, famiglie, posizione, uso dei telefoni) restano nelle amministrazioni di
+scuola e famiglia: la console ci porta solo con un collegamento e non li legge.
