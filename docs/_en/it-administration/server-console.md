@@ -11,12 +11,13 @@ The console shows the status of all EduWISP servers of the network (school, fami
 proxy) on one page, with the tree interface (ADR-0044, point 4), following the
 [risk analysis](../security-privacy/console-risk-analysis.md).
 
-**Status: step 1, read-only.** Actions and reinstall come in later steps.
+**Status: steps 1 and 2.** Status of all servers plus three confirmed actions. Reinstall comes
+in step 3.
 
 - **All servers**: "All good" or what needs attention (unreachable, failed services, disk almost
   full, failed backup, expiring certificate, security updates, reboot required).
 - **Per server**: Summary (Lynis score, updates, load, version), Disks, Services, Backups,
-  Certificates.
+  Certificates, Actions.
 
 The Ansible roles install `/usr/local/sbin/eduwisp-stato`, which only prints the status. The
 console's "status" SSH key can run **only** that program (`restrict,command=…`) and **only**
@@ -25,6 +26,21 @@ registered host key, and keeps only the expected, size-limited fields.
 
 Enable it with `eduwisp_console_chiave_stato` and `eduwisp_console_indirizzo` in the Ansible
 inventory, then run the server, backup and proxy playbooks.
+
+**Actions** (Actions tab, each with a confirmation page; outcome, time and author are kept and
+logged):
+
+| Action | What it does | Servers |
+|---|---|---|
+| Update packages | Installs updates like the nightly unattended upgrades; no reboot | all |
+| Backup now | Runs the backup to the backup server right away | school and family |
+| Reload certificate | Checks the web server configuration and reloads it with the newly deposited certificate | school, family, proxy |
+
+No action deletes data or archives; the backup server can only be updated. **One key per
+action**: each console key is bound on the server to a single action
+(`command="/usr/local/sbin/eduwisp-azione backup"`), whatever the client asks. Enable them with
+`eduwisp_console_chiavi_azioni` (`aggiorna`, `backup`, `certificato`); each role installs only the
+keys that make sense for its server and stops if two actions share a key.
 
 Only the system administrator with two-factor authentication can log in; every access is logged.
 The console listens only on the administration network and is never installed on the proxy.
