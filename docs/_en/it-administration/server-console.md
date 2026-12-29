@@ -14,6 +14,28 @@ proxy) on one page, with the tree interface (ADR-0044, point 4), following the
 **Status: steps 1, 2 and 3.** Status of all servers, three confirmed actions and a guarded
 reinstall.
 
+## Installing the console
+
+The console goes on a **dedicated machine** of the admin network (2 vCPU, 2 GB RAM, 20 GB disk are
+enough) and is never published on the Internet.
+
+1. **Install:** from the EduWISP ISO pick the **"Server console"** component, alone, with an address of
+   the admin network. HTTPS certificate as for school and family (for a non-public name: DNS-01 or an
+   uploaded certificate).
+2. **Keys:** the console generates its own SSH keys in `/etc/console/console/`; private keys never leave
+   it. The "reinstall" key is encrypted, its password is in `password-chiave-reinstalla` (root only):
+   keep a copy off the server with the other credentials.
+3. **Managed servers:** listed in `eduwisp_console_server` of the `ansible-eduwisp` role (name, address,
+   SSH port, role `server`/`proxy`/`backup`, server SSH key `chiave_host`): the console connects only if
+   the server shows that key.
+4. **On each managed server:** `eduwisp_console_indirizzo` (console address) and the public keys in
+   `eduwisp_console_chiave_stato` and `eduwisp_console_chiavi_azioni`, each bound to one command and
+   valid only from that address. When the console moves, the old keys are removed automatically.
+5. **Security logs:** the backup server also receives the console's logs, without backups, through
+   `eduwisp_bk_log_solo` (name, address, log certificate fingerprint).
+6. **First sign-in:** with the administrator chosen in the installer, then activate an authenticator app
+   code (e.g. FreeOTP or Aegis): without it the console shows nothing.
+
 - **All servers**: "All good" or what needs attention (unreachable, failed services, disk almost
   full, failed backup, expiring certificate, security updates, reboot required).
 - **Per server**: Summary (Lynis score, updates, load, version), Disks, Services, Backups,
