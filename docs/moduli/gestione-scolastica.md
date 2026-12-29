@@ -66,3 +66,24 @@ Interfaccia divisa per ruoli e accesso delle famiglie (un referente obbligatorio
 ## Modalità didattiche
 
 Sono da valutare profili per lezione, laboratorio, verifica e attività extrascolastica. Le modalità temporanee devono avere durata, soggetto attivatore, ambito, motivazione e comportamento in caso di perdita di connettività definiti.
+
+## Interfaccia ad albero della scuola
+
+Da piattaforma 1.0.19 dirigenti e docenti hanno, accanto al portale classico, l'interfaccia ad
+albero all'indirizzo `/scuola/` del server della scuola
+([ADR-0044](../decisioni/0044-interfaccia-ad-albero.md)):
+
+- **a sinistra** l'albero: istituto → plessi → classi. Il dirigente vede tutto l'istituto, il
+  docente solo le sue classi;
+- **in alto** le schede dell'oggetto scelto: per istituto e plesso *Riepilogo* (classi,
+  studenti, dispositivi, non conformi) e *Dispositivi*; per la classe *Studenti*, *Dispositivi*
+  e *App*, dove il docente sblocca un'app per la lezione;
+- **in basso** le attività recenti dal registro: tutte per il dirigente, le proprie per il
+  docente.
+
+Stessi permessi del portale classico: una classe o un plesso fuori dal proprio ambito risponde
+come se non esistesse e il tentativo viene registrato.
+
+![Scuola ad albero: riepilogo dell'istituto, dati inventati]({{ '/assets/images/gui/scuola-albero-istituto.png' | relative_url }})
+
+![Scuola ad albero: dispositivi di una classe, dati inventati]({{ '/assets/images/gui/scuola-albero-classe.png' | relative_url }})
