@@ -145,6 +145,6 @@ quest'ordine la console prende:
 3. l'aggiornamento della piattaforma, i riavvii e i registri;
 4. la **gestione** di scuola e famiglia: utenti e gruppi (dirigenti, docenti, genitori, studenti), planimetrie, ancore Bluetooth e zone.
 
-Porta 9443 e SSH restano solo per le emergenze. Le protezioni sono le stesse delle azioni di oggi. I
+Si entra sempre con password e codice di un'app di autenticazione. Ci sono due profili: **tecnico** (server, backup, certificati, planimetrie, ancore) e **segreteria/dirigenza** (utenti, gruppi, classi); una persona può averli entrambi. Porta 9443 e SSH restano solo per le emergenze. Le protezioni sono le stesse delle azioni di oggi. I
 dati delle persone restano nelle amministrazioni di scuola e famiglia. La console gestisce ma non consulta: il lavoro lo fa il server di scuola o famiglia,
 che lo registra e tiene i dati. Posizioni, uso dei telefoni, segnalazioni e SOS non passano mai dalla console.
