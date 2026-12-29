@@ -10,7 +10,7 @@ description: "Guida per chi installa e gestisce i server di EduWISP: requisiti, 
 Questa sezione è per l'**amministratore IT**, cioè chi installa e gestisce i server di EduWISP
 della scuola, o della famiglia. Di solito è una persona sola.
 
-> 🧪 **Versione beta, non per la produzione.** Solo dati di esempio, mai dati veri di minori.
+> 🧪 **Versione di prova, non per la produzione.** Solo dati di esempio, mai dati veri di minori.
 
 ## I server
 
