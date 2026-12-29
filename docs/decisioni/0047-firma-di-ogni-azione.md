@@ -5,7 +5,7 @@ parent: Decisioni
 
 # ADR-0047: firma di ogni azione e registro a catena
 
-- **Stato:** Proposta (29 dicembre 2026)
+- **Stato:** Accettata (29 dicembre 2026, approvata da Michele)
 - **Data:** 29 dicembre 2026
 
 ## Contesto
@@ -16,7 +16,7 @@ estrarre per le autorità) sia **firmata**, così da sapere con certezza chi ha 
 quando, anche davanti alle autorità. Vincolo di Michele: **solo strumenti open source e gratuiti**,
 nessun fornitore di firma qualificata a pagamento.
 
-## Decisione proposta
+## Decisione
 
 1. **Chiave di firma nel telefono.** Al primo accesso l'app Scuola crea una coppia
    di chiavi nel chip sicuro del telefono (Android Keystore, Secure Enclave su iPhone): la
@@ -63,6 +63,5 @@ su Google Play e App Store.
    amministratore IT). I genitori vengono solo informati; per approfondire si rivolgono al
    dirigente. Le loro segnalazioni restano protette dall'accesso con verifica in due passaggi.
 
-## Domanda aperta
-
-1. Periodo di passaggio per i telefoni senza chiave: proposta 30 giorni.
+2. **Periodo di passaggio: 30 giorni.** Dopo, le azioni dei telefoni senza chiave vengono
+   rifiutate.
