@@ -1,7 +1,7 @@
 ---
 title: Console dei server
 parent: Amministrazione IT
-nav_order: 6
+nav_order: 7
 ---
 
 # Console dei server

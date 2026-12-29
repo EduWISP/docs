@@ -1,7 +1,8 @@
 ---
 title: Server console
 parent: IT administration
-nav_order: 6
+nav_order: 7
+permalink: /en/it-administration/server-console/
 ---
 
 # Server console
