@@ -51,8 +51,14 @@ un minore e servono:
 
 Riguarda solo i dispositivi gestiti dalla scuola (DPC), distribuiti fuori dai negozi.
 
-## Domande aperte
+## Scelte di Michele (29 dicembre 2026)
+
+- Sulla mappa ci sono **tutti i dispositivi della scuola**, compresi i tablet degli studenti,
+  anche in movimento: dentro l'istituto sono strumenti della scuola.
+- Le ancore fisse sono solo un supporto: possono essere spente.
+- Lo studente non deve poter vedere via Bluetooth i compagni vicini.
+
+## Domanda aperta
 
 1. Chi vede la mappa in tempo reale: solo l'amministratore IT e la dirigenza, oppure anche i
    docenti?
-2. Si mostrano anche i tablet degli studenti o solo quelli di classe e i PC?
