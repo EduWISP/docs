@@ -19,12 +19,12 @@ saves the **current state** to `/var/backups/<instance>/prima-del-ripristino-<da
 kept), turns on the **maintenance page**, restores, migrates, restarts and verifies. If anything
 fails it **rolls back automatically** and logs it to the security logs.
 
-**From the console:** server *Azioni* tab → *Ripristina da un backup…*: pick the backup from the
+**From the dashboard:** server *Azioni* tab → *Ripristina da un backup…*: pick the backup from the
 list read from the server's archive, type the server name and a **fresh 2FA code**. It starts
 **after 10 minutes**, cancellable, with an email and a security log entry. Add the `ripristina:`
-key to `eduwisp_console_chiavi_azioni`. Never for the proxy (no data) or the backup server.
+key to `eduwisp_dashboard_chiavi_azioni`. Never for the proxy (no data) or the backup server.
 
-![Console: restore from a backup]({{ '/assets/images/gui/console-ripristina.png' | relative_url }})
+![Dashboard: restore from a backup]({{ '/assets/images/gui/dashboard-ripristina.png' | relative_url }})
 
 **By hand**, as root: `eduwisp-backup elenco`, then `eduwisp-backup ripristina [BACKUP]` (default:
 the latest).

@@ -1,43 +1,43 @@
 ---
-title: Console dei server
+title: Dashboard dei server
 parent: Amministrazione IT
 nav_order: 7
 ---
 
-# Console dei server
+# Dashboard dei server
 
-La console mostra in una sola pagina lo stato di tutti i server EduWISP della rete (scuola,
+La dashboard mostra in una sola pagina lo stato di tutti i server EduWISP della rete (scuola,
 famiglia, backup, proxy), con l'interfaccia ad albero
 ([ADR-0044](../decisioni/0044-interfaccia-ad-albero.md), punto 4). È scritta seguendo
-l'[analisi dei rischi](../sicurezza-privacy/console-analisi-rischi.md).
+l'[analisi dei rischi](../sicurezza-privacy/dashboard-analisi-rischi.md).
 
 **Stato: passi 1, 2 e 3.** Si vede lo stato di tutti i server, si possono lanciare tre azioni
 con conferma e reinstallare un server, con protezioni in più.
 
-## Installare la console
+## Installare la dashboard
 
-La console va su una **macchina dedicata** della rete di amministrazione (bastano 2 vCPU, 2 GB di
+La dashboard va su una **macchina dedicata** della rete di amministrazione (bastano 2 vCPU, 2 GB di
 RAM e 20 GB di disco) e non si pubblica su Internet.
 
-1. **Installazione:** dalla ISO di EduWISP si sceglie il componente **«Console dei server»**, da
+1. **Installazione:** dalla ISO di EduWISP si sceglie il componente **«Dashboard dei server»**, da
    solo. L'indirizzo è uno della rete di amministrazione. Per il certificato HTTPS valgono le stesse
    scelte di scuola e famiglia: con un nome che non è pubblico, DNS-01 o un certificato caricato.
-2. **Chiavi:** la console genera da sola le sue chiavi SSH, in `/etc/console/console/`. Le chiavi
+2. **Chiavi:** la dashboard genera da sola le sue chiavi SSH, in `/etc/dashboard/dashboard/`. Le chiavi
    private non lasciano mai la macchina. La chiave «reinstalla» è cifrata: la sua password sta in
    `password-chiave-reinstalla`, leggibile solo da root. Va conservata fuori dal server, insieme
    alle altre credenziali.
-3. **Server da gestire:** si elencano nella variabile `eduwisp_console_server` del ruolo
+3. **Server da gestire:** si elencano nella variabile `eduwisp_dashboard_server` del ruolo
    `ansible-eduwisp`, con nome, indirizzo, porta SSH, ruolo (`server`, `proxy` o `backup`) e chiave
-   SSH del server (`chiave_host`). La console si collega solo se il server mostra quella chiave.
-4. **Sui server gestiti:** `eduwisp_console_indirizzo` è l'indirizzo della console, e le chiavi
-   pubbliche vanno in `eduwisp_console_chiave_stato` ed `eduwisp_console_chiavi_azioni`. Ogni chiave
-   è legata a un solo comando e vale solo da quell'indirizzo. Se la console cambia indirizzo, le
+   SSH del server (`chiave_host`). La dashboard si collega solo se il server mostra quella chiave.
+4. **Sui server gestiti:** `eduwisp_dashboard_indirizzo` è l'indirizzo della dashboard, e le chiavi
+   pubbliche vanno in `eduwisp_dashboard_chiave_stato` ed `eduwisp_dashboard_chiavi_azioni`. Ogni chiave
+   è legata a un solo comando e vale solo da quell'indirizzo. Se la dashboard cambia indirizzo, le
    chiavi vecchie vengono tolte da sole.
-5. **Log di sicurezza:** il server di backup li riceve anche dalla console, che non fa backup, con
+5. **Log di sicurezza:** il server di backup li riceve anche dalla dashboard, che non fa backup, con
    `eduwisp_bk_log_solo` (nome, indirizzo, impronta del certificato dei log).
 6. **Primo accesso:** con l'utente amministratore scelto nell'installatore. Al primo accesso si
    attiva il codice di un'app di autenticazione (per esempio FreeOTP o Aegis): senza codice la
-   console non mostra niente.
+   dashboard non mostra niente.
 
 ## Cosa mostra
 
@@ -47,31 +47,31 @@ RAM e 20 GB di disco) e non si pubblica su Internet.
 - **Per ogni server** le schede *Riepilogo* (punteggio Lynis, aggiornamenti, carico, versione),
   *Dischi*, *Servizi*, *Backup*, *Certificati*, *Azioni*.
 
-![Console: tutti i server]({{ '/assets/images/gui/console-tutti.png' | relative_url }})
+![Dashboard: tutti i server]({{ '/assets/images/gui/dashboard-tutti.png' | relative_url }})
 
-![Console: riepilogo di un server]({{ '/assets/images/gui/console-server.png' | relative_url }})
+![Dashboard: riepilogo di un server]({{ '/assets/images/gui/dashboard-server.png' | relative_url }})
 
 ## Come legge lo stato
 
 Su ogni server i ruoli Ansible installano `/usr/local/sbin/eduwisp-stato`, un piccolo programma
-che stampa lo stato e non scrive niente. La console ha una chiave SSH «stato» che sui server:
+che stampa lo stato e non scrive niente. La dashboard ha una chiave SSH «stato» che sui server:
 
 - può lanciare **solo** quel programma (`restrict,command=…` in `authorized_keys` di root):
   qualsiasi altro comando chiesto viene ignorato, e niente tunnel;
-- funziona **solo** dall'indirizzo della console (`from=…`).
+- funziona **solo** dall'indirizzo della dashboard (`from=…`).
 
-La console accetta un server solo se mostra la chiave SSH registrata per lui, e tiene solo i
+La dashboard accetta un server solo se mostra la chiave SSH registrata per lui, e tiene solo i
 campi attesi della risposta, con dimensione limitata.
 
 Per attivarla, nell'inventario Ansible:
 
 ```yaml
-eduwisp_console_chiave_stato: "ssh-ed25519 AAAA… eduwisp-console-stato"
-eduwisp_console_indirizzo: 10.0.0.40   # indirizzo privato della console
+eduwisp_dashboard_chiave_stato: "ssh-ed25519 AAAA… eduwisp-dashboard-stato"
+eduwisp_dashboard_indirizzo: 10.0.0.40   # indirizzo privato della dashboard
 ```
 
 e poi i playbook dei server, del backup e del proxy. Senza queste due variabili nessuna chiave
-della console entra nei server.
+della dashboard entra nei server.
 
 ## Azioni
 
@@ -84,29 +84,29 @@ la conferma. Esito, ora e autore restano nella scheda e nel registro a catena.
 | Backup adesso | Fa subito la copia sul server di backup, oltre a quella notturna | scuola e famiglia |
 | Ricarica il certificato | Controlla la configurazione del server web e, se è giusta, lo ricarica col certificato appena depositato | scuola, famiglia, proxy |
 
-Nessuna azione cancella dati o archivi. Il server di backup dalla console si può solo
-aggiornare. Il certificato lo rinnova chi lo emette (per esempio acme.sh sul DNS): la console fa
+Nessuna azione cancella dati o archivi. Il server di backup dalla dashboard si può solo
+aggiornare. Il certificato lo rinnova chi lo emette (per esempio acme.sh sul DNS): la dashboard fa
 solo usare quello nuovo.
 
-![Console: scheda Azioni]({{ '/assets/images/gui/console-azioni.png' | relative_url }})
+![Dashboard: scheda Azioni]({{ '/assets/images/gui/dashboard-azioni.png' | relative_url }})
 
-![Console: conferma di un'azione]({{ '/assets/images/gui/console-conferma.png' | relative_url }})
+![Dashboard: conferma di un'azione]({{ '/assets/images/gui/dashboard-conferma.png' | relative_url }})
 
-**Una chiave per ogni azione.** Sul server ogni chiave della console è legata a una sola azione
+**Una chiave per ogni azione.** Sul server ogni chiave della dashboard è legata a una sola azione
 (`command="/usr/local/sbin/eduwisp-azione backup"`): se con quella chiave si chiede altro, il
 server esegue comunque solo quell'azione. Una chiave rubata permette al massimo la sua azione.
 
 Per attivarle, nell'inventario Ansible, accanto alle variabili di stato:
 
 ```yaml
-eduwisp_console_chiavi_azioni:
-  aggiorna: "ssh-ed25519 AAAA… eduwisp-console-aggiorna"
-  backup: "ssh-ed25519 AAAA… eduwisp-console-backup"
-  certificato: "ssh-ed25519 AAAA… eduwisp-console-certificato"
+eduwisp_dashboard_chiavi_azioni:
+  aggiorna: "ssh-ed25519 AAAA… eduwisp-dashboard-aggiorna"
+  backup: "ssh-ed25519 AAAA… eduwisp-dashboard-backup"
+  certificato: "ssh-ed25519 AAAA… eduwisp-dashboard-certificato"
 ```
 
 Ogni ruolo installa solo le chiavi che hanno senso sul suo server, e si ferma se due azioni
-usano la stessa chiave. Sulla console le chiavi private stanno in `/etc/eduwisp-console/`
+usano la stessa chiave. Sulla dashboard le chiavi private stanno in `/etc/eduwisp-dashboard/`
 (`chiave-stato`, `chiave-aggiorna`, `chiave-backup`, `chiave-certificato`).
 
 ## Ripristinare da un backup
@@ -121,19 +121,19 @@ per i server di scuola o famiglia e per il proxy, **mai per il server di backup*
 
 Dalla scheda *Azioni* → *Reinstalla il server…*:
 
-1. scegli la ISO firmata (la console elenca solo le ISO che hanno accanto il loro `.asc`);
+1. scegli la ISO firmata (la dashboard elenca solo le ISO che hanno accanto il loro `.asc`);
 2. carica il file `eduwisp.json` della chiavetta delle risposte
    ([installazione automatica](installazione-automatica.md));
 3. scrivi a mano il nome del server, un **nuovo codice** di verifica in due passaggi e la password
    della chiave di reinstallazione.
 
-![Console: reinstallazione di un server]({{ '/assets/images/gui/console-reinstalla.png' | relative_url }})
+![Dashboard: reinstallazione di un server]({{ '/assets/images/gui/dashboard-reinstalla.png' | relative_url }})
 
 La reinstallazione **parte dopo 10 minuti**: fino ad allora si annulla dalla stessa scheda. Ti
-arriva un'email (senza un indirizzo email la console non la programma) e la richiesta finisce
+arriva un'email (senza un indirizzo email la dashboard non la programma) e la richiesta finisce
 subito nei log di sicurezza sul server di backup.
 
-![Console: reinstallazione in attesa, annullabile]({{ '/assets/images/gui/console-reinstalla-attesa.png' | relative_url }})
+![Dashboard: reinstallazione in attesa, annullabile]({{ '/assets/images/gui/dashboard-reinstalla-attesa.png' | relative_url }})
 
 Cosa succede poi, sul server (che deve essere acceso e raggiungibile):
 
@@ -145,31 +145,31 @@ Cosa succede poi, sul server (che deve essere acceso e raggiungibile):
   può cancellare;
 - l'installatore legge le risposte da lì e reinstalla da solo; poi il server riparte dal disco.
 
-Se il server è spento o non si avvia più, la console non può fare niente: serve la chiavetta sul
+Se il server è spento o non si avvia più, la dashboard non può fare niente: serve la chiavetta sul
 posto, oppure la «virtual media» della scheda di gestione remota (iDRAC, iLO, AMT) se c'è. Dopo la
 reinstallazione si rifanno i collegamenti tra i server come dopo ogni installazione
 ([collegare i server](collegare-i-server.md)).
 
-**La chiave di reinstallazione è cifrata.** Sulla console sta in
-`/etc/eduwisp-console/chiave-reinstalla`, protetta da una password che scegli tu e scrivi ogni
-volta: chi ruba il disco della console non può usarla. Nell'inventario Ansible si aggiunge
-`reinstalla:` a `eduwisp_console_chiavi_azioni`.
+**La chiave di reinstallazione è cifrata.** Sulla dashboard sta in
+`/etc/eduwisp-dashboard/chiave-reinstalla`, protetta da una password che scegli tu e scrivi ogni
+volta: chi ruba il disco della dashboard non può usarla. Nell'inventario Ansible si aggiunge
+`reinstalla:` a `eduwisp_dashboard_chiavi_azioni`.
 
 ## Chi entra
 
 Solo l'amministratore di sistema, con la verifica in due passaggi attiva. Ogni apertura della
-console, ogni lettura chiesta a mano e ogni azione finiscono nel registro a catena. La console ascolta solo
+dashboard, ogni lettura chiesta a mano e ogni azione finiscono nel registro a catena. La dashboard ascolta solo
 sulla rete di amministrazione e non va mai installata sul proxy.
 
-## Tutto dalla console (29 dicembre 2026)
+## Tutto dalla dashboard (29 dicembre 2026)
 
-L'amministrazione IT fa **tutto** dalla stessa interfaccia, la console (modifica dell'ADR-0044). In
-quest'ordine la console prende:
+L'amministrazione IT fa **tutto** dalla stessa interfaccia, la dashboard (modifica dell'ADR-0044). In
+quest'ordine la dashboard prende:
 1. il pannello di gestione di ogni macchina (accessi, richiesta del certificato, siti del proxy, server autorizzati sul backup);
 2. il collegamento di un server appena installato (chiave del backup, log remoti, certificato);
 3. l'aggiornamento della piattaforma, i riavvii e i registri;
 4. la **gestione** di scuola e famiglia: utenti e gruppi (dirigenti, docenti, genitori, studenti), planimetrie, ancore Bluetooth e zone.
 
 Si entra sempre con password e codice di un'app di autenticazione. Ci sono due profili: **tecnico** (server, backup, certificati, planimetrie, ancore) e **segreteria/dirigenza** (utenti, gruppi, classi); una persona può averli entrambi. Porta 9443 e SSH restano solo per le emergenze. Le protezioni sono le stesse delle azioni di oggi. I
-dati delle persone restano nelle amministrazioni di scuola e famiglia. La console gestisce ma non consulta: il lavoro lo fa il server di scuola o famiglia,
-che lo registra e tiene i dati. Posizioni, uso dei telefoni, segnalazioni e SOS non passano mai dalla console.
+dati delle persone restano nelle amministrazioni di scuola e famiglia. La dashboard gestisce ma non consulta: il lavoro lo fa il server di scuola o famiglia,
+che lo registra e tiene i dati. Posizioni, uso dei telefoni, segnalazioni e SOS non passano mai dalla dashboard.

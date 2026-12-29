@@ -33,22 +33,22 @@ Il comando `eduwisp-backup ripristina` fa tutto da solo, in quest'ordine:
 Se un passo non riesce, **torna da solo allo stato di prima** e lo scrive nei log di sicurezza. Di
 solito tutto dura meno di un minuto.
 
-## Dalla console
+## Dalla dashboard
 
 Scheda *Azioni* del server → *Ripristina da un backup…*:
 
 1. scegli il backup dall'elenco, dal più recente: l'elenco lo legge il server dal suo archivio;
 2. scrivi a mano il nome del server e un **nuovo codice** di verifica in due passaggi.
 
-![Console: ripristino da un backup]({{ '/assets/images/gui/console-ripristina.png' | relative_url }})
+![Dashboard: ripristino da un backup]({{ '/assets/images/gui/dashboard-ripristina.png' | relative_url }})
 
 Il ripristino **parte dopo 10 minuti**: fino ad allora si annulla dalla stessa scheda. Ti arriva
 un'email e la richiesta finisce nei log di sicurezza. Nella scheda compare poi «Ultimo
 ripristino: riuscito», con il nome del backup.
 
-Nell'inventario Ansible si aggiunge la chiave `ripristina:` a `eduwisp_console_chiavi_azioni`
-(vedi [Console dei server](console-dei-server.md)). Il proxy non ha dati e il server di backup
-non si ripristina dalla console.
+Nell'inventario Ansible si aggiunge la chiave `ripristina:` a `eduwisp_dashboard_chiavi_azioni`
+(vedi [Console dei server](dashboard-dei-server.md)). Il proxy non ha dati e il server di backup
+non si ripristina dalla dashboard.
 
 ## A mano
 
