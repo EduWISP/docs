@@ -35,7 +35,7 @@ The school governs the school tablet (security, education); parents can add rule
 
 Besides the Parent app there is a web panel at `/genitore/` on the family server (for example `https://family.eduwisp.org/genitore/`). It is laid out as a tree (ADR-0044):
 
-- **on the left** the children and, under each one, Devices, Rules, Location and Requests;
+- **on the left** the children and, under each one, Devices, Rules, Apps, Sites, Location and Requests;
 - **in the middle** the tabs of the selected child: summary, immediate pause (15, 30, 60 or 120 minutes), time requests to grant or refuse;
 - **at the bottom** the recent activity of all children.
 
@@ -46,7 +46,7 @@ Security rules:
 - the **location** is read only in its own tab and every reading is logged, as in the app;
 - login attempts are rate-limited by the web server.
 
-The **Rules** tab changes daily time, night pause, approval of new apps and calls only to allowed numbers, with the same checks as the app. Blocked apps, per-app limits and the site filter are, for now, changed from the Parent app.
+The **Rules** tab changes daily time, night pause, approval of new apps and calls only to allowed numbers, with the same checks as the app. The **Apps** tab blocks apps and sets daily minutes for each, device by device; the **Sites** tab chooses blocked categories and always-allowed or always-blocked sites (ADR-0042). Once of age, the young person decides the site filter.
 
 ![Parent web panel, summary of a child with sample data]({{ '/assets/images/gui/pannello-genitore.png' | relative_url }})
 
