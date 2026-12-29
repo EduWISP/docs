@@ -84,6 +84,11 @@ Ogni ruolo installa solo le chiavi che hanno senso sul suo server, e si ferma se
 usano la stessa chiave. Sulla console le chiavi private stanno in `/etc/eduwisp-console/`
 (`chiave-stato`, `chiave-aggiorna`, `chiave-backup`, `chiave-certificato`).
 
+## Ripristinare da un backup
+
+Dalla scheda *Azioni* si ripristina un server di scuola o famiglia da un backup scelto
+dall'elenco del suo archivio: vedi [Ripristino da un backup](ripristino-da-backup.md).
+
 ## Reinstallare un server
 
 È l'azione più pericolosa: cancella il disco del server e reinstalla tutto da zero. Si fa solo

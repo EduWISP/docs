@@ -44,6 +44,8 @@ action**: each console key is bound on the server to a single action
 `eduwisp_console_chiavi_azioni` (`aggiorna`, `backup`, `certificato`); each role installs only the
 keys that make sense for its server and stops if two actions share a key.
 
+**Restore** from a chosen backup: see [Restore from a backup](restore-from-backup.md).
+
 **Reinstall** (school, family and proxy servers only, **never the backup server**): choose a
 signed ISO, upload the answers file `eduwisp.json`, type the server name, a **fresh 2FA code** and
 the password of the encrypted reinstall key. It starts **after 10 minutes**, cancellable; an email

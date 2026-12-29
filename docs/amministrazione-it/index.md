@@ -35,5 +35,8 @@ La scuola non vede mai la posizione né i dati del controllo familiare: sono dei
      comodo quando i server sono più di uno.
 3. [Collegamento dei server](collegare-i-server.md) tra loro: backup, posta, proxy e certificati.
 
+Poi, nel lavoro di tutti i giorni: la [console dei server](console-dei-server.md) e il
+[ripristino da un backup](ripristino-da-backup.md).
+
 Conviene installare prima il **backup**, poi i server **Scuola e Famiglia**, e per ultimo il
 **proxy**: finché il proxy non è pronto, i siti non si vedono da Internet.
