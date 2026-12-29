@@ -18,7 +18,7 @@ nessun fornitore di firma qualificata a pagamento.
 
 ## Decisione proposta
 
-1. **Chiave di firma nel telefono.** Al primo accesso l'app (Scuola, Genitore) crea una coppia
+1. **Chiave di firma nel telefono.** Al primo accesso l'app Scuola crea una coppia
    di chiavi nel chip sicuro del telefono (Android Keystore, Secure Enclave su iPhone): la
    chiave privata non esce mai dal dispositivo e non si può copiare. La chiave pubblica viene
    registrata sul server insieme all'utente e al dispositivo.
@@ -52,12 +52,17 @@ su Google Play e App Store.
 
 ## Conseguenze
 
-- Le app Scuola e Genitore e i moduli wellbeing e audit cambiano; le azioni dei vecchi telefoni
+- L'app Scuola e i moduli wellbeing e audit cambiano; le azioni dei vecchi telefoni
   senza chiave vengono rifiutate dopo un periodo di passaggio.
 - La DPIA va aggiornata: chiavi pubbliche e firme sono dati personali conservati come il
   registro.
 
-## Domande aperte
+## Risposte di Michele (29 dicembre 2026)
 
-1. Firmano anche i genitori le loro segnalazioni, o solo il personale della scuola?
-2. Periodo di passaggio per i telefoni senza chiave: proposta 30 giorni.
+1. **Firma solo il personale della scuola** (docenti, coordinatori, referenti, dirigenza,
+   amministratore IT). I genitori vengono solo informati; per approfondire si rivolgono al
+   dirigente. Le loro segnalazioni restano protette dall'accesso con verifica in due passaggi.
+
+## Domanda aperta
+
+1. Periodo di passaggio per i telefoni senza chiave: proposta 30 giorni.

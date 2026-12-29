@@ -1,0 +1,58 @@
+---
+title: "ADR-0048: mappa dei dispositivi della scuola sulla planimetria"
+parent: Decisioni
+---
+
+# ADR-0048: mappa dei dispositivi della scuola sulla planimetria
+
+- **Stato:** Proposta (29 dicembre 2026)
+- **Data:** 29 dicembre 2026
+
+## Contesto
+
+L'SOS (ADR-0045) stima la posizione con i beacon. Michele propone una rete Bluetooth dei
+dispositivi della scuola per disegnarne la posizione sulla planimetria, anche mentre si
+muovono, e per rendere la posizione più affidabile.
+
+## Decisione proposta
+
+1. **Solo dispositivi della scuola.** Partecipano i tablet della scuola (DPC, ADR-0023), i PC
+   delle aule e le ancore fisse. Mai i telefoni personali, mai i dispositivi del controllo
+   familiare.
+2. **Ancore fisse di supporto.** PC delle LIM, carrelli di ricarica e piccoli ESP32 con
+   posizione nota sulla pianta annunciano un segnale Bluetooth. Sono un **aiuto in più**: il
+   sistema funziona anche se sono spente, con i beacon e gli altri dispositivi.
+3. **Posizione dei dispositivi.** L'agente della scuola sul tablet ascolta beacon, ancore e
+   gli altri dispositivi della scuola e manda al server solo le misure (identificativi
+   EduWISP e potenza del segnale). Il server calcola la posizione e la disegna sulla
+   planimetria, anche per i dispositivi in movimento; dai segnali tra dispositivi ricava la
+   topologia e corregge la taratura.
+4. **Lo studente non vede niente.** L'app Studente non mostra né riceve le misure, i
+   dispositivi vicini o la mappa. Gli identificativi Bluetooth sono casuali e cambiano spesso:
+   solo il server li collega a un dispositivo.
+5. **Solo dentro l'istituto e in orario scolastico.** Fuori dalla rete e dagli orari della
+   scuola l'agente non ascolta e non annuncia nulla.
+
+## Protezione dei dati
+
+Il tablet è uno strumento della scuola usato all'interno dell'istituto, ma è assegnato a uno
+studente: la sua posizione indica dove si trova lo studente. È quindi un dato personale di
+un minore e servono:
+
+- base giuridica nel compito di sicurezza della scuola e **informativa alle famiglie**;
+- **DPIA** aggiornata e parere del DPO;
+- accesso alla mappa limitato (vedi domande) e registrato in eduwisp-audit;
+- **nessuno storico**: si tiene solo l'ultima posizione, sovrascritta di continuo, salvo
+  durante un SOS (che si archivia con l'SOS);
+- per i dispositivi usati dal personale vale anche l'art. 4 dello Statuto dei lavoratori:
+  servono accordo sindacale o autorizzazione dell'Ispettorato.
+
+## Versione nei negozi di app
+
+Riguarda solo i dispositivi gestiti dalla scuola (DPC), distribuiti fuori dai negozi.
+
+## Domande aperte
+
+1. Chi vede la mappa in tempo reale: solo l'amministratore IT e la dirigenza, oppure anche i
+   docenti?
+2. Si mostrano anche i tablet degli studenti o solo quelli di classe e i PC?

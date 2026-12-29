@@ -59,6 +59,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0045](0045-sos-a-scuola.md) | SOS a scuola con la zona sulla pianta | Accettata |
 | [0046](0046-notifiche-push-ntfy.md) | Notifiche immediate con ntfy sul server | Accettata |
 | [0047](0047-firma-di-ogni-azione.md) | Firma di ogni azione e registro a catena | Proposta |
+| [0048](0048-mappa-dei-dispositivi.md) | Mappa dei dispositivi della scuola sulla planimetria | Proposta |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
