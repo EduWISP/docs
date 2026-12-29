@@ -76,7 +76,8 @@ albero all'indirizzo `/scuola/` del server della scuola
 - **a sinistra** l'albero: istituto → plessi → classi. Il dirigente vede tutto l'istituto, il
   docente solo le sue classi;
 - **in alto** le schede dell'oggetto scelto: per istituto e plesso *Riepilogo* (classi,
-  studenti, dispositivi, non conformi) e *Dispositivi*; per la classe *Studenti*, *Dispositivi*
+  studenti, dispositivi, non conformi) e *Dispositivi*; per l'istituto anche *Richieste di
+  app*, per il plesso *Planimetrie* (zone con il loro nome e beacon); per la classe *Studenti*, *Dispositivi*
   e *App*, dove il docente sblocca un'app per la lezione;
 - **in basso** le attività recenti dal registro: tutte per il dirigente, le proprie per il
   docente.
@@ -87,3 +88,5 @@ come se non esistesse e il tentativo viene registrato.
 ![Scuola ad albero: riepilogo dell'istituto, dati inventati]({{ '/assets/images/gui/scuola-albero-istituto.png' | relative_url }})
 
 ![Scuola ad albero: dispositivi di una classe, dati inventati]({{ '/assets/images/gui/scuola-albero-classe.png' | relative_url }})
+
+![Scuola ad albero: planimetria di un plesso con le zone, dati inventati]({{ '/assets/images/gui/scuola-albero-planimetria.png' | relative_url }})

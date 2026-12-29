@@ -59,6 +59,6 @@ Profiles for lessons, labs, tests and out-of-school activities are to be assesse
 From platform 1.0.19 head teachers and teachers have, next to the classic portal, the tree
 interface at `/scuola/` on the school server (ADR-0044): on the left the tree (school → sites →
 classes; head teachers see everything, teachers only their classes), at the top the tabs of the
-selected item (Summary and Devices for school and site; Students, Devices and Apps for a class,
+selected item (Summary and Devices for school and site, plus App requests for the school and Floor plans for a site; Students, Devices and Apps for a class,
 where teachers unlock an app for the lesson), at the bottom the recent activity from the audit
 log. Same permissions as the classic portal.
