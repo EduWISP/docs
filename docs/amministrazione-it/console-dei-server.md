@@ -11,8 +11,8 @@ famiglia, backup, proxy), con l'interfaccia ad albero
 ([ADR-0044](../decisioni/0044-interfaccia-ad-albero.md), punto 4). È scritta seguendo
 l'[analisi dei rischi](../sicurezza-privacy/console-analisi-rischi.md).
 
-**Stato: passi 1 e 2.** Si vede lo stato di tutti i server e si possono lanciare tre azioni,
-sempre con conferma. La reinstallazione arriva nel passo 3.
+**Stato: passi 1, 2 e 3.** Si vede lo stato di tutti i server, si possono lanciare tre azioni
+con conferma e reinstallare un server, con protezioni in più.
 
 ## Cosa mostra
 
@@ -83,6 +83,47 @@ eduwisp_console_chiavi_azioni:
 Ogni ruolo installa solo le chiavi che hanno senso sul suo server, e si ferma se due azioni
 usano la stessa chiave. Sulla console le chiavi private stanno in `/etc/eduwisp-console/`
 (`chiave-stato`, `chiave-aggiorna`, `chiave-backup`, `chiave-certificato`).
+
+## Reinstallare un server
+
+È l'azione più pericolosa: cancella il disco del server e reinstalla tutto da zero. Si fa solo
+per i server di scuola o famiglia e per il proxy, **mai per il server di backup**.
+
+Dalla scheda *Azioni* → *Reinstalla il server…*:
+
+1. scegli la ISO firmata (la console elenca solo le ISO che hanno accanto il loro `.asc`);
+2. carica il file `eduwisp.json` della chiavetta delle risposte
+   ([installazione automatica](installazione-automatica.md));
+3. scrivi a mano il nome del server, un **nuovo codice** di verifica in due passaggi e la password
+   della chiave di reinstallazione.
+
+![Console: reinstallazione di un server]({{ '/assets/images/gui/console-reinstalla.png' | relative_url }})
+
+La reinstallazione **parte dopo 10 minuti**: fino ad allora si annulla dalla stessa scheda. Ti
+arriva un'email (senza un indirizzo email la console non la programma) e la richiesta finisce
+subito nei log di sicurezza sul server di backup.
+
+![Console: reinstallazione in attesa, annullabile]({{ '/assets/images/gui/console-reinstalla-attesa.png' | relative_url }})
+
+Cosa succede poi, sul server (che deve essere acceso e raggiungibile):
+
+- riceve ISO, firma e risposte con una chiave che può fare solo questo;
+- rifiuta se è il server di backup, se le risposte non contengono un suo MAC o se la firma non è
+  quella dei rilasci di EduWISP;
+- mette ISO e risposte in `/eduwisp-reinstalla`, aggiunge una voce di GRUB e imposta **un solo
+  avvio** dalla ISO (`grub-reboot`); la ISO viene caricata in memoria (`toram`), così il disco si
+  può cancellare;
+- l'installatore legge le risposte da lì e reinstalla da solo; poi il server riparte dal disco.
+
+Se il server è spento o non si avvia più, la console non può fare niente: serve la chiavetta sul
+posto, oppure la «virtual media» della scheda di gestione remota (iDRAC, iLO, AMT) se c'è. Dopo la
+reinstallazione si rifanno i collegamenti tra i server come dopo ogni installazione
+([collegare i server](collegare-i-server.md)).
+
+**La chiave di reinstallazione è cifrata.** Sulla console sta in
+`/etc/eduwisp-console/chiave-reinstalla`, protetta da una password che scegli tu e scrivi ogni
+volta: chi ruba il disco della console non può usarla. Nell'inventario Ansible si aggiunge
+`reinstalla:` a `eduwisp_console_chiavi_azioni`.
 
 ## Chi entra
 
