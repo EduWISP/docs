@@ -69,9 +69,11 @@ Sono da valutare profili per lezione, laboratorio, verifica e attività extrasco
 
 ## Interfaccia ad albero della scuola
 
-Da piattaforma 1.0.19 dirigenti e docenti hanno, accanto al portale classico, l'interfaccia ad
-albero all'indirizzo `/scuola/` del server della scuola
-([ADR-0044](../decisioni/0044-interfaccia-ad-albero.md)):
+Da piattaforma 1.0.22 l'interfaccia ad albero all'indirizzo `/scuola/` è la pagina principale
+del server della scuola: dopo l'accesso si apre qui, per dirigenti, docenti e famiglie
+([ADR-0044](../decisioni/0044-interfaccia-ad-albero.md)). Le vecchie pagine del portale
+(`/preside/`, `/docente/`, `/famiglia/`, `/classe/…`, `/richieste/`) rimandano alla pagina
+corrispondente dell'albero.
 
 - **a sinistra** l'albero: istituto → plessi → classi. Il dirigente vede tutto l'istituto, il
   docente solo le sue classi;
@@ -79,12 +81,22 @@ albero all'indirizzo `/scuola/` del server della scuola
   studenti, dispositivi, non conformi) e *Dispositivi*; per l'istituto anche *Richieste di
   app* e *SOS* (anche archiviati, con esito, chi li ha chiusi e controllo della firma; l'apertura
   dell'elenco resta registrata), per il plesso *Planimetrie* (zone con il loro nome e beacon); per la classe *Studenti*, *Dispositivi*
-  e *App*, dove il docente sblocca un'app per la lezione;
+  e *App*, dove il docente sblocca un'app per la lezione; ogni richiesta di app si apre con i
+  pareri della famiglia e, per il docente della classe, la decisione con motivazione;
 - **in basso** le attività recenti dal registro: tutte per il dirigente, le proprie per il
   docente.
 
-Stessi permessi del portale classico: una classe o un plesso fuori dal proprio ambito risponde
-come se non esistesse e il tentativo viene registrato.
+- **in testata** la ricerca di studenti, classi e dispositivi (solo tra quelli che si possono
+  già vedere) e, per chi ha più ruoli, la scelta del ruolo.
+
+**Famiglie.** Il genitore vede solo *I miei figli*: per ogni figlio *Riepilogo* (classe,
+relazione, dispositivi della scuola affidati), *Richieste di app* (con il parere favorevole da
+dare) e *Segnalazioni* (le proprie, con il modulo per segnalare alla scuola). Niente della
+scuola: né classi, né altri studenti, né dispositivi. Un figlio maggiorenne compare solo se ha
+dato il consenso dal proprio tablet.
+
+Una classe, un plesso o un figlio fuori dal proprio ambito risponde come se non esistesse e il
+tentativo viene registrato.
 
 ![Scuola ad albero: riepilogo dell'istituto, dati inventati]({{ '/assets/images/gui/scuola-albero-istituto.png' | relative_url }})
 
