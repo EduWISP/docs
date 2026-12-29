@@ -46,7 +46,7 @@ Security rules:
 - the **location** is read only in its own tab and every reading is logged, as in the app;
 - login attempts are rate-limited by the web server.
 
-The **Rules** tab changes daily time, night pause, approval of new apps and calls only to allowed numbers, with the same checks as the app. The **Apps** tab blocks apps and sets daily minutes for each, device by device; the **Sites** tab chooses blocked categories and always-allowed or always-blocked sites (ADR-0042). Once of age, the young person decides the site filter.
+The **Rules** tab changes daily time, night pause, approval of new apps and calls only to allowed numbers, with the same checks as the app. The **Apps** tab blocks apps and sets daily minutes for each, device by device; the **Sites** tab chooses blocked categories and always-allowed or always-blocked sites (ADR-0042). Once of age, the young person decides the site filter. The panel also creates the **code to link a new device** (Devices tab, valid 15 minutes, shown once), manages the **always-allowed numbers** (Rules tab; 112 is always possible) and decides **requests to open a site** (Sites tab).
 
 ![Parent web panel, summary of a child with sample data]({{ '/assets/images/gui/pannello-genitore.png' | relative_url }})
 

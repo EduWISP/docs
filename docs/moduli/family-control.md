@@ -53,6 +53,8 @@ Regole di sicurezza:
 
 Nella scheda **Regole** si cambiano tempo al giorno, notte, approvazione delle app nuove e chiamate solo verso i numeri consentiti, con gli stessi controlli dell'app. Nella scheda **App** si bloccano le app e si mettono i minuti al giorno per ciascuna, dispositivo per dispositivo; nella scheda **Siti** si scelgono le categorie bloccate e i siti sempre consentiti o sempre bloccati ([ADR-0042](../decisioni/0042-filtri-web-per-eta.md)). Da maggiorenne il filtro dei siti lo decide il ragazzo.
 
+Dal pannello si fanno anche: il **codice per collegare un nuovo dispositivo** (scheda Dispositivi, valido 15 minuti e mostrato una volta sola), i **numeri sempre consentiti** (scheda Regole: valgono per tutti i figli della famiglia, il 112 è sempre possibile) e le **richieste di aprire un sito** (scheda Siti).
+
 ![Pannello web del genitore, riepilogo di un figlio con dati di prova]({{ '/assets/images/gui/pannello-genitore.png' | relative_url }})
 
 ![Scheda App del pannello, con dati di prova]({{ '/assets/images/gui/pannello-genitore-app.png' | relative_url }})
