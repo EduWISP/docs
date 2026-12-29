@@ -142,8 +142,9 @@ L'amministrazione IT fa **tutto** dalla stessa interfaccia, la console (modifica
 quest'ordine la console prende:
 1. il pannello di gestione di ogni macchina (accessi, richiesta del certificato, siti del proxy, server autorizzati sul backup);
 2. il collegamento di un server appena installato (chiave del backup, log remoti, certificato);
-3. l'aggiornamento della piattaforma, i riavvii e i registri.
+3. l'aggiornamento della piattaforma, i riavvii e i registri;
+4. la **gestione** di scuola e famiglia: utenti e gruppi (dirigenti, docenti, genitori, studenti), planimetrie, ancore Bluetooth e zone.
 
 Porta 9443 e SSH restano solo per le emergenze. Le protezioni sono le stesse delle azioni di oggi. I
-dati delle persone (studenti, famiglie, posizione, uso dei telefoni) restano nelle amministrazioni di
-scuola e famiglia: la console ci porta solo con un collegamento e non li legge.
+dati delle persone restano nelle amministrazioni di scuola e famiglia. La console gestisce ma non consulta: il lavoro lo fa il server di scuola o famiglia,
+che lo registra e tiene i dati. Posizioni, uso dei telefoni, segnalazioni e SOS non passano mai dalla console.

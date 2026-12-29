@@ -91,10 +91,15 @@ Un componente in più della ISO: **Console**, per vedere e gestire tutti i serve
   2. il collegamento di un server appena installato: chiave del backup, log remoti, certificato,
      iscrizione nella console. Oggi sono i passi a mano di «Collegare i server»;
   3. l'aggiornamento della piattaforma (oggi un playbook), il riavvio e la lettura dei registri;
-  4. alla fine il pannello 9443 resta solo come accesso di emergenza, insieme a SSH.
+  4. la **gestione** di scuola e famiglia: utenti e gruppi (dirigenti, vicepresidi, coordinatori,
+     docenti, genitori, studenti), caricamento delle planimetrie, configurazione dei dispositivi
+     Bluetooth (ancore) e delle zone;
+  5. alla fine il pannello 9443 resta solo come accesso di emergenza, insieme a SSH.
 - **Protezioni:** le stesse delle azioni di oggi. Conferma con il nome scritto a mano per le
   operazioni pericolose, codice di verifica nuovo, registro nella console e copia nei log di
   sicurezza sul backup. Ogni scheda usa una chiave SSH sua, legata sul server al solo comando che le serve.
-- **Confine:** i dati delle persone (studenti, famiglie, posizione, uso dei telefoni) restano nelle
-  amministrazioni di scuola e famiglia. La console ci porta solo con un collegamento e non li legge.
-  È la stessa regola per cui la scuola non vede i dati della famiglia.
+- **Confine:** la console **gestisce** ma non **consulta**. Crea e modifica utenti, gruppi,
+  planimetrie e ancore chiamando il server di scuola o famiglia, che fa il lavoro, lo registra nel suo
+  registro a catena e tiene i dati. La console non ne conserva copia. Posizioni, uso dei telefoni,
+  segnalazioni e SOS non passano mai dalla console: restano a chi li deve vedere (famiglia,
+  dirigente). È la stessa regola per cui la scuola non vede i dati della famiglia.
