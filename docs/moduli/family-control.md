@@ -40,7 +40,7 @@ Le regole familiari non possono annullare la sicurezza né impedire la didattica
 
 Oltre all'app Genitore c'è un pannello web, all'indirizzo `/genitore/` del server della famiglia (per esempio `https://family.eduwisp.org/genitore/`). È organizzato ad albero ([ADR-0044](../decisioni/0044-interfaccia-ad-albero.md)):
 
-- **a sinistra** i figli e, sotto ciascuno, Dispositivi, Regole, Posizione e Richieste;
+- **a sinistra** i figli e, sotto ciascuno, Dispositivi, Regole, App, Siti, Posizione e Richieste;
 - **al centro** le schede del figlio scelto: riepilogo, pausa immediata (15, 30, 60 o 120 minuti), richieste di tempo da concedere o rifiutare;
 - **in basso** le attività recenti di tutti i figli.
 
@@ -51,9 +51,13 @@ Regole di sicurezza:
 - la **posizione** si legge solo nella sua scheda e ogni lettura resta registrata, come nell'app;
 - i tentativi di accesso sono limitati dal server web.
 
-Nella scheda **Regole** si cambiano tempo al giorno, notte, approvazione delle app nuove e chiamate solo verso i numeri consentiti, con gli stessi controlli dell'app. App bloccate, limiti per app e filtro dei siti, per ora, si cambiano dall'app Genitore.
+Nella scheda **Regole** si cambiano tempo al giorno, notte, approvazione delle app nuove e chiamate solo verso i numeri consentiti, con gli stessi controlli dell'app. Nella scheda **App** si bloccano le app e si mettono i minuti al giorno per ciascuna, dispositivo per dispositivo; nella scheda **Siti** si scelgono le categorie bloccate e i siti sempre consentiti o sempre bloccati ([ADR-0042](../decisioni/0042-filtri-web-per-eta.md)). Da maggiorenne il filtro dei siti lo decide il ragazzo.
 
 ![Pannello web del genitore, riepilogo di un figlio con dati di prova]({{ '/assets/images/gui/pannello-genitore.png' | relative_url }})
+
+![Scheda App del pannello, con dati di prova]({{ '/assets/images/gui/pannello-genitore-app.png' | relative_url }})
+
+![Scheda Siti del pannello, con dati di prova]({{ '/assets/images/gui/pannello-genitore-siti.png' | relative_url }})
 
 ## Principi
 
