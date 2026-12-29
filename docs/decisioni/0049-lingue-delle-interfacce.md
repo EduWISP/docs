@@ -19,7 +19,7 @@ voler dire tradurre un file, senza toccare il codice.
 ## Decisione
 
 1. **gettext, lo strumento standard di Django.** Ogni testo visibile si segna da tradurre:
-   `{% translate %}` e `{% blocktranslate %}` nelle pagine, `gettext`/`gettext_lazy` nel codice.
+   {% raw %}`{% translate %}`{% endraw %} e {% raw %}`{% blocktranslate %}`{% endraw %} nelle pagine, `gettext`/`gettext_lazy` nel codice.
    Il testo di partenza resta l'italiano: senza traduzione si vede l'italiano.
 2. **Un repository a parte, `EduWISP/eduwisp-locales`**, con i file `.po` (e i `.mo` compilati) di
    tutte le lingue e di tutti i moduli, in un solo dominio `django`. È un pacchetto Python
