@@ -77,7 +77,8 @@ albero all'indirizzo `/scuola/` del server della scuola
   docente solo le sue classi;
 - **in alto** le schede dell'oggetto scelto: per istituto e plesso *Riepilogo* (classi,
   studenti, dispositivi, non conformi) e *Dispositivi*; per l'istituto anche *Richieste di
-  app*, per il plesso *Planimetrie* (zone con il loro nome e beacon); per la classe *Studenti*, *Dispositivi*
+  app* e *SOS* (anche archiviati, con esito, chi li ha chiusi e controllo della firma; l'apertura
+  dell'elenco resta registrata), per il plesso *Planimetrie* (zone con il loro nome e beacon); per la classe *Studenti*, *Dispositivi*
   e *App*, dove il docente sblocca un'app per la lezione;
 - **in basso** le attività recenti dal registro: tutte per il dirigente, le proprie per il
   docente.
