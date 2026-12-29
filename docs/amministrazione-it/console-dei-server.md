@@ -63,6 +63,10 @@ Nessuna azione cancella dati o archivi. Il server di backup dalla console si pu√
 aggiornare. Il certificato lo rinnova chi lo emette (per esempio acme.sh sul DNS): la console fa
 solo usare quello nuovo.
 
+![Console: scheda Azioni]({{ '/assets/images/gui/console-azioni.png' | relative_url }})
+
+![Console: conferma di un'azione]({{ '/assets/images/gui/console-conferma.png' | relative_url }})
+
 **Una chiave per ogni azione.** Sul server ogni chiave della console √® legata a una sola azione
 (`command="/usr/local/sbin/eduwisp-azione backup"`): se con quella chiave si chiede altro, il
 server esegue comunque solo quell'azione. Una chiave rubata permette al massimo la sua azione.

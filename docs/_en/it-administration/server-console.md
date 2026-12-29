@@ -36,6 +36,8 @@ logged):
 | Backup now | Runs the backup to the backup server right away | school and family |
 | Reload certificate | Checks the web server configuration and reloads it with the newly deposited certificate | school, family, proxy |
 
+![Console: Actions tab]({{ '/assets/images/gui/console-azioni.png' | relative_url }})
+
 No action deletes data or archives; the backup server can only be updated. **One key per
 action**: each console key is bound on the server to a single action
 (`command="/usr/local/sbin/eduwisp-azione backup"`), whatever the client asks. Enable them with
