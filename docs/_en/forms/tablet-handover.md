@@ -1,13 +1,15 @@
 ---
 title: Tablet handover form
-parent: Security & privacy
-nav_order: 10
-permalink: /en/security-privacy/tablet-handover-form/
+parent: Forms
+nav_order: 1
+permalink: /en/forms/tablet-handover/
 ---
 
 # School tablet handover form
 
-🇮🇹 [Italiano](/docs/sicurezza-privacy/modulo-consegna-tablet/)
+🇮🇹 [Italiano](/docs/modulistica/consegna-tablet/)
+
+**Download:** [ODT](https://github.com/EduWISP/eduwisp-modulistica/releases/latest/download/en-tablet-handover.odt) · [DOCX](https://github.com/EduWISP/eduwisp-modulistica/releases/latest/download/en-tablet-handover.docx) · [PDF](https://github.com/EduWISP/eduwisp-modulistica/releases/latest/download/en-tablet-handover.pdf)
 
 *Template to be adapted by each school and reviewed by the DPO before use. Text in [square
 brackets] is filled in by the school.*

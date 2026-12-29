@@ -1,12 +1,14 @@
 ---
 title: Modulo di consegna del tablet
-parent: Sicurezza e privacy
-nav_order: 10
+parent: Modulistica
+nav_order: 1
 ---
 
 # Modulo di consegna del tablet della scuola
 
-🇬🇧 [English](/docs/en/security-privacy/tablet-handover-form/)
+🇬🇧 [English](/docs/en/forms/tablet-handover/)
+
+**Scarica:** [ODT](https://github.com/EduWISP/eduwisp-modulistica/releases/latest/download/it-consegna-tablet.odt) · [DOCX](https://github.com/EduWISP/eduwisp-modulistica/releases/latest/download/it-consegna-tablet.docx) · [PDF](https://github.com/EduWISP/eduwisp-modulistica/releases/latest/download/it-consegna-tablet.pdf)
 
 *Modello da adattare a ogni istituto e da far rivedere al DPO prima dell'uso. I testi tra
 [parentesi quadre] vanno completati dalla scuola.*
@@ -55,7 +57,7 @@ aver **ricevuto il tablet e letto le regole e l'informativa**.
 - La scuola **non** vede messaggi, foto, siti visitati né la posizione fuori dall'istituto.
 
 L'informativa completa è nella pagina
-[Informativa dell'app EduWISP Studente](app-studente.md) e sul sito della scuola.
+[Informativa dell'app EduWISP Studente](../sicurezza-privacy/app-studente.md) e sul sito della scuola.
 
 ## 4. Diritti
 

@@ -16,12 +16,14 @@ Riferimenti: [ADR-0043](../decisioni/0043-segnalazioni-bullismo-e-docenti.md), [
 |---|---|
 | Finalità | Permettere a studenti e genitori di segnalare alla scuola episodi di bullismo o cyberbullismo e comportamenti scorretti di un docente, e alla scuola di prenderli in carico (L. 71/2017, art. 4 e 5) |
 | Interessati | Studenti (spesso minorenni), che segnalano o sono coinvolti; genitori; docenti segnalati; personale che riceve |
-| Dati | Tipo di segnalazione; chi segnala (studente o genitore); classe; testo libero facoltativo; dove (scuola, online, fuori) e da quando; per i docenti, il docente segnalato; stato, motivo di chiusura e note interne; registro di ogni apertura |
+| Dati | Tipo di segnalazione; chi segnala (studente o genitore); chi riguarda (chi segnala o dei compagni); classe; testo libero facoltativo; dove (scuola, online, fuori) e da quando; per i docenti, il docente segnalato; stato, motivo di chiusura e note interne; registro di ogni apertura |
 | Esclusi | Foto, audio, video, screenshot, contenuti di chat, posizione, classificazioni automatiche di vittime o autori, sanzioni automatiche |
 | Titolare | L'istituto scolastico; il gestore del server tratta i dati per suo conto (art. 28 GDPR) |
 | Chi riceve | Bullismo: referente per il bullismo, coordinatore di classe, dirigente e vicepresidi. Docente: dirigente e vicepresidi, coordinatore (se non è il segnalato). I **genitori** dello studente che segnala sono sempre informati |
 | Chi non vede mai | Il docente segnalato, gli altri docenti, gli altri studenti e famiglie, l'amministratore IT in quanto tale, il «vedi come» |
-| Conservazione | Fino alla chiusura, più **1 anno**; poi cancellazione automatica (registro degli accessi compreso, tranne il fatto che una segnalazione è esistita) |
+| Conservazione | **Bullismo e cyberbullismo:** fino alla fine prevista della quinta superiore dello studente, mai meno di un anno dopo la chiusura. **Docenti:** chiusura più **1 anno**. Poi cancellazione automatica, salvo **blocco per le autorità**. Gli **SOS** non si cancellano: si archiviano con esito, motivazione e firma di chi archivia (ADR-0045) |
+| Autorità | L'amministratore IT estrae segnalazioni e SOS solo su richiesta scritta, con riferimento obbligatorio; l'estrazione è registrata, blocca la cancellazione e viene comunicata per email a dirigente e vicepresidi |
+| Integrità | Ogni azione del personale è firmata (ADR-0047) e il registro degli accessi è a catena: una modifica o una cancellazione si riconosce |
 
 ## 2. Necessità e proporzionalità
 
@@ -47,7 +49,7 @@ Riferimenti: [ADR-0043](../decisioni/0043-segnalazioni-bullismo-e-docenti.md), [
 
 ## 4. Da completare prima dell'uso reale
 
-1. Parere dell'RPD su base giuridica, informazione ai genitori degli studenti maggiorenni e conservazione.
+1. Parere dell'RPD su base giuridica, informazione ai genitori degli studenti maggiorenni e conservazione (in particolare: bullismo fino alla quinta superiore e SOS senza limite di tempo).
 2. Informativa per studenti, con parole adatte all'età, e per i docenti.
 3. Regolamento d'istituto: chi è il referente, tempi di presa in carico, conflitti di interesse.
 4. Revisione esterna della sicurezza del modulo e delle app.
