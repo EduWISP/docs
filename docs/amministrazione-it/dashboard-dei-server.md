@@ -109,6 +109,26 @@ Ogni ruolo installa solo le chiavi che hanno senso sul suo server, e si ferma se
 usano la stessa chiave. Sulla dashboard le chiavi private stanno in `/etc/eduwisp-dashboard/`
 (`chiave-stato`, `chiave-aggiorna`, `chiave-backup`, `chiave-certificato`).
 
+## Gestione
+
+La scheda **Gestione** porta nella dashboard le funzioni del pannello di gestione di ogni server
+(porta 9443), che resta solo per le emergenze. Ogni modifica chiede il codice di verifica in due
+passaggi e resta scritta nel registro della dashboard e nei log di sicurezza.
+
+- **Proxy, siti pubblicati:** elenco, aggiunta (nome, domini, indirizzo e porta del server di
+  destinazione) e rimozione (con il nome del sito scritto a mano). Il proxy controlla di nuovo
+  tutto, prova la configurazione di nginx e, se non è valida, torna da solo a quella di prima.
+- **Scuola e famiglia, certificato HTTPS:** rinnovo e richiesta a Let's Encrypt con verifica via
+  HTTP. Se il certificato arriva da fuori, per esempio un wildcard distribuito con ansible-dns,
+  qui non serve niente: dopo il deposito basta «Ricarica il certificato» nella scheda Azioni.
+
+Sul server la richiesta arriva all'agente `eduwisp-gestione`, con una chiave per funzione
+(`chiave-gestione-proxy`, `chiave-gestione-certificato`) legata al solo comando della sua funzione.
+L'agente non applica niente da sé: passa la richiesta agli stessi servizi privilegiati del
+pannello, così pannello e dashboard hanno una sola logica.
+
+![Dashboard: siti pubblicati dal proxy]({{ '/assets/images/gui/dashboard-gestione-proxy.png' | relative_url }})
+
 ## Ripristinare da un backup
 
 Dalla scheda *Azioni* si ripristina un server di scuola o famiglia da un backup scelto
