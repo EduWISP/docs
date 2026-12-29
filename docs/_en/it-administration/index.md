@@ -11,7 +11,7 @@ description: "Guide for whoever installs and runs the EduWISP servers: requireme
 This section is for the **IT administrator**: whoever installs and runs the EduWISP servers of the
 school, or of the family. Usually a single person.
 
-> 🧪 **Beta, not for production.** Example data only, never real data about minors.
+> 🧪 **Testing phase, not for production.** Example data only, never real data about minors.
 
 ## The servers
 
