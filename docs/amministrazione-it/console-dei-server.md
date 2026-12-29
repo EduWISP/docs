@@ -11,8 +11,8 @@ famiglia, backup, proxy), con l'interfaccia ad albero
 ([ADR-0044](../decisioni/0044-interfaccia-ad-albero.md), punto 4). È scritta seguendo
 l'[analisi dei rischi](../sicurezza-privacy/console-analisi-rischi.md).
 
-**Stato: passo 1, sola lettura.** Da qui si vede tutto e non si cambia niente. Aggiornamenti,
-backup a richiesta e reinstallazione arrivano nei passi successivi.
+**Stato: passi 1 e 2.** Si vede lo stato di tutti i server e si possono lanciare tre azioni,
+sempre con conferma. La reinstallazione arriva nel passo 3.
 
 ## Cosa mostra
 
@@ -20,7 +20,7 @@ backup a richiesta e reinstallazione arrivano nei passi successivi.
   servizi fermi, disco quasi pieno, backup fallito, certificato in scadenza, aggiornamenti di
   sicurezza, riavvio richiesto).
 - **Per ogni server** le schede *Riepilogo* (punteggio Lynis, aggiornamenti, carico, versione),
-  *Dischi*, *Servizi*, *Backup*, *Certificati*.
+  *Dischi*, *Servizi*, *Backup*, *Certificati*, *Azioni*.
 
 ![Console: tutti i server]({{ '/assets/images/gui/console-tutti.png' | relative_url }})
 
@@ -48,8 +48,44 @@ eduwisp_console_indirizzo: 10.0.0.40   # indirizzo privato della console
 e poi i playbook dei server, del backup e del proxy. Senza queste due variabili nessuna chiave
 della console entra nei server.
 
+## Azioni
+
+Dalla scheda *Azioni* di un server si sceglie un'azione; una pagina spiega cosa farà e chiede
+la conferma. Esito, ora e autore restano nella scheda e nel registro a catena.
+
+| Azione | Cosa fa | Su quali server |
+|---|---|---|
+| Aggiorna i pacchetti | Installa gli aggiornamenti, come fanno ogni notte gli aggiornamenti automatici. Non riavvia: se serve, il riepilogo lo segnala | tutti |
+| Backup adesso | Fa subito la copia sul server di backup, oltre a quella notturna | scuola e famiglia |
+| Ricarica il certificato | Controlla la configurazione del server web e, se è giusta, lo ricarica col certificato appena depositato | scuola, famiglia, proxy |
+
+Nessuna azione cancella dati o archivi. Il server di backup dalla console si può solo
+aggiornare. Il certificato lo rinnova chi lo emette (per esempio acme.sh sul DNS): la console fa
+solo usare quello nuovo.
+
+![Console: scheda Azioni]({{ '/assets/images/gui/console-azioni.png' | relative_url }})
+
+![Console: conferma di un'azione]({{ '/assets/images/gui/console-conferma.png' | relative_url }})
+
+**Una chiave per ogni azione.** Sul server ogni chiave della console è legata a una sola azione
+(`command="/usr/local/sbin/eduwisp-azione backup"`): se con quella chiave si chiede altro, il
+server esegue comunque solo quell'azione. Una chiave rubata permette al massimo la sua azione.
+
+Per attivarle, nell'inventario Ansible, accanto alle variabili di stato:
+
+```yaml
+eduwisp_console_chiavi_azioni:
+  aggiorna: "ssh-ed25519 AAAA… eduwisp-console-aggiorna"
+  backup: "ssh-ed25519 AAAA… eduwisp-console-backup"
+  certificato: "ssh-ed25519 AAAA… eduwisp-console-certificato"
+```
+
+Ogni ruolo installa solo le chiavi che hanno senso sul suo server, e si ferma se due azioni
+usano la stessa chiave. Sulla console le chiavi private stanno in `/etc/eduwisp-console/`
+(`chiave-stato`, `chiave-aggiorna`, `chiave-backup`, `chiave-certificato`).
+
 ## Chi entra
 
 Solo l'amministratore di sistema, con la verifica in due passaggi attiva. Ogni apertura della
-console e ogni lettura chiesta a mano finiscono nel registro a catena. La console ascolta solo
+console, ogni lettura chiesta a mano e ogni azione finiscono nel registro a catena. La console ascolta solo
 sulla rete di amministrazione e non va mai installata sul proxy.
