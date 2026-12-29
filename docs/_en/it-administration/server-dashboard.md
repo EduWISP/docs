@@ -66,6 +66,16 @@ action**: each dashboard key is bound on the server to a single action
 `eduwisp_dashboard_chiavi_azioni` (`aggiorna`, `backup`, `certificato`); each role installs only the
 keys that make sense for its server and stops if two actions share a key.
 
+**Management** tab: the functions of each server's management panel (port 9443, now kept for
+emergencies only). On the proxy: list, add and remove published sites (the proxy checks again,
+tests nginx and rolls back by itself). On school and family servers: renew or request a Let's
+Encrypt certificate (HTTP check). Every change asks for the two-step code and is kept in the
+dashboard log and in the security logs. On the server the request reaches the `eduwisp-gestione`
+agent, with one key per function bound to that function only; it hands the request to the same
+privileged services as the panel, so panel and dashboard share one logic.
+
+![Dashboard: sites published by the proxy]({{ '/assets/images/gui/dashboard-gestione-proxy.png' | relative_url }})
+
 **Restore** from a chosen backup: see [Restore from a backup](restore-from-backup.md).
 
 **Reinstall** (school, family and proxy servers only, **never the backup server**): choose a
