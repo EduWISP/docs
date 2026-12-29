@@ -7,7 +7,7 @@ permalink: /en/security-privacy/app-student/
 
 # Privacy policy of the «EduWISP Student» app
 
-*Last updated: 29 November 2026.* 🇮🇹 [Italiano](/docs/sicurezza-privacy/app-studente/)
+*Last updated: 29 December 2026.* 🇮🇹 [Italiano](/docs/sicurezza-privacy/app-studente/)
 
 This page is written for you, the student using the school tablet. If something is unclear, ask a teacher or your family.
 
@@ -43,6 +43,18 @@ This page is written for you, the student using the school tablet. If something 
 | The tablet's status (e.g. whether it follows the rules, last connection) | class teachers, head teacher, school IT and your family |
 
 The school does **not** receive the list of apps on your tablet, the websites you visit, your messages or your location. Opening a blocked app sends nothing: only what you ask for is sent.
+
+## Reports and SOS
+
+- You can report bullying, cyberbullying or a teacher behaving badly, **also for a classmate**
+  who does not dare to.
+- A report is **not anonymous**: your parents, the class coordinator, the head teacher and the
+  deputies receive it (and the bullying contact person for bullying). The app reminds you before
+  sending. A **deliberately false** report is a serious offence and affects your conduct mark.
+- Bullying reports are kept until the end of upper secondary school.
+- The **SOS** button alerts teachers, school management and parents with the building zone.
+  Every SOS is archived with its outcome and never deleted.
+- Inside the school the head teacher can see on a map where the tablet is; outside school, no.
 
 ## Your rights
 

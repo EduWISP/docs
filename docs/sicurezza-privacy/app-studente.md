@@ -6,7 +6,7 @@ nav_order: 7
 
 # Informativa privacy dell'app «EduWISP Studente»
 
-*Ultimo aggiornamento: 29 novembre 2026.* 🇬🇧 [English](/docs/en/security-privacy/app-student/)
+*Ultimo aggiornamento: 29 dicembre 2026.* 🇬🇧 [English](/docs/en/security-privacy/app-student/)
 
 Questa pagina è scritta per te che usi il tablet della scuola. Se qualcosa non è chiaro, chiedi a un docente o alla tua famiglia.
 
@@ -42,6 +42,20 @@ L'app **EduWISP Studente** (`org.eduwisp.studente`) è un software libero (licen
 | Lo stato del tablet (per esempio se rispetta le regole e l'ultimo collegamento) | i docenti della classe, il dirigente, l'IT della scuola e la tua famiglia |
 
 La scuola **non** riceve l'elenco delle app che hai sul tablet, i siti che visiti, i tuoi messaggi o la posizione. Con un'app vietata non parte nessuna segnalazione: parte solo quello che chiedi tu.
+
+## Segnalazioni e SOS
+
+- Puoi segnalare bullismo, cyberbullismo o un docente che si comporta male, **anche per un
+  compagno** che non ha il coraggio di farlo.
+- La segnalazione **non è anonima**: la ricevono i tuoi genitori, il coordinatore della classe,
+  il dirigente e i vicepresidi (e, per il bullismo, il referente). Prima di inviarla l'app te lo
+  ricorda. Una segnalazione **falsa fatta di proposito** è una mancanza grave e incide sul voto
+  di comportamento.
+- Le segnalazioni di bullismo restano conservate fino alla fine della scuola superiore.
+- Il tasto **SOS** avvisa docenti, dirigenza e genitori con la zona dell'edificio. Ogni SOS
+  viene archiviato con com'è andata e non si cancella.
+- Dentro la scuola il dirigente può vedere sulla mappa dove si trova il tablet; fuori dalla
+  scuola no.
 
 ## I tuoi diritti
 
