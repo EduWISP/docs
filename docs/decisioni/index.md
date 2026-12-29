@@ -60,6 +60,7 @@ Le decisioni progettuali rilevanti sono registrate come **Architecture Decision 
 | [0046](0046-notifiche-push-ntfy.md) | Notifiche immediate con ntfy sul server | Accettata |
 | [0047](0047-firma-di-ogni-azione.md) | Firma di ogni azione e registro a catena | Accettata |
 | [0048](0048-mappa-dei-dispositivi.md) | Mappa dei dispositivi della scuola sulla planimetria | Accettata |
+| [0049](0049-lingue-delle-interfacce.md) | Lingue delle interfacce in un repository di traduzioni | Accettata |
 
 **Stati:** Proposta · Accettata · Respinta · Sostituita da ADR-XXXX
 
