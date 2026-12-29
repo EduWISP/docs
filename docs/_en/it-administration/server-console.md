@@ -11,8 +11,8 @@ The console shows the status of all EduWISP servers of the network (school, fami
 proxy) on one page, with the tree interface (ADR-0044, point 4), following the
 [risk analysis](../security-privacy/console-risk-analysis.md).
 
-**Status: steps 1 and 2.** Status of all servers plus three confirmed actions. Reinstall comes
-in step 3.
+**Status: steps 1, 2 and 3.** Status of all servers, three confirmed actions and a guarded
+reinstall.
 
 - **All servers**: "All good" or what needs attention (unreachable, failed services, disk almost
   full, failed backup, expiring certificate, security updates, reboot required).
@@ -43,6 +43,17 @@ action**: each console key is bound on the server to a single action
 (`command="/usr/local/sbin/eduwisp-azione backup"`), whatever the client asks. Enable them with
 `eduwisp_console_chiavi_azioni` (`aggiorna`, `backup`, `certificato`); each role installs only the
 keys that make sense for its server and stops if two actions share a key.
+
+**Reinstall** (school, family and proxy servers only, **never the backup server**): choose a
+signed ISO, upload the answers file `eduwisp.json`, type the server name, a **fresh 2FA code** and
+the password of the encrypted reinstall key. It starts **after 10 minutes**, cancellable; an email
+is mandatory and the request goes straight to the security logs on the backup server. The server
+then rejects the request if it is the backup server, if no MAC matches or if the release signature
+is wrong; otherwise it stores ISO and answers in `/eduwisp-reinstalla`, adds a GRUB entry and sets
+a **one-time boot** (`grub-reboot`) from the ISO loaded into RAM (`toram`). If the server is off or
+does not boot, use the USB stick on site.
+
+![Console: reinstall]({{ '/assets/images/gui/console-reinstalla.png' | relative_url }})
 
 Only the system administrator with two-factor authentication can log in; every access is logged.
 The console listens only on the administration network and is never installed on the proxy.
