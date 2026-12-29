@@ -53,3 +53,20 @@ manage.py verifica_registro
 
 Se la catena è rotta il comando indica il primo evento alterato: avvisare subito il dirigente e
 il DPO (possibile violazione dei dati, art. 33 GDPR).
+
+## Firma delle azioni dal telefono
+
+Da piattaforma 1.0.16 ogni azione del personale su segnalazioni e SOS (prendere in carico,
+annotare, chiudere, «sto andando», archiviare) è firmata dal telefono
+([ADR-0047](../decisioni/0047-firma-di-ogni-azione.md)):
+
+- dopo l'accesso, l'app Scuola crea una chiave ECDSA P-256 nel chip sicuro del telefono e
+  manda al server solo la parte pubblica;
+- prima di ogni azione l'app chiede impronta, volto o PIN (Android 11 e successivi);
+- il server controlla firma, ora (tolleranza 5 minuti) e che la firma non sia già stata usata;
+  la firma finisce nell'evento del registro a catena (`details.firma`);
+- **periodo di passaggio:** fino al 28 gennaio 2027 i telefoni senza chiave possono ancora
+  agire senza firma; dopo, le loro azioni vengono rifiutate. La data si cambia con
+  `EDUWISP_FIRMA_OBBLIGATORIA_DAL` nelle impostazioni.
+
+Per cambiare telefono basta rifare l'accesso: il vecchio token e la sua chiave non valgono più.

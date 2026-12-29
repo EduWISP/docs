@@ -33,3 +33,12 @@ Each audit event contains the fingerprint of the previous one. The server checks
 day and writes the last fingerprint to the system journal, which also reaches the backup server.
 Manual check: `manage.py verifica_registro`. A broken chain points to the first altered event:
 inform the head teacher and the DPO at once (possible data breach, GDPR art. 33).
+
+## Actions signed by the phone
+
+From platform 1.0.16 every staff action on reports and SOS alerts is signed by the phone
+(ADR-0047): the School app creates an ECDSA P-256 key in the phone's secure chip and sends only
+the public part; before each action it asks for fingerprint, face or PIN (Android 11+). The
+server checks the signature, the time (5-minute tolerance) and replay; the signature is stored in
+the hash-chained audit event (`details.firma`). Until 28 January 2027 phones without a key can
+still act unsigned; afterwards their actions are refused (`EDUWISP_FIRMA_OBBLIGATORIA_DAL`).
