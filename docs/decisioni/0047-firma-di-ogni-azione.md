@@ -57,6 +57,15 @@ su Google Play e App Store.
 - La DPIA va aggiornata: chiavi pubbliche e firme sono dati personali conservati come il
   registro.
 
+## Stato dell'attuazione
+
+- Registro a catena con controllo giornaliero: piattaforma 1.0.15.
+- Chiave nel telefono, conferma con impronta o PIN, verifica sul server e firma nel registro:
+  piattaforma 1.0.16 e app Scuola (prossima versione). Periodo di passaggio fino al
+  28 gennaio 2027.
+- Da fare: copia giornaliera dell'ultima impronta sul server di backup oltre ai log remoti;
+  firma dal web (verifica in due passaggi più password).
+
 ## Risposte di Michele (29 dicembre 2026)
 
 1. **Firma solo il personale della scuola** (docenti, coordinatori, referenti, dirigenza,
