@@ -27,10 +27,15 @@ muovono, e per rendere la posizione più affidabile.
    EduWISP e potenza del segnale). Il server calcola la posizione e la disegna sulla
    planimetria, anche per i dispositivi in movimento; dai segnali tra dispositivi ricava la
    topologia e corregge la taratura.
-4. **Lo studente non vede niente.** L'app Studente non mostra né riceve le misure, i
+4. **Anche i dispositivi senza connessione.** Un dispositivo senza rete (spento il Wi-Fi,
+   fuori copertura, guasto) continua ad annunciare il suo segnale Bluetooth: gli altri
+   dispositivi della scuola che lo sentono lo riferiscono al server, che lo colloca sulla
+   pianta («il tablet 4, senza connessione, è in aula magna»). Serve anche a ritrovare un
+   tablet perso dentro l'istituto.
+5. **Lo studente non vede niente.** L'app Studente non mostra né riceve le misure, i
    dispositivi vicini o la mappa. Gli identificativi Bluetooth sono casuali e cambiano spesso:
    solo il server li collega a un dispositivo.
-5. **Solo dentro l'istituto e in orario scolastico.** Fuori dalla rete e dagli orari della
+6. **Solo dentro l'istituto e in orario scolastico.** Fuori dalla rete e dagli orari della
    scuola l'agente non ascolta e non annuncia nulla.
 
 ## Protezione dei dati
