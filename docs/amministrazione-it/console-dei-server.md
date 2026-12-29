@@ -14,6 +14,31 @@ l'[analisi dei rischi](../sicurezza-privacy/console-analisi-rischi.md).
 **Stato: passi 1, 2 e 3.** Si vede lo stato di tutti i server, si possono lanciare tre azioni
 con conferma e reinstallare un server, con protezioni in più.
 
+## Installare la console
+
+La console va su una **macchina dedicata** della rete di amministrazione (bastano 2 vCPU, 2 GB di
+RAM e 20 GB di disco) e non si pubblica su Internet.
+
+1. **Installazione:** dalla ISO di EduWISP si sceglie il componente **«Console dei server»**, da
+   solo. L'indirizzo è uno della rete di amministrazione. Per il certificato HTTPS valgono le stesse
+   scelte di scuola e famiglia: con un nome che non è pubblico, DNS-01 o un certificato caricato.
+2. **Chiavi:** la console genera da sola le sue chiavi SSH, in `/etc/console/console/`. Le chiavi
+   private non lasciano mai la macchina. La chiave «reinstalla» è cifrata: la sua password sta in
+   `password-chiave-reinstalla`, leggibile solo da root. Va conservata fuori dal server, insieme
+   alle altre credenziali.
+3. **Server da gestire:** si elencano nella variabile `eduwisp_console_server` del ruolo
+   `ansible-eduwisp`, con nome, indirizzo, porta SSH, ruolo (`server`, `proxy` o `backup`) e chiave
+   SSH del server (`chiave_host`). La console si collega solo se il server mostra quella chiave.
+4. **Sui server gestiti:** `eduwisp_console_indirizzo` è l'indirizzo della console, e le chiavi
+   pubbliche vanno in `eduwisp_console_chiave_stato` ed `eduwisp_console_chiavi_azioni`. Ogni chiave
+   è legata a un solo comando e vale solo da quell'indirizzo. Se la console cambia indirizzo, le
+   chiavi vecchie vengono tolte da sole.
+5. **Log di sicurezza:** il server di backup li riceve anche dalla console, che non fa backup, con
+   `eduwisp_bk_log_solo` (nome, indirizzo, impronta del certificato dei log).
+6. **Primo accesso:** con l'utente amministratore scelto nell'installatore. Al primo accesso si
+   attiva il codice di un'app di autenticazione (per esempio FreeOTP o Aegis): senza codice la
+   console non mostra niente.
+
 ## Cosa mostra
 
 - **Tutti i server**: per ognuno «Tutto a posto» o cosa c'è da guardare (non raggiungibile,
