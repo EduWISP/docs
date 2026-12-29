@@ -112,3 +112,14 @@ Un componente in più della ISO: **Console**, per vedere e gestire tutti i serve
   registro a catena e tiene i dati. La console non ne conserva copia. Posizioni, uso dei telefoni,
   segnalazioni e SOS non passano mai dalla console: restano a chi li deve vedere (famiglia,
   dirigente). È la stessa regola per cui la scuola non vede i dati della famiglia.
+
+## Modifica: il nome è «Dashboard dei server» (29 dicembre 2026)
+
+- **Stato della modifica:** Accettata (29 dicembre 2026).
+- La «console dei server» di questo ADR si chiama **Dashboard dei server**, in ogni testo e anche nei
+  nomi tecnici: repository e pacchetto `eduwisp-dashboard`, modulo `eduwisp_dashboard`, variabili
+  `eduwisp_dashboard_*`, istanza e servizi `dashboard`, indirizzi `/dashboard/`, componente
+  `dashboard` della ISO (dalla v1.3.2), piattaforma 1.0.24.
+- Il testo sopra resta com'era scritto; dove dice «console» si legge «dashboard».
+- «Console» resta solo per lo schermo del server (la console di Proxmox o il monitor della macchina),
+  per esempio nell'installazione guidata.

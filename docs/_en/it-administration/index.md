@@ -34,6 +34,6 @@ The school never sees location or family-control data
    the answers stick, which is easier with more than one server.
 3. [Connect the servers](connecting-the-servers.md): backup, mail, proxy, certificates.
 
-Day to day: the [server console](server-console.md) and [restore from a backup](restore-from-backup.md).
+Day to day: the [server dashboard](server-dashboard.md) and [restore from a backup](restore-from-backup.md).
 
 Install the **backup** first, then **School and Family**, and the **proxy** last.
