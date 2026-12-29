@@ -69,7 +69,9 @@ scopo; sono quelli che la scuola usa già per i genitori).
 - Il codice fiscale è salvato **cifrato** (AES-256-GCM, come gli altri dati delicati). Un'impronta
   HMAC con la chiave del progetto blocca una seconda registrazione con lo stesso codice senza
   rivelarlo: la pagina risponde come sempre.
-- Il nome utente già usato si segnala, perché il genitore deve sceglierne un altro.
+- Come nome utente va bene anche l'indirizzo email, e la pagina lo dice sotto il campo. Il nome
+  utente già usato si segnala, perché il genitore deve sceglierne un altro; l'email di un altro
+  account usata come nome utente no: la pagina risponde come sempre.
 - L'amministratore vede codice fiscale, data e luogo di nascita solo nella scheda della singola
   richiesta, mai nell'elenco.
 - Le richieste non confermate entro 48 ore si cancellano con tutti questi dati, come prima.
