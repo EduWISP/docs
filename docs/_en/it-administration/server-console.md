@@ -59,3 +59,14 @@ does not boot, use the USB stick on site.
 
 Only the system administrator with two-factor authentication can log in; every access is logged.
 The console listens only on the administration network and is never installed on the proxy.
+
+## Everything from the console (29 December 2026)
+
+IT administration does **everything** from one interface, the console (ADR-0044 amendment). In this order
+the console takes over: the management panel of each machine (access, certificate request, proxy
+sites, servers allowed on the backup); linking a newly installed server (backup key, remote logs,
+certificate); platform upgrades, reboots and logs; then the **management** of school and family: users
+and groups (heads, teachers, parents, students), floor plans, Bluetooth anchors and zones. Sign-in always needs a password and an authenticator app code. Two profiles: **technician** (servers, backup, certificates, floor plans, anchors) and **office/head** (users, groups, classes); one person can hold both. Port 9443 and
+SSH stay for emergencies only. Same protections as today's actions. The console manages but does not
+browse: the school or family server does the work, logs it and keeps the data. Locations, phone use,
+reports and SOS never go through the console.

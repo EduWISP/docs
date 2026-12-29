@@ -79,3 +79,36 @@ Un componente in più della ISO: **Console**, per vedere e gestire tutti i serve
 1. Si parte dalla **famiglia**.
 2. La console è un componente della **stessa ISO**.
 3. La console può **anche reinstallare** un server, con le protezioni descritte sopra.
+
+## Modifica: tutto dalla console (29 dicembre 2026)
+
+- **Stato della modifica:** Accettata (richiesta di Michele, 29 dicembre 2026). Il resto dell'ADR resta com'è.
+- **Regola:** l'amministrazione IT fa **tutto** dalla stessa interfaccia, la console. Le pagine sparse
+  sulle singole macchine e i playbook lanciati dal PC diventano schede della console.
+- **Cosa entra, in quest'ordine:**
+  1. le funzioni del pannello di gestione di ogni macchina: accessi e codice di verifica, richiesta
+     del certificato, siti pubblicati dal proxy, server autorizzati sul backup;
+  2. il collegamento di un server appena installato: chiave del backup, log remoti, certificato,
+     iscrizione nella console. Oggi sono i passi a mano di «Collegare i server»;
+  3. l'aggiornamento della piattaforma (oggi un playbook), il riavvio e la lettura dei registri;
+  4. la **gestione** di scuola e famiglia: utenti e gruppi (dirigenti, vicepresidi, coordinatori,
+     docenti, genitori, studenti), caricamento delle planimetrie, configurazione dei dispositivi
+     Bluetooth (ancore) e delle zone;
+  5. alla fine il pannello 9443 resta solo come accesso di emergenza, insieme a SSH.
+- **Accesso:** sempre con password e **codice di verifica di un'app di autenticazione** (TOTP, per
+  esempio FreeOTP o Aegis). Senza codice attivo la console non mostra niente.
+- **Due profili** (scelta di Michele, 29 dicembre 2026):
+  - **tecnico:** server, aggiornamenti, backup, certificati, planimetrie e ancore Bluetooth;
+  - **segreteria/dirigenza:** utenti, gruppi e classi.
+  Una persona può averli entrambi (per esempio il dirigente). Chi aggiorna i server non può per
+  questo creare un account da genitore.
+- **Una sola logica:** il lavoro lo fa il server di scuola o famiglia con un'interfaccia firmata, che
+  la console chiama e che la scuola ad albero può continuare a usare. I controlli restano in un posto solo.
+- **Protezioni:** le stesse delle azioni di oggi. Conferma con il nome scritto a mano per le
+  operazioni pericolose, codice di verifica nuovo, registro nella console e copia nei log di
+  sicurezza sul backup. Ogni scheda usa una chiave SSH sua, legata sul server al solo comando che le serve.
+- **Confine:** la console **gestisce** ma non **consulta**. Crea e modifica utenti, gruppi,
+  planimetrie e ancore chiamando il server di scuola o famiglia, che fa il lavoro, lo registra nel suo
+  registro a catena e tiene i dati. La console non ne conserva copia. Posizioni, uso dei telefoni,
+  segnalazioni e SOS non passano mai dalla console: restano a chi li deve vedere (famiglia,
+  dirigente). È la stessa regola per cui la scuola non vede i dati della famiglia.
