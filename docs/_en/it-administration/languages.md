@@ -20,7 +20,7 @@ browser language is used; if it is not available, Italian.
 | Server dashboard | ✓ | ✓ |
 | School: administration of institutes, classes, students, floor plans and beacons | ✓ | ✓ |
 | ISO installer (“Lingua / Language” menu on the first page) | ✓ | ✓, from the next ISO |
-| Server management panel (port 9443) | ✓ | in progress |
+| Server management panel (port 9443): browser language or “Italiano · English” at the bottom of the page | ✓ | ✓, from the next ISO |
 
 For privacy notices and legal forms the Italian version prevails.
 

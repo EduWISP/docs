@@ -20,7 +20,7 @@ lingua del browser; se non è disponibile, l'italiano.
 | Dashboard dei server | ✓ | ✓ |
 | Scuola: amministrazione di istituti, classi, studenti, planimetrie e beacon | ✓ | ✓ |
 | Installatore della ISO (menu «Lingua / Language» nella prima pagina) | ✓ | ✓, dalla prossima ISO |
-| Pannello di gestione del server (porta 9443) | ✓ | in corso |
+| Pannello di gestione del server (porta 9443): lingua del browser o «Italiano · English» in fondo alla pagina | ✓ | ✓, dalla prossima ISO |
 
 Nelle informative e nei moduli legali fa fede la versione italiana.
 
