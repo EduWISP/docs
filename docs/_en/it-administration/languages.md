@@ -18,7 +18,8 @@ browser language is used; if it is not available, Italian.
 | Portal | ✓ | ✓ |
 | Users: sign-in code, account security, new password, municipality import | ✓ | ✓ |
 | Server dashboard | ✓ | ✓ |
-| School, installer | ✓ | in progress |
+| School: administration of institutes, classes, students, floor plans and beacons | ✓ | ✓ |
+| Installer | ✓ | in progress |
 
 For privacy notices and legal forms the Italian version prevails.
 

@@ -18,7 +18,8 @@ lingua del browser; se non è disponibile, l'italiano.
 | Portale | ✓ | ✓ |
 | Utenti: accesso con il codice, sicurezza dell'account, nuova password, importazione dei comuni | ✓ | ✓ |
 | Dashboard dei server | ✓ | ✓ |
-| Scuola, installatore | ✓ | in corso |
+| Scuola: amministrazione di istituti, classi, studenti, planimetrie e beacon | ✓ | ✓ |
+| Installatore | ✓ | in corso |
 
 Nelle informative e nei moduli legali fa fede la versione italiana.
 
