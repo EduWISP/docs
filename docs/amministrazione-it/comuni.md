@@ -13,7 +13,22 @@ Serve a controllare il luogo di nascita nella registrazione dei genitori
 comune dell'elenco, il luogo scritto deve essere quello. Un codice che non è nell'elenco non
 blocca nessuno, quindi un elenco incompleto non impedisce le registrazioni.
 
-## Importare l'elenco
+## Elenchi già inclusi
+
+Dalla piattaforma 1.0.28 ogni server carica da solo, a ogni installazione e aggiornamento, gli
+elenchi ufficiali inclusi nel modulo utenti:
+
+- **ISTAT**, elenco dei comuni italiani: 7.896 comuni attivi, con provincia e regione;
+- **ANPR** (Ministero dell'Interno), archivio storico dei comuni: aggiunge circa 2.000 comuni
+  **soppressi**, con la data di soppressione, per chi è nato in un comune che oggi non esiste
+  più. Da ANPR si aggiungono solo i comuni che mancano, perché per alcune province l'ISTAT è
+  più aggiornato;
+- gli Stati esteri dell'esempio (sette per ora: l'elenco completo dell'ISTAT non si scarica
+  senza accesso al portale Situas).
+
+Gli elenchi ufficiali non hanno i CAP: si aggiungono con un CSV, come spiegato sotto.
+
+## Importare un altro elenco
 
 Dall'amministrazione della scuola (`/school/`) o della famiglia (`/family/`): **Comuni e Stati
 esteri → Importa da CSV**.
@@ -44,3 +59,5 @@ sudo -u <istanza> ../venv/bin/python manage.py eduwisp_comuni /percorso/comuni.c
 ```
 
 Senza file, il comando importa l'esempio incluso: dieci comuni e sette Stati, per le prove.
+Con `--ufficiali` importa gli elenchi ISTAT e ANPR inclusi; fonti e licenze sono nel file
+`dati/FONTI.md` del modulo eduwisp-users.
