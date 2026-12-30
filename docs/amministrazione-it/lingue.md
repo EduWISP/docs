@@ -19,7 +19,8 @@ lingua del browser; se non è disponibile, l'italiano.
 | Utenti: accesso con il codice, sicurezza dell'account, nuova password, importazione dei comuni | ✓ | ✓ |
 | Dashboard dei server | ✓ | ✓ |
 | Scuola: amministrazione di istituti, classi, studenti, planimetrie e beacon | ✓ | ✓ |
-| Installatore | ✓ | in corso |
+| Installatore della ISO (menu «Lingua / Language» nella prima pagina) | ✓ | ✓, dalla prossima ISO |
+| Pannello di gestione del server (porta 9443) | ✓ | in corso |
 
 Nelle informative e nei moduli legali fa fede la versione italiana.
 
