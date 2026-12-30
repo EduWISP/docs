@@ -19,7 +19,8 @@ browser language is used; if it is not available, Italian.
 | Users: sign-in code, account security, new password, municipality import | ✓ | ✓ |
 | Server dashboard | ✓ | ✓ |
 | School: administration of institutes, classes, students, floor plans and beacons | ✓ | ✓ |
-| Installer | ✓ | in progress |
+| ISO installer (“Lingua / Language” menu on the first page) | ✓ | ✓, from the next ISO |
+| Server management panel (port 9443) | ✓ | in progress |
 
 For privacy notices and legal forms the Italian version prevails.
 
