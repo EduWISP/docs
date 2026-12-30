@@ -63,8 +63,9 @@ scopo; sono quelli che la scuola usa già per i genitori).
 
 - Il codice fiscale si controlla subito, senza servizi esterni: forma, carattere di controllo,
   omocodie e coerenza con cognome, nome e data di nascita (il giorno vale sia per un uomo sia
-  per una donna, +40). Il comune di nascita si controlla solo nella forma: la tabella dei
-  codici catastali non è inclusa.
+  per una donna, +40). Il luogo di nascita si confronta con l'elenco dei comuni e degli Stati
+  esteri, che l'amministratore IT importa da un CSV ([Comuni e Stati
+  esteri](../amministrazione-it/comuni.md)); un codice fuori elenco non blocca.
 - Chi si registra deve risultare maggiorenne dalla data di nascita.
 - Il codice fiscale è salvato **cifrato** (AES-256-GCM, come gli altri dati delicati). Un'impronta
   HMAC con la chiave del progetto blocca una seconda registrazione con lo stesso codice senza
