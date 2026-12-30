@@ -7,7 +7,7 @@ nav_order: 10
 # Page languages
 
 EduWISP web pages can be read in **Italian** and **English** (ADR-0049). The language is chosen
-from the menu at the top of the page and stays saved in the browser. Without a choice the
+from the menu at the top of the page, with the “Change” button, and stays saved in the browser. Without a choice the
 browser language is used; if it is not available, Italian.
 
 ## Pages already translated
@@ -17,7 +17,8 @@ browser language is used; if it is not available, Italian.
 | Family (parents' panel, sign-up) | ✓ | ✓ |
 | Portal | ✓ | ✓ |
 | Users: sign-in code, account security, new password, municipality import | ✓ | ✓ |
-| Server dashboard, school, installer | ✓ | in progress |
+| Server dashboard | ✓ | ✓ |
+| School, installer | ✓ | in progress |
 
 For privacy notices and legal forms the Italian version prevails.
 

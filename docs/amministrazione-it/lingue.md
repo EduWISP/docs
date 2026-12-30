@@ -7,7 +7,7 @@ nav_order: 10
 # Lingue delle pagine
 
 Le pagine web di EduWISP si possono leggere in **italiano** e in **inglese** (ADR-0049). La lingua
-si sceglie dal menu in alto nella pagina e resta salvata nel browser. Senza scelta si usa la
+si sceglie dal menu in alto nella pagina, con il pulsante «Cambia», e resta salvata nel browser. Senza scelta si usa la
 lingua del browser; se non è disponibile, l'italiano.
 
 ## Pagine già tradotte
@@ -17,7 +17,8 @@ lingua del browser; se non è disponibile, l'italiano.
 | Famiglia (pannello dei genitori, registrazione) | ✓ | ✓ |
 | Portale | ✓ | ✓ |
 | Utenti: accesso con il codice, sicurezza dell'account, nuova password, importazione dei comuni | ✓ | ✓ |
-| Dashboard dei server, scuola, installatore | ✓ | in corso |
+| Dashboard dei server | ✓ | ✓ |
+| Scuola, installatore | ✓ | in corso |
 
 Nelle informative e nei moduli legali fa fede la versione italiana.
 
