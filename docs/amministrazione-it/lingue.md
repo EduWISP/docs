@@ -21,6 +21,7 @@ lingua del browser; se non è disponibile, l'italiano.
 | Scuola: amministrazione di istituti, classi, studenti, planimetrie e beacon | ✓ | ✓ |
 | Installatore della ISO (menu «Lingua / Language» nella prima pagina) | ✓ | ✓, dalla ISO v1.3.4 |
 | Pannello di gestione del server (porta 9443): lingua del browser o «Italiano · English» in fondo alla pagina | ✓ | ✓, dalla ISO v1.3.4 |
+| Esiti di certificato e proxy nel pannello; comando `eduwisp-management` da terminale (lingua di `LANG`, per esempio `LANG=en_US.UTF-8`) | ✓ | ✓, dalla prossima ISO |
 
 Nelle informative e nei moduli legali fa fede la versione italiana.
 
