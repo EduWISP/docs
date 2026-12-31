@@ -21,6 +21,7 @@ browser language is used; if it is not available, Italian.
 | School: administration of institutes, classes, students, floor plans and beacons | ✓ | ✓ |
 | ISO installer (“Lingua / Language” menu on the first page) | ✓ | ✓, from ISO v1.3.4 |
 | Server management panel (port 9443): browser language or “Italiano · English” at the bottom of the page | ✓ | ✓, from ISO v1.3.4 |
+| Certificate and proxy results in the panel; `eduwisp-management` terminal command (language from `LANG`, for example `LANG=en_US.UTF-8`) | ✓ | ✓, from the next ISO |
 
 For privacy notices and legal forms the Italian version prevails.
 
