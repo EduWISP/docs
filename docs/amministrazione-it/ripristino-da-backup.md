@@ -47,7 +47,7 @@ un'email e la richiesta finisce nei log di sicurezza. Nella scheda compare poi Â
 ripristino: riuscitoÂ», con il nome del backup.
 
 Nell'inventario Ansible si aggiunge la chiave `ripristina:` a `eduwisp_dashboard_chiavi_azioni`
-(vedi [Console dei server](dashboard-dei-server.md)). Il proxy non ha dati e il server di backup
+(vedi [Dashboard dei server](dashboard-dei-server.md)). Il proxy non ha dati e il server di backup
 non si ripristina dalla dashboard.
 
 ## A mano
