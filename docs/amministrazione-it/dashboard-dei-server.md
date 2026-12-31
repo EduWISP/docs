@@ -45,7 +45,9 @@ RAM e 20 GB di disco) e non si pubblica su Internet.
   servizi fermi, disco quasi pieno, backup fallito, certificato in scadenza, aggiornamenti di
   sicurezza, riavvio richiesto).
 - **Per ogni server** le schede *Riepilogo* (punteggio Lynis, aggiornamenti, carico, versione),
-  *Dischi*, *Servizi*, *Backup*, *Certificati*, *Azioni*.
+  *Dischi*, *Servizi*, *Backup*, *Certificati*, *Registri*, *Azioni*.
+- **Registri**: avvisi ed errori di sistema delle ultime 24 ore (al massimo 80 righe), letti dal
+  server quando apri la scheda. La dashboard non ne tiene copia (chiave `registri`).
 
 ![Dashboard: tutti i server]({{ '/assets/images/gui/dashboard-tutti.png' | relative_url }})
 
@@ -83,9 +85,10 @@ la conferma. Esito, ora e autore restano nella scheda e nel registro a catena.
 | Aggiorna i pacchetti | Installa gli aggiornamenti, come fanno ogni notte gli aggiornamenti automatici. Non riavvia: se serve, il riepilogo lo segnala | tutti |
 | Backup adesso | Fa subito la copia sul server di backup, oltre a quella notturna | scuola e famiglia |
 | Ricarica il certificato | Controlla la configurazione del server web e, se è giusta, lo ricarica col certificato appena depositato | scuola, famiglia, proxy |
+| Riavvia il server | Riavvia il server tra un minuto. Chiede il nome del server scritto a mano e il codice di verifica; per qualche minuto i siti non rispondono | tutti |
 
 Nessuna azione cancella dati o archivi. Il server di backup dalla dashboard si può solo
-aggiornare. Il certificato lo rinnova chi lo emette (per esempio acme.sh sul DNS): la dashboard fa
+aggiornare e riavviare. Il certificato lo rinnova chi lo emette (per esempio acme.sh sul DNS): la dashboard fa
 solo usare quello nuovo.
 
 ![Dashboard: scheda Azioni]({{ '/assets/images/gui/dashboard-azioni.png' | relative_url }})
@@ -103,11 +106,14 @@ eduwisp_dashboard_chiavi_azioni:
   aggiorna: "ssh-ed25519 AAAA… eduwisp-dashboard-aggiorna"
   backup: "ssh-ed25519 AAAA… eduwisp-dashboard-backup"
   certificato: "ssh-ed25519 AAAA… eduwisp-dashboard-certificato"
+  riavvia: "ssh-ed25519 AAAA… eduwisp-dashboard-riavvia"
+  registri: "ssh-ed25519 AAAA… eduwisp-dashboard-registri"
 ```
 
 Ogni ruolo installa solo le chiavi che hanno senso sul suo server, e si ferma se due azioni
 usano la stessa chiave. Sulla dashboard le chiavi private stanno in `/etc/eduwisp-dashboard/`
-(`chiave-stato`, `chiave-aggiorna`, `chiave-backup`, `chiave-certificato`).
+(`chiave-stato`, `chiave-aggiorna`, `chiave-backup`, `chiave-certificato`, `chiave-riavvia`,
+`chiave-registri`…; l'elenco completo è `eduwisp_dashboard_nomi_chiavi` nel ruolo).
 
 ## Gestione
 
@@ -206,7 +212,7 @@ L'amministrazione IT fa **tutto** dalla stessa interfaccia, la dashboard (modifi
 quest'ordine la dashboard prende:
 1. il pannello di gestione di ogni macchina (accessi, richiesta del certificato, siti del proxy, server autorizzati sul backup);
 2. il collegamento di un server appena installato (chiave del backup, log remoti, certificato);
-3. l'aggiornamento della piattaforma, i riavvii e i registri;
+3. l'aggiornamento della piattaforma, i riavvii e i registri (riavvii e registri fatti dalla piattaforma 1.0.32);
 4. la **gestione** di scuola e famiglia: utenti e gruppi (dirigenti, docenti, genitori, studenti), planimetrie, ancore Bluetooth e zone.
 
 Si entra sempre con password e codice di un'app di autenticazione. Ci sono due profili: **tecnico** (server, backup, certificati, planimetrie, ancore) e **segreteria/dirigenza** (utenti, gruppi, classi); una persona può averli entrambi. Porta 9443 e SSH restano solo per le emergenze. Le protezioni sono le stesse delle azioni di oggi. I

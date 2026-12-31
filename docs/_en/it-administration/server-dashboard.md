@@ -39,7 +39,9 @@ enough) and is never published on the Internet.
 - **All servers**: "All good" or what needs attention (unreachable, failed services, disk almost
   full, failed backup, expiring certificate, security updates, reboot required).
 - **Per server**: Summary (Lynis score, updates, load, version), Disks, Services, Backups,
-  Certificates, Actions.
+  Certificates, Logs, Actions.
+- **Logs**: system warnings and errors from the last 24 hours (at most 80 lines), read from the
+  server when you open the tab. The dashboard keeps no copy (`registri` key).
 
 The Ansible roles install `/usr/local/sbin/eduwisp-stato`, which only prints the status. The
 dashboard's "status" SSH key can run **only** that program (`restrict,command=…`) and **only**
@@ -57,6 +59,7 @@ logged):
 | Update packages | Installs updates like the nightly unattended upgrades; no reboot | all |
 | Backup now | Runs the backup to the backup server right away | school and family |
 | Reload certificate | Checks the web server configuration and reloads it with the newly deposited certificate | school, family, proxy |
+| Restart the server | Restarts the server in one minute. Asks for the server name typed by hand and the verification code; the sites are down for a few minutes | all |
 
 ![Dashboard: Actions tab]({{ '/assets/images/gui/dashboard-azioni.png' | relative_url }})
 
@@ -108,7 +111,7 @@ The dashboard listens only on the administration network and is never installed 
 IT administration does **everything** from one interface, the dashboard (ADR-0044 amendment). In this order
 the dashboard takes over: the management panel of each machine (access, certificate request, proxy
 sites, servers allowed on the backup); linking a newly installed server (backup key, remote logs,
-certificate); platform upgrades, reboots and logs; then the **management** of school and family: users
+certificate); platform upgrades, reboots and logs (reboots and logs done in platform 1.0.32); then the **management** of school and family: users
 and groups (heads, teachers, parents, students), floor plans, Bluetooth anchors and zones. Sign-in always needs a password and an authenticator app code. Two profiles: **technician** (servers, backup, certificates, floor plans, anchors) and **office/head** (users, groups, classes); one person can hold both. Port 9443 and
 SSH stay for emergencies only. Same protections as today's actions. The dashboard manages but does not
 browse: the school or family server does the work, logs it and keeps the data. Locations, phone use,
