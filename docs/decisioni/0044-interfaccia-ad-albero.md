@@ -123,3 +123,35 @@ Un componente in più della ISO: **Console**, per vedere e gestire tutti i serve
 - Il testo sopra resta com'era scritto; dove dice «console» si legge «dashboard».
 - «Console» resta solo per lo schermo del server (la console di Proxmox o il monitor della macchina),
   per esempio nell'installazione guidata.
+
+## Proposta: aggiornare la piattaforma dalla dashboard (31 dicembre 2026)
+
+- **Stato della modifica:** Proposta, da decidere con Michele. Riavvio e registri (il resto del passo 3)
+  sono già nella piattaforma 1.0.32.
+- **Oggi:** la piattaforma si aggiorna dal PC con il playbook (`-e fase=upgrade`, poi `fase=tutto`).
+  Il server ha già tutto quello che serve per aggiornarsi da solo: il ruolo in `/opt/eduwisp-install`,
+  le risposte del primo avvio e l'aggiornamento con punto di ripristino e ritorno automatico se un
+  passo fallisce (ADR-0016).
+- **Proposta:**
+  1. ogni rilascio della piattaforma diventa un **pacchetto firmato**: l'archivio del ruolo al tag del
+     rilascio più la firma GPG con la stessa chiave della ISO (`chiave-rilasci.asc`);
+  2. la dashboard carica il pacchetto sul server come oggi la ISO per la reinstallazione, e lo
+     verifica; il server lo **verifica di nuovo** con la chiave pubblica che ha dalla ISO, e se la
+     firma non torna non fa niente;
+  3. un agente nuovo, `eduwisp-aggiorna-piattaforma`, con la sua chiave, legata a quel solo comando:
+     backup, poi l'aggiornamento con il ruolo nuovo e le risposte del primo avvio, poi la verifica.
+     Se un passo fallisce torna da solo alla versione di prima, come oggi;
+  4. conferma con il nome del server scritto a mano e il codice di verifica; l'esito si legge nel
+     riepilogo (versione della piattaforma) e nel registro.
+- **Perché il pacchetto e non GitHub:** il server non deve fidarsi della rete. Accetta solo quello
+  che è firmato con la chiave dei rilasci, come la ISO. Non serve neanche che il server raggiunga
+  GitHub.
+- **Domande per Michele:**
+  1. pacchetto firmato caricato dalla dashboard (proposta) o il server lo scarica da GitHub e
+     controlla la firma del tag?
+  2. backup sempre prima dell'aggiornamento (proposta: sì, sul server di backup)?
+  3. firma dei rilasci con la stessa chiave della ISO (proposta: sì, una sola chiave da custodire)?
+
+*English summary: proposal to upgrade the platform from the dashboard with a signed release
+package (role archive + GPG signature with the ISO key), verified by the dashboard and again by the
+server, then backup, upgrade with automatic rollback and verification. Open questions for Michele.*
